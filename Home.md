@@ -1,1 +1,5 @@
-Welcome to the CryptoScanBot wiki!
+
+## Strategieën
+
+- [[BbSqueeze]] — Bollinger Bands Squeeze + MACD Breakout
+- [[SuperTrendBreakout]] — SuperTrend + DLZ Breakout
