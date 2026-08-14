@@ -39,7 +39,7 @@ Hiermee blijven data en instellingen gescheiden van elkaar.
 
 Je kunt dit configureren door een snelkoppeling naar CryptoScanBot.exe te maken en de parameters toe te voegen.
 
-![Snelkoppeling met opstart parameters](images/image37.png)
+![Snelkoppeling met opstart parameters](scanner/images/image37.png)
 
 ## Waar staat de data
 
@@ -51,7 +51,7 @@ c:\Users\<Account>\AppData\Roaming\CryptoScanBot\
 
 Via de instellingen is er een knop "naar data folder" om de map te openen.
 
-![Naar data folder knop](images/image38.png)
+![Naar data folder knop](scanner/images/image38.png)
 
 ## Instellingen resetten
 

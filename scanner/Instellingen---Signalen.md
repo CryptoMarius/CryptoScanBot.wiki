@@ -1,6 +1,6 @@
 # Instellingen - Signalen
 
-![Signalen instellingen](images/image7.png)
+![Signalen instellingen](scanner/images/image7.png)
 
 Op dit tabblad zijn een aantal filters beschikbaar om munten te filteren.
 

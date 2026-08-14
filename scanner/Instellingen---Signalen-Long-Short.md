@@ -1,36 +1,36 @@
 # Instellingen - Signalen Long/Short
 
-![Signalen Long/Short tabblad](images/image8.png)
+![Signalen Long/Short tabblad](scanner/images/image8.png)
 
 De instellingen voor het genereren van long en short signalen zijn gesplitst, wat meer mogelijkheden geeft om te finetunen op een derivaten markt. De instellingen tussen long en short zijn ongeveer gelijk, maar voor short moet je alles omdraaien qua trade richting.
 
 ## Strategies en Intervals
 Hier maak je een keuze welke strategieën je wilt activeren en op welke intervallen je wilt handelen. Deze twee instellingen zijn noodzakelijk om een long of short signaal te genereren.
 
-![Strategie en interval selectie](images/image9.png)
+![Strategie en interval selectie](scanner/images/image9.png)
 
 De andere instellingen worden gebruikt om de signalen te filteren en te beperken.
 
 ## Trend interval filter
 Ieder interval van een munt heeft een bepaalde trend. Met deze instelling kun je aangeven welke interval trends je tenminste bullish of bearish wilt hebben. Voorbeeld: als alleen de 1h is aangevinkt, worden enkel meldingen gegeven voor munten die op het 1 uur interval een bullish trend hebben. Hoe meer vinkjes, des te minder meldingen.
 
-![Trend interval filter](images/image10.png)
+![Trend interval filter](scanner/images/image10.png)
 
 ## Genereer signalen indien de barometer
 Met deze 5 intervallen en bijbehorende grenzen kun je aangeven dat wanneer de barometer buiten de opgegeven grenzen valt, de scanner moet stoppen met het genereren van signalen.
 
 Voorbeeld voor long: de scanner stopt als de barometer onder de -1.50 staat. De bovengrens van 999 is voor long niet relevant. Voor short is het omgedraaid.
 
-![Barometer instellingen (leeg)](images/image11.png)
+![Barometer instellingen (leeg)](scanner/images/image11.png)
 
-![Barometer instellingen (ingevuld)](images/image12.png)
+![Barometer instellingen (ingevuld)](scanner/images/image12.png)
 
 Met het vinkje "log" kun je traceren waarom er geen meldingen meer komen.
 
 ## Market trend filter
 Hiermee kun je aangeven dat je alleen meldingen wilt zien die voldoen aan een bepaald markttrend percentage. Voorbeeld: 75% tot 100% betekent dat je alleen meldingen ontvangt als de munt (op hogere intervallen) in een bullish trend zit. Omgekeerd voor short: -100% tot -75%.
 
-![Market trend filter](images/image13.png)
+![Market trend filter](scanner/images/image13.png)
 
 ## Strategie-specifieke instellingen
 
@@ -45,31 +45,31 @@ Zie de aparte wiki-pagina's per strategie voor de specifieke instellingen:
 
 ### STOBB instellingen
 
-![STOBB instellingen](images/image14.png)
+![STOBB instellingen](scanner/images/image14.png)
 
 ### SBM instellingen
 
-![SBM instellingen](images/image15.png)
+![SBM instellingen](scanner/images/image15.png)
 
-![SBM extra instellingen](images/image16.png)
+![SBM extra instellingen](scanner/images/image16.png)
 
 ### JUMP instellingen
 
-![JUMP instellingen](images/image17.png)
+![JUMP instellingen](scanner/images/image17.png)
 
 ### STORSI instellingen
 
-![STORSI instellingen](images/image18.png)
+![STORSI instellingen](scanner/images/image18.png)
 
 ### Zones instellingen (DLZ)
 
-![Zones instellingen](images/image19.png)
+![Zones instellingen](scanner/images/image19.png)
 
-![Zones filter instellingen](images/image20.png)
+![Zones filter instellingen](scanner/images/image20.png)
 
 ### FVG instellingen
 
-![FVG instellingen](images/image21.png)
+![FVG instellingen](scanner/images/image21.png)
 
 ## White- en Black list (long/short)
 
@@ -80,4 +80,4 @@ De lijsten zijn opgesplitst voor oversold en overbought meldingen:
 
 Notatie: de volledige naam van de munt moet worden ingevoerd zonder leestekens. Daarachter kun je optioneel een tekstuele aanvulling zetten. Munten die niet (meer) bestaan of verkeerd geschreven zijn worden genegeerd.
 
-![White- en blacklist voorbeeld](images/image22.png)
+![White- en blacklist voorbeeld](scanner/images/image22.png)

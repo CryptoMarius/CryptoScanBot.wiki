@@ -1,6 +1,6 @@
 # Inleiding
 
-![CryptoScanBot](images/image39.png)
+![CryptoScanBot](scanner/images/image39.png)
 
 De Crypto scanner was initieel alleen bedoeld voor het genereren van oversold signalen op de Binance exchange (omdat iemand iets zei over DYOR en dat moet je niet zeggen tegen een programmeur). Ondertussen is de applicatie een aantal keren over de kop gegaan, gesplitst, de beste punten weer samengevoegd, verbeterd, versimpeld, aangepast voor SBM signalen en multi-exchange gemaakt.
 

@@ -1,8 +1,8 @@
 # Instellingen - Telegram
 
-![Telegram instellingen](images/image4.png)
+![Telegram instellingen](scanner/images/image4.png)
 
-Om een chatbot te gebruiken kun je een bericht sturen naar @BotFather. ![BotFather](images/image5.jpeg) BotFather is een bot die wordt ingezet om andere bots te maken. Hieronder een stappenplan:
+Om een chatbot te gebruiken kun je een bericht sturen naar @BotFather. ![BotFather](scanner/images/image5.jpeg) BotFather is een bot die wordt ingezet om andere bots te maken. Hieronder een stappenplan:
 
 ## Stappenplan
 

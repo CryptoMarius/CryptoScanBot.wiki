@@ -82,7 +82,7 @@ Naast het primaire markttrendfilter (op het signalen-tabblad) is er een secundai
 
 ## Entry conditions
 
-Aanvullende instapvoorwaarden die bepalen of een signaal een positie mag worden. Zie de aparte pagina: [[Entry Conditions|scanner/Entry-Conditions]]
+Aanvullende instapvoorwaarden die bepalen of een signaal een positie mag worden. Zie de aparte pagina: [[Entry Conditions|Entry-Conditions]]
 
 Deze voorwaarden kunnen zowel globaal als per strategie worden ingesteld.
 

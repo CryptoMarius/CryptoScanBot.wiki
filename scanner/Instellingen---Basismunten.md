@@ -1,6 +1,6 @@
 # Instellingen - Basismunten
 
-![Basismunten instellingen](images/image6.png)
+![Basismunten instellingen](scanner/images/image6.png)
 
 Per basismunt kun je de volgende zaken instellen:
 

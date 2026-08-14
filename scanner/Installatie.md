@@ -14,7 +14,7 @@ In de wondere wereld van applicaties zijn virusscanners tegenwoordig noodzakelij
 
 Je kunt de applicatie controleren via [VirusTotal](https://www.virustotal.com/).
 
-![VirusTotal scan resultaat](images/image1.png)
+![VirusTotal scan resultaat](scanner/images/image1.png)
 
 We kunnen je geen beter advies geven dan voor jezelf te bepalen wat jij veilig vindt op jouw computer. Denk i.v.m. je eigen veiligheid altijd aan backups van belangrijke zaken zoals je API keys, foto's en andere bestanden.
 
@@ -22,7 +22,7 @@ We kunnen je geen beter advies geven dan voor jezelf te bepalen wat jij veilig v
 
 Als je geen aanvullende virusscanner gebruikt dan is op een Windows platform Microsoft Defender SmartScreen de standaard. Deze virusscanner detecteert onbekende (niet eerder opgestarte) applicaties en brengt dit onder de aandacht. Je kunt alsnog toestemming geven door op de knop "Meer informatie" te klikken en dan op "Starten" te klikken.
 
-![Windows Defender SmartScreen](images/image2.png)
+![Windows Defender SmartScreen](scanner/images/image2.png)
 
 ### Quarantaine problemen
 

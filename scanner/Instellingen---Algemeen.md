@@ -1,6 +1,6 @@
 # Instellingen - Algemeen
 
-![Instellingen - Algemeen](images/image3.png)
+![Instellingen - Algemeen](scanner/images/image3.png)
 
 ## Extra application caption
 Deze optionele tekst wordt opgenomen in de applicatie titel en is met name handig als je meerdere scanners hebt draaien.
