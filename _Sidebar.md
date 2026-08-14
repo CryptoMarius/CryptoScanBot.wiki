@@ -11,6 +11,7 @@
   - [[Trading|Instellingen---Trading]]
   - [[Entry Conditions|Entry-Conditions]]
 - [[Hoofdscherm]]
+- [[Barometer]]
 - [[Veelgestelde vragen|Veelgestelde-vragen]]
 - [[Support]]
 - [[SignalR]]

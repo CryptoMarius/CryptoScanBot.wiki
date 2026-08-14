@@ -6,7 +6,9 @@ Vanuit het hoofdscherm zie je links een lijst met symbolen, bovenin een baromete
 
 ## Barometer en andere informatie
 
-Bovenin het scherm is altijd de barometer zichtbaar. Je kunt daar een basismunt selecteren. De barometer wordt 1x per minuut uitgerekend en het kan na het opstarten even duren voordat de barometers berekend en getoond worden. De grafiek laat het verloop zien van ongeveer de laatste 5 uur (iedere verticale lijn is een uur).
+Bovenin het scherm is altijd de barometer zichtbaar. Je kunt daar een basismunt selecteren, het interval, en welke grootheid de grafiek tekent. De barometer wordt 1x per minuut uitgerekend en het kan na het opstarten even duren voordat de barometers berekend en getoond worden. De grafiek laat het verloop zien van de laatste zeven uur (iedere verticale lijn is een uur).
+
+Naast het gemiddelde berekent de scanner ook de mediaan, het percentage stijgers, de spreiding en het aantal meegetelde munten. Zie [[Barometer]] voor wat die betekenen en hoe je ze samen leest.
 
 ![Barometer en informatiebalk](scanner/images/image23.png)
 

@@ -14,6 +14,7 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
 - [[Instellingen - Trading|Instellingen---Trading]] — Trading bot, take profit, DCA, stop loss, cooldowns, entry conditions
 - [[Entry Conditions|Entry-Conditions]] — Gedeelde instapvoorwaarden (MA200, RSI/Stochastic recovery, trend, multi-timeframe consensus)
 - [[Hoofdscherm]] — Barometer, muntenlijst, menu, tabbladen
+- [[Barometer]] — Marktbreedte: gemiddelde, mediaan, stijgers, spreiding en het aantal munten
 - [[Veelgestelde vragen|Veelgestelde-vragen]] — Werking, opstart parameters, data locatie, troubleshooting
 - [[Support]] — Open source, Telegram groep, donaties
 - [[SignalR]] — Externe signaalverbinding voor andere applicaties
