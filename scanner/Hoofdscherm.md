@@ -1,0 +1,106 @@
+# Hoofdscherm
+
+![Hoofdscherm overzicht](images/image26.png)
+
+Vanuit het hoofdscherm zie je links een lijst met symbolen, bovenin een barometer en diverse cijfertjes en daarnaast een aantal tabbladen.
+
+## Barometer en andere informatie
+
+Bovenin het scherm is altijd de barometer zichtbaar. Je kunt daar een basismunt selecteren. De barometer wordt 1x per minuut uitgerekend en het kan na het opstarten even duren voordat de barometers berekend en getoond worden. De grafiek laat het verloop zien van ongeveer de laatste 5 uur (iedere verticale lijn is een uur).
+
+![Barometer en informatiebalk](images/image23.png)
+
+Naast de barometergrafiek worden de prijzen en het 24h volume van een aantal munten getoond. Daarnaast:
+- US Dollar index
+- BTC dominantie
+- S&P 500
+- Market cap
+- Fear en Greed index
+
+Je kunt dubbelklikken op de munten (naar de trading app) of op de aanvullende informatie (start de interne TradingView browser).
+
+Helemaal rechts een aantal technische zaken van de scanner. Met de veranderende tellertjes kun je afleiden of de scanner zijn werk nog doet.
+
+## Lijst met munten
+
+Links in het hoofdscherm zie je een lijst met munten (je kunt filteren via de textbox). De lijst is via de instellingen onzichtbaar te maken.
+
+Rechtermuisknopmenu op de munten:
+- Activeren trading app (Altrady, Hypertrader, etc.)
+- Activeren interne/externe TradingView browser
+- Informatie over de trend weergeven
+- Kopieer de informatie van het grid
+- Chart formulier (toont liquiditeits- en FVG zones en trendlijnen)
+- Candle dump (bewaar alle candles in een Excel bestand)
+
+![Muntenlijst contextmenu](images/image24.png)
+
+## Hoofdmenu
+
+Linksboven is "Menu" zichtbaar met daarin:
+- **Geluiden afspelen** — alle geluiden aan/uit
+- **Signalen maken** — meldingen aan/uit
+- **Trading bot actief** — trading bot aan/uit
+- **Instellingen** — instellingen aanpassen
+- **Verversen** — opnieuw exchange informatie ophalen
+- **Reset** — aantallen op 0 zetten en logvenster leegmaken
+- **Excel export** — exchange informatie exporteren
+- **About** — versie informatie
+
+![Hoofdmenu](images/image25.png)
+
+## Tabblad Signals
+
+De signalen waar het allemaal om draait. In dit tabblad wordt veel informatie getoond over de gemaakte signalen, inclusief technische gegevens.
+
+Belangrijke kolommen:
+- **Symbol**: In bepaalde gevallen wordt de naam rood getoond (barcode chart — 1 tick overbrugt meer dan het ingestelde tick percentage).
+- **Text**: Optionele tekst met bijvoorbeeld het percentage van een jump. Bij ongeldige signalen staat hier de reden van afkeuring.
+- **Price**: De prijs waarop de melding plaatsvond.
+- **Change**: De percentuele stijging ten opzichte van de signaalprijs.
+- **TF-Trend**: De trend van het interval van de melding.
+- **Markt-Trend**: De totale markttrend berekend over alle intervallen (1m t/m 1d) als een gewogen percentage van -100% tot 100%.
+
+![Barcode indicator op symbool](images/image27.png)
+
+Via rechtermuisknopmenu op de signalen:
+
+![Signalen contextmenu](images/image29.png)
+
+Via rechtermuisknopmenu op de kolomtitels kun je kolommen (on)zichtbaar maken. De kolombreedte wordt bewaard.
+
+![Kolom contextmenu](images/image30.png)
+
+![Kolommen selecteren](images/image31.png)
+
+## Tabblad TradingView
+
+Via rechtermuisklik op een signaal of symbool aan te sturen. Je kunt inloggen op je TradingView account voor je eigen indicatoren.
+
+![TradingView tabblad](images/image32.png)
+
+![Chart met indicatoren](images/image28.png)
+
+## Tabblad Log
+
+Informatie over achtergrondprocessen, voortgang, logging en eventuele fouten.
+
+![Log tabblad](images/image33.png)
+
+## Tabblad Dashboard
+
+Beschikbaar als de trader is geactiveerd. Toont statistieken van de trading bot.
+
+![Dashboard tabblad](images/image34.png)
+
+## Tabblad Open posities
+
+Overzicht van lopende posities. Hier zie je ook tegenvallers die al langere tijd open staan.
+
+![Open posities](images/image35.png)
+
+## Tabblad Gesloten posities
+
+Overzicht van afgesloten posities met het aantal DCA bijkopen per positie.
+
+![Gesloten posities](images/image36.png)
