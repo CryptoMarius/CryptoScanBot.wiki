@@ -1,156 +1,147 @@
 # Barometer
 
-De barometer is de marktthermometer van de scanner: één getal dat zegt wat de héle markt op dit moment doet, in plaats van één munt. Hij staat altijd bovenin het hoofdscherm en wordt op meerdere plekken in de scanner gebruikt.
+De barometer vertelt je in één oogopslag wat de markt als geheel doet. Niet één munt, maar alle munten samen.
 
-## Wat je in het paneel ziet
+## Het idee
 
-Het barometerblok links van de grafiek toont drie regels — 1h, 4h en 1d — met op elke regel **twee** getallen:
+Elke minuut kijkt de scanner naar álle munten van een basismunt en vraagt zich per munt af: hoeveel is deze gestegen of gedaald in het afgelopen uur? Uit die honderden antwoorden komt de barometer.
 
-| Kolom | Wat het is |
+De eenvoudigste manier om het gemiddelde te begrijpen: **stel dat je een uur geleden voor honderd euro van elke munt had gekocht.** Staat de barometer op +0,8 procent, dan sta je nu 0,8 procent in de winst. Zo simpel is het.
+
+Maar dat ene getal verbergt iets. Daarom rekent de scanner nog wat extra dingen uit.
+
+## Een voorbeeld
+
+Dit is een echte meting op OKX Futures:
+
+| | |
 |---|---|
-| Links, groen of rood | Het gemiddelde koersverschil over alle munten. Dit is de barometer zelf. |
-| Rechts, grijs | De marktbreedte: het percentage munten dat gestegen is, afgerond op hele procenten. |
+| Gemiddelde | **−0,38%** |
+| Mediaan | **+0,08%** |
+| Stijgers | **51,6%** |
+| Spreiding | **1,99%** |
+| Aantal munten | **155** |
 
-Die grijze kolom is dus geen tweede barometer maar een aanvulling erop: het gemiddelde zegt hoevéél de markt bewoog, de breedte zegt door hoevéél munten dat gedragen werd. Staat er bijvoorbeeld 51, 39 en 56 procent, dan was het beeld op één uur verdeeld, op vier uur in het voordeel van de dalers en op één dag licht in het voordeel van de stijgers. Zie [Rising](#rising-marktbreedte) verderop voor hoe je die waarden leest.
+Kijk naar de eerste twee regels. Het gemiddelde staat in de min, maar de doorsnee munt staat in de plus. En ruim de helft van de munten is gestegen.
 
-Onder de drie regels staat een keuzelijst waarmee je bepaalt welke grootheid de grafiek ernaast tekent. Beweeg je de muis over een barometerregel, dan verschijnen alle grootheden van die meting in een tooltip.
+Dat lijkt tegenstrijdig, maar het is precies wat er gebeurde: de meeste munten deden het prima, en een paar munten zijn hard onderuit gegaan. Die paar trekken het gemiddelde in de min.
 
-## Wat wordt er gemeten
+Met alleen de barometer had je gezien: "markt daalt licht, wees voorzichtig met long gaan." Met de andere getallen erbij zie je: "de meeste munten stijgen juist, er zijn alleen een paar rampen die het gemiddelde verpesten."
 
-Elke minuut kijkt de scanner naar alle munten van een basismunt en berekent per munt het koersverschil over de gekozen periode:
+Dat is een heel ander verhaal, en het is de reden dat die extra getallen er zijn.
 
-```
-verschil = 100 × (koers nu − koers een uur geleden) / koers een uur geleden
-```
+## De getallen één voor één
 
-Van al die percentages samen worden zes grootheden afgeleid. Ze komen allemaal uit dezelfde berekening — het dure werk is het opzoeken van de candles, niet het rekenen erna.
+### Gemiddelde
 
-Munten doen alleen mee als ze aan alle drie de voorwaarden voldoen:
+Wat je verdient als je alles koopt. Dit is de barometer zoals hij altijd is geweest, en het is het getal waar de signaalfilters mee werken.
 
-- de basismunt staat aan (candles ophalen)
-- het volume ligt boven de ingestelde grens (zie [[Instellingen - Basismunten|Instellingen---Basismunten]])
-- er is een candle op zowel het begin- als het eindpunt van de periode
+Het nadeel: één munt die verdubbelt of instort telt volledig mee. Bij een paar honderd munten kan één uitschieter het gemiddelde merkbaar verschuiven.
 
-Munten met een verschil van meer dan 250 procent worden overgeslagen. Dat is geen koersbeweging maar een datafout, en één zo'n munt zou het gemiddelde volledig scheeftrekken.
+### Mediaan
 
-## De barometer is een rendement
+Zet alle munten op een rij, van de grootste daler tot de grootste stijger. De mediaan is de munt die precies in het midden staat.
 
-Het helpt om te weten wat je precies in handen hebt. Het gemiddelde is geen abstract indexcijfer maar **het rendement van een gelijkgewogen mandje**: had je een uur geleden voor honderd euro in élke munt gestapt, dan sta je nu op dat percentage. Voor één periode is het rekenkundig gemiddelde van de koersverschillen daar exact aan gelijk.
+Anders gezegd: dit is wat je verdient als je blind één munt uitkiest. Uitschieters doen er niet toe — of de hoogste munt nu 5 procent of 500 procent stijgt, de munt in het midden verandert daar niet van.
 
-Vanuit dat vertrekpunt krijgen de andere grootheden een concrete betekenis:
+**Vergelijk de mediaan altijd met het gemiddelde.** Liggen ze dicht bij elkaar, dan is het gemiddelde een eerlijk beeld van de markt. Liggen ze ver uit elkaar, dan wordt het gemiddelde bepaald door een paar uitschieters en zegt het weinig over wat een gewone munt deed. In het voorbeeld hierboven schelen ze bijna een half procent — dat is een duidelijk signaal.
 
-| Grootheid | Beantwoordt de vraag |
-|---|---|
-| Average | Wat verdien ik als ik **alles** koop? |
-| Median | Wat verdien ik als ik **één willekeurige munt** koop? |
-| Rising | Hoe groot is de **kans** dat die ene munt in de plus staat? |
-| Spread | Hoeveel hing mijn resultaat af van **wélke** munt ik koos? |
+### Stijgers
 
-Daarmee is het geen verzameling losse cijfers, maar een ontleding van hetzelfde rendement in de twee onderdelen waaruit elke verwachtingswaarde bestaat: **hoe vaak** je wint — dat is de marktbreedte — en **hoeveel** je dan wint, het gemiddelde en de mediaan. De spreiding zegt hoe betrouwbaar die twee zijn.
+Hoeveel procent van de munten is gestegen. Bij 51,6 procent is iets meer dan de helft omhoog gegaan.
 
-Er zit nog een tweede laag in. Alle munten in crypto bewegen grotendeels met elkaar mee, en het gemiddelde ís die gemeenschappelijke beweging. De spreiding is het spiegelbeeld daarvan: hoeveel er náást die gemeenschappelijke beweging gebeurt. Beweegt de markt als één blok, dan is de spreiding laag en doet je muntkeuze er nauwelijks toe. Is de spreiding hoog, dan is er ruimte voor selectie.
+Dit is de kans dat je goed zat als je een willekeurige munt had gekocht. Het zegt niets over hoevéél je won, alleen hoe vaak.
 
-## De zes grootheden
+Vuistregel:
 
-### Average (gemiddelde)
+- **boven de 70** — de hele markt gaat mee omhoog
+- **rond de 50** — verdeeld beeld, evenveel stijgers als dalers
+- **onder de 30** — brede uitverkoop
 
-Het gemiddelde koersverschil over alle meegetelde munten. Dit is de barometer zoals hij er altijd is geweest, en dit getal wordt gebruikt door de signaalfilters en opgeslagen bij elk signaal.
+Dit is misschien wel het nuttigste getal naast het gemiddelde, omdat het iets vertelt wat het gemiddelde niet kán vertellen. Een barometer van +1 procent kan betekenen dat driekwart van de munten rustig stijgt, of dat drie munten exploderen terwijl de rest zakt. Het percentage stijgers maakt dat verschil zichtbaar.
 
-Staat er +0,8 procent, dan is de gemiddelde munt in dat uur 0,8 procent gestegen.
+### Spreiding
 
-### Median (mediaan)
+Hoe ver de munten uit elkaar liggen.
 
-Leg alle koersverschillen op volgorde; de mediaan is de middelste. De waarde zelf is minder interessant dan het **verschil met het gemiddelde**:
+Zet ze weer op een rij van grootste daler tot grootste stijger. Negeer nu het kwart uiterste links en het kwart uiterste rechts, en kijk hoe breed de middelste helft is. Dat is de spreiding.
 
-- Liggen ze op elkaar, dan beweegt de markt gelijkmatig.
-- Ligt het gemiddelde ver boven de mediaan, dan wordt de stijging gedragen door een handvol uitschieters terwijl de doorsnee munt weinig doet.
-- Ligt het gemiddelde ver onder de mediaan, dan trekken een paar hard dalende munten het beeld omlaag.
-
-Een voorbeeld uit de praktijk: gemiddelde −0,38 procent, mediaan +0,08 procent. De doorsnee munt stond dus licht in de plus, terwijl het gemiddelde negatief was door een paar zware dalers. Dat onderscheid kan het gemiddelde alleen niet maken.
-
-### Rising (marktbreedte)
-
-Het percentage munten dat gestegen is, op een schaal van 0 tot 100. Dit is waarschijnlijk de nuttigste toevoeging naast het gemiddelde.
-
-| Waarde | Betekenis |
-|---|---|
-| boven 70 | breed gedragen stijging, de hele markt doet mee |
-| rond 50 | verdeeld beeld |
-| onder 30 | brede uitverkoop |
-
-De combinatie met het gemiddelde vertelt het echte verhaal. Een gemiddelde van +1 procent bij een breedte van 75 is een gezonde markt. Hetzelfde gemiddelde bij een breedte van 35 betekent dat een paar munten exploderen terwijl de rest zakt — een heel ander klimaat, met hetzelfde barometergetal.
-
-### Spread (spreiding)
-
-Leg alle koersverschillen op volgorde. Het 25e percentiel is de waarde waaronder een kwart van de munten zit, het 75e die waaronder driekwart zit. De spreiding is het verschil tussen die twee: de bandbreedte waarin de middelste helft van de markt zit.
-
-- **Lage spreiding** (bijvoorbeeld 0,4 procent): de munten bewegen als één blok. Typisch voor paniek, of voor een sterke Bitcoin-beweging waar alles achteraan hobbelt.
-- **Hoge spreiding** (bijvoorbeeld 3 procent): de munten gaan hun eigen weg, er is ruimte voor selectie.
+- **Klein getal** (bijvoorbeeld 0,4 procent): alle munten doen ongeveer hetzelfde. De markt beweegt als één blok. Welke munt je kiest maakt weinig uit — je krijgt toch de marktbeweging. Dit zie je bij paniek, en bij een stevige beweging van Bitcoin waar alles achteraan sjokt.
+- **Groot getal** (bijvoorbeeld 3 procent): de munten gaan hun eigen weg. De ene stijgt terwijl de andere daalt. Hier maakt je muntkeuze het verschil.
 
 ### Aantal munten
 
-Hoeveel munten aan de meting meededen. Dit is een controlegetal: zakt het plotseling van 400 naar 50, dan zegt de barometer op dat moment weinig. Meestal komt dat door ontbrekende candles na een herstart of door een storing bij de beurs.
+Hoeveel munten er meegeteld zijn. In het voorbeeld 155.
 
-Je vindt het in de tooltip van de barometerregels, niet in de grafiek. In een gezonde markt is het per definitie een vlakke lijn — het beweegt alleen als er iets misgaat — en het beantwoordt een vraag die je op één moment stelt: mag ik deze stand vertrouwen?
+Dit is een controlegetal, geen handelssignaal. Als dit plotseling instort van 400 naar 50, dan is er iets mis — meestal ontbrekende koersgegevens na een herstart of een storing bij de beurs — en zegt de barometer op dat moment weinig. Je vindt het in de tooltip als je met de muis over een barometerregel gaat.
 
-### Outliers (overgeslagen munten)
+### Overgeslagen munten
 
-Het aantal munten dat wegviel door de grens van 250 procent. In normale omstandigheden staat dit op nul; loopt het op, dan is er een datakwaliteitsprobleem.
+Munten waarvan het koersverschil zó extreem is (meer dan 250 procent) dat het geen koersbeweging kan zijn maar een fout in de gegevens. Die worden weggelaten, want eentje ervan zou het gemiddelde compleet ontregelen. Normaal staat dit op nul.
 
-## De grafieken samen lezen
+## Welke munten tellen mee
 
-Los van elkaar zeggen de grootheden minder dan in combinatie. Een paar veelvoorkomende beelden:
+Een munt doet mee als:
 
-| Gemiddelde | Breedte | Spreiding | Wat er aan de hand is |
-|---|---|---|---|
-| positief | hoog | laag | Brede, rustige stijging. De hele markt doet mee en beweegt samen. |
-| positief | laag | hoog | Een handvol munten trekt het gemiddelde omhoog terwijl de rest niets doet of zakt. Blind meegaan is hier riskant: de kans dat je de verkeerde munt pakt is groot. |
-| negatief | laag | laag | Brede uitverkoop, alles daalt samen. Spreiden over meer munten helpt niet, want er is niets om naartoe te spreiden. |
-| rond nul | rond 50 | hoog | Richtingloze markt met veel individuele beweging. De markt als geheel gaat nergens heen, maar er gebeurt van alles onder de motorkap. |
+- de basismunt aan staat in de instellingen
+- het volume boven de ingestelde grens ligt (zie [[Instellingen - Basismunten|Instellingen---Basismunten]])
+- er koersgegevens zijn op zowel het begin- als het eindpunt van de periode
 
-De mediaan naast het gemiddelde is daarbij de snelste controle. Liggen ze op elkaar, dan is het gemiddelde representatief. Lopen ze uiteen, dan wordt het beeld bepaald door uitschieters en zegt het gemiddelde weinig over wat een willekeurige munt deed.
+## De vier beelden
 
-## Wat de barometer níét is
+In de praktijk komen deze combinaties het vaakst voor:
 
-De barometer meet wat de markt dóét, niet of dat bijzonder is. Drie beperkingen om in het achterhoofd te houden:
+**Gemiddelde omhoog, veel stijgers, lage spreiding.**
+Een brede, rustige stijging. De hele markt gaat mee. Dit is het meest betrouwbare beeld dat er is.
 
-1. **Geen ijking op de eigen geschiedenis.** Of een gemiddelde van −0,5 procent extreem is of doodgewoon, hangt af van het marktregime van dat moment. De barometer geeft je het rauwe getal, niet zijn plaats in de verdeling van de afgelopen maanden.
-2. **Geen weging naar beweeglijkheid.** Een munt die normaal 15 procent per dag beweegt telt even zwaar mee als eentje die 2 procent doet. De mediaan vangt dat deels op, het gemiddelde niet.
-3. **Bitcoin zit er volledig in.** De barometer van een dollar-basismunt bevat de beweging van Bitcoin ongefilterd. Dat is de bedoeling — je wilt de marktbeweging meten — maar het betekent dat een barometer die daalt vaak simpelweg zegt dat Bitcoin daalt.
+**Gemiddelde omhoog, weinig stijgers, hoge spreiding.**
+Een handvol munten trekt het gemiddelde omhoog terwijl de rest niets doet of zakt. Blind meegaan is riskant: de kans dat je net de verkeerde munt pakt is groot.
+
+**Gemiddelde omlaag, weinig stijgers, lage spreiding.**
+Brede uitverkoop, alles daalt tegelijk. Spreiden over meer munten helpt hier niet, want er is niets om naartoe te spreiden.
+
+**Gemiddelde rond nul, ongeveer de helft stijgers, hoge spreiding.**
+De markt als geheel gaat nergens heen, maar er gebeurt van alles onder de motorkap. Sommige munten lopen hard op, andere zakken weg.
 
 ## De grafiek
 
-De grafiek onder de barometer laat het verloop van de laatste zeven uur zien; elke verticale lijn is een uur. Met de derde keuzelijst kies je welke grootheid getekend wordt. De verticale schaal past zich daarop aan:
+De grafiek laat de laatste zeven uur zien; elke verticale lijn is een uur. Met de derde keuzelijst kies je wat er getekend wordt: het gemiddelde, de mediaan, het percentage stijgers of de spreiding.
 
-| Keuze | Schaal | Rode lijn |
-|---|---|---|
-| Average, Median | rond nul, groeit mee met de data | op 0 |
-| Rising | rond nul, groeit mee met de data | op 0 (= 50% van de munten) |
-| Spread | vanaf 0 | geen |
+De rode lijn is het omslagpunt. Groen erboven, rood eronder.
 
-De marktbreedte wordt in de grafiek 50 punten omlaag geschoven, zodat het neutrale punt — evenveel stijgers als dalers — precies op de nullijn valt. Boven de lijn stegen er meer munten dan er daalden, eronder andersom. Daarmee leest de breedtegrafiek hetzelfde als die van het gemiddelde. De getallen in het paneel en in de tooltip blijven gewoon 0 tot 100 procent.
+Bij het percentage stijgers ligt die rode lijn op de helft: boven de lijn stegen er meer munten dan er daalden, eronder andersom. In de grafiek staat dat middelpunt dus op nul, precies zoals bij het gemiddelde, zodat de grafieken hetzelfde lezen. De getallen in het paneel en de tooltip blijven gewoon van 0 tot 100 procent lopen.
 
-De lijn is groen boven de rode lijn en rood eronder. De spreiding is nooit "goed" of "slecht" en wordt daarom in één neutrale kleur getekend.
+De spreiding heeft geen omslagpunt — hij is nooit "goed" of "slecht" — en wordt daarom in één neutrale kleur getekend.
 
-De verticale schaal past zich aan de data aan, met een ondergrens zodat een rustige markt niet wordt uitvergroot tot een paniekgrafiek: 5 procentpunt voor het gemiddelde en de mediaan, 20 punten voor de breedte.
+De verticale schaal past zich aan wat er gebeurt. Bij een rustige markt zoomt de grafiek in zodat je de kleine bewegingen ziet, maar niet verder dan een bepaalde grens, anders zou elke rustige dag eruitzien als een crisis.
 
-Beweeg je de muis over een barometerregel, dan verschijnen alle grootheden van die meting tegelijk in een tooltip.
+Beweeg je de muis over een barometerregel, dan zie je alle getallen van die meting tegelijk.
 
 ## Per basismunt en per beurs
 
-De barometer wordt **per basismunt apart** berekend. Dat is geen detail maar een bewuste keuze: een munt genoteerd in USDT meet je in dollars, een munt genoteerd in BTC meet je ten opzichte van Bitcoin. Die twee mag je niet op één hoop gooien, want dan meet je deels de koers van Bitcoin in plaats van het marktklimaat.
+De barometer wordt **per basismunt apart** uitgerekend, en dat is geen detail. Een munt genoteerd in USDT meet je in dollars. Een munt genoteerd in BTC meet je ten opzichte van Bitcoin. Als je die twee op één hoop gooit, meet je deels de koers van Bitcoin in plaats van de markt.
 
-De berekening loopt over de symbolen van de actieve beurs. Wissel je van beurs, dan krijg je dus een andere barometer — en dat hoort ook, want elke beurs heeft zijn eigen muntenlijst.
+De berekening gaat over de munten van de beurs waar je op dat moment op zit. Wissel je van beurs, dan krijg je dus een andere barometer. Dat hoort ook, want elke beurs heeft zijn eigen muntenlijst.
 
 ## Waar de barometer gebruikt wordt
 
-- **Signaalfilters.** Per interval kun je een minimum en maximum instellen waarbuiten geen signalen worden aangemaakt. Zie [[Instellingen - Signalen Long/Short|Instellingen---Signalen-Long-Short]].
-- **Consensus.** Er kan geëist worden dat een minimum aantal hogere intervallen dezelfde richting aangeeft als het signaal.
-- **Bij elk signaal opgeslagen.** De barometerstanden van 15m, 30m, 1h, 4h en 1d worden bij elk signaal bewaard, zodat je achteraf kunt nagaan onder welk marktklimaat een signaal ontstond.
-- **Telegram.** Op te vragen via de Telegram bot.
+- **Signaalfilters.** Per interval kun je instellen tussen welke waarden de barometer moet liggen voordat er signalen worden aangemaakt. Zie [[Instellingen - Signalen Long/Short|Instellingen---Signalen-Long-Short]].
+- **Consensus.** Je kunt eisen dat een minimum aantal hogere intervallen dezelfde richting aangeeft als het signaal.
+- **Bij elk signaal bewaard.** De barometerstanden van 15m, 30m, 1h, 4h en 1d worden bij elk signaal opgeslagen, zodat je later kunt terugkijken onder welke marktomstandigheden het ontstond.
+- **Telegram.** Op te vragen via de bot.
+
+## Wat de barometer niet doet
+
+Drie dingen om in het achterhoofd te houden.
+
+**Hij zegt niet of iets bijzonder is.** De barometer geeft je het getal van dit moment, maar niet of dat hoog of laag is vergeleken met de afgelopen maanden. Min 0,5 procent kan in een rustige week extreem zijn en in een woelige week doodgewoon.
+
+**Rustige en wilde munten tellen even zwaar.** Een munt die normaal 15 procent per dag beweegt weegt in het gemiddelde net zo hard mee als eentje die 2 procent doet, terwijl die eerste veel minder betekenis heeft. De mediaan heeft daar minder last van dan het gemiddelde.
+
+**Bitcoin zit er volledig in.** In een dollar-barometer zit de beweging van Bitcoin gewoon meegerekend. Dat is de bedoeling — je wilt weten wat de markt doet — maar het betekent wel dat een dalende barometer vaak simpelweg zegt dat Bitcoin daalt.
 
 ## Aandachtspunten
 
-- De eerste berekening gebeurt direct zodra de scanner draait. Zolang er geen waarde is, worden er geen signalen aangemaakt ("Barometer niet berekend"), dus dat gat is zo kort mogelijk gehouden. De grafiek heeft wel tijd nodig om zeven uur diep te worden.
-- In de emulator wordt de barometer **niet** berekend. Die speelt maar een handvol munten af, en marktbreedte over een handvol munten betekent niets. De emulator behandelt een ontbrekende barometer daarom als neutraal, zodat hij geen signalen blokkeert.
-- De barometer is een momentopname zonder geheugen: hij vergelijkt nu met een uur geleden, en weet niets van wat daartussen gebeurde. Een munt die eerst tien procent steeg en daarna weer terugviel, telt als onveranderd.
+- De eerste berekening gebeurt meteen zodra de scanner draait. Zolang er nog geen waarde is, worden er geen signalen aangemaakt ("Barometer niet berekend"). De grafiek heeft wel tijd nodig om zeven uur diep te worden.
+- In de emulator wordt de barometer **niet** berekend. Die speelt maar een handvol munten af, en de stemming van de hele markt afleiden uit een handvol munten heeft geen zin. De emulator behandelt een ontbrekende barometer daarom als neutraal, zodat hij geen signalen tegenhoudt.
+- De barometer kijkt alleen naar begin en eind. Een munt die eerst tien procent steeg en daarna weer terugviel, telt als onveranderd.

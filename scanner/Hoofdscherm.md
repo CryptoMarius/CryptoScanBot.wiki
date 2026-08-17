@@ -53,15 +53,18 @@ Linksboven is "Menu" zichtbaar met daarin:
 
 ## Tabblad Signals
 
-De signalen waar het allemaal om draait. In dit tabblad wordt veel informatie getoond over de gemaakte signalen, inclusief technische gegevens.
+De signalen waar het allemaal om draait. Elke regel is één melding van één strategie op één munt en één interval, met daarnaast alle indicatorwaarden zoals ze op dat moment waren.
 
-Belangrijke kolommen:
+Het grid heeft ruim veertig kolommen waarvan er standaard maar een handvol zichtbaar is. De belangrijkste:
+
 - **Symbol**: In bepaalde gevallen wordt de naam rood getoond (barcode chart — 1 tick overbrugt meer dan het ingestelde tick percentage).
 - **Text**: Optionele tekst met bijvoorbeeld het percentage van een jump. Bij ongeldige signalen staat hier de reden van afkeuring.
 - **Price**: De prijs waarop de melding plaatsvond.
-- **Change**: De percentuele stijging ten opzichte van de signaalprijs.
-- **TF-Trend**: De trend van het interval van de melding.
-- **Markt-Trend**: De totale markttrend berekend over alle intervallen (1m t/m 1d) als een gewogen percentage van -100% tot 100%.
+- **Change**: Hoe ver de koers is weggelopen sinds het signaal, ten opzichte van de signaalprijs.
+- **TF trend**: De trend van het interval van de melding.
+- **Marketprimtrend**: De totale markttrend berekend over alle intervallen (1m t/m 1d) als een gewogen percentage van -100% tot 100%.
+
+Zie [[Tabblad Signalen|Tabblad-Signalen]] voor alle kolommen één voor één.
 
 ![Barcode indicator op symbool](scanner/images/image27.png)
 
@@ -74,6 +77,14 @@ Via rechtermuisknopmenu op de kolomtitels kun je kolommen (on)zichtbaar maken. D
 ![Kolom contextmenu](scanner/images/image30.png)
 
 ![Kolommen selecteren](scanner/images/image31.png)
+
+## Tabblad Live Data
+
+Hier zie je per munt en per interval de actuele indicatorwaarden, ongeacht of er een signaal is. Handig om te zien wat de scanner op dit moment "voor zich ziet".
+
+De kolommen zijn grotendeels dezelfde als in het signalen-tabblad, met één belangrijk verschil: hier zijn het **live waarden** die bij elke nieuwe candle veranderen, terwijl ze in het signalen-tabblad vastliggen op het moment van het signaal.
+
+De kolom **Range** (met daarnaast **Range n**) staat hier standaard aan: die vertelt of er op deze munt genoeg beweging zit om op te handelen. Zie [[Bandbreedte-index]].
 
 ## Tabblad TradingView
 
