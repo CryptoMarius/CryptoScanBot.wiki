@@ -1,91 +1,91 @@
 # VWAP Band Strategy (VBS)
 
-## Overview
+## Overzicht
 
-The **VBS** strategy is a mean-reversion band strategy based on volume-weighted bands. Unlike Bollinger Bands (which use SMA + standard deviation), VBS uses a VWMA (Volume Weighted Moving Average) of HLC3 as the basis and a volume-weighted standard deviation for the envelope. This gives heavier weight to price levels with higher trading volume. This is a **production** strategy.
+De **VBS**-strategie is een mean-reversion bandstrategie gebaseerd op volume-gewogen banden. In tegenstelling tot Bollinger Bands (die SMA + standaarddeviatie gebruiken), gebruikt VBS een VWMA (Volume Weighted Moving Average) van HLC3 als basis en een volume-gewogen standaarddeviatie voor de envelop. Hierdoor krijgen prijsniveaus met een hoger handelsvolume meer gewicht. Dit is een **productie**-strategie.
 
-## How it works
+## Hoe het werkt
 
-### Phase 1: Band calculation
+### Fase 1: Bandberekening
 
-The bands are computed using volume-weighted statistics over `Length` bars (default 50):
+De banden worden berekend met volume-gewogen statistieken over `Length` candles (standaard 50):
 
-- **Basis** = VWMA(HLC3, Length) — volume-weighted average of (High+Low+Close)/3
-- **vwStdev** = √(E_w[HLC3²] − E_w[HLC3]²) — volume-weighted standard deviation
-- **Upper band** = Basis + Mult × vwStdev (default Mult = 2.5)
-- **Lower band** = Basis − Mult × vwStdev
+- **Basis** = VWMA(HLC3, Length) — volume-gewogen gemiddelde van (High+Low+Close)/3
+- **vwStdev** = √(E_w[HLC3²] − E_w[HLC3]²) — volume-gewogen standaarddeviatie
+- **Bovenband** = Basis + Mult × vwStdev (standaard Mult = 2,5)
+- **Onderband** = Basis − Mult × vwStdev
 
-### Phase 2: Bollinger Bands width gate
+### Fase 2: Bollinger Bands breedte-voorwaarde
 
-BB width must be within `[BBMinPercentage, BBMaxPercentage]` (default 1.50%, no max). This is a separate filter from the VBS bands themselves.
+De BB-breedte moet binnen `[BBMinPercentage, BBMaxPercentage]` vallen (standaard 1,50%, geen maximum). Dit is een apart filter, los van de VBS-banden zelf.
 
-### Phase 3: Optional RSI / Stochastic filter
+### Fase 3: Optioneel RSI- / Stochastic-filter
 
-- When `UseRsiFilter = true` (default): RSI must be oversold for longs, overbought for shorts.
-- When `RequireStochOsOb = true`: Stochastic must also be at an extreme.
+- Als `UseRsiFilter = true` (standaard): RSI moet oversold zijn voor long, overbought voor short.
+- Als `RequireStochOsOb = true`: Stochastic moet ook op een extreem staan.
 
-### Phase 4: Band break
+### Fase 4: Banddoorbraak
 
-- **Long**: candle Low or Close must be below the lower VBS band.
-- **Short**: candle High or Close must be above the upper VBS band.
+- **Long**: candle Low of Close moet onder de onderste VBS-band liggen.
+- **Short**: candle High of Close moet boven de bovenste VBS-band liggen.
 
-### Entry and stop-loss
+### Instap en stop-loss
 
-Entry price = min(Close, band) for long, max(Close, band) for short. Optional stop-loss at `lowerBand − SLStdevFactor × vwStdev`.
+Instapprijs = min(Close, band) voor long, max(Close, band) voor short. Optionele stop-loss op `lowerBand − SLStdevFactor × vwStdev`.
 
 ### Give-up
 
-A VBS signal is superseded if a newer VBS signal of the same side fires on the same symbol+interval.
+Een VBS-signaal wordt vervangen als een nieuwer VBS-signaal van dezelfde kant afgaat op hetzelfde symbool+interval.
 
-## Signal conditions summary
+## Signaalvoorwaarden
 
-### Long entry
+### Long instap
 
-| # | Condition | Description |
+| # | Voorwaarde | Omschrijving |
 |---|-----------|-------------|
-| 1 | BB width within range | BBMinPercentage ≤ BB% ≤ BBMaxPercentage |
-| 2 | RSI oversold (when enabled) | Default: enabled |
-| 3 | Stochastic oversold (optional) | When RequireStochOsOb is enabled |
-| 4 | Low or Close < lower VBS band | Price breaks below the VWAP-based lower band |
+| 1 | BB-breedte binnen bereik | BBMinPercentage ≤ BB% ≤ BBMaxPercentage |
+| 2 | RSI oversold (indien ingeschakeld) | Standaard: ingeschakeld |
+| 3 | Stochastic oversold (optioneel) | Wanneer RequireStochOsOb is ingeschakeld |
+| 4 | Low of Close < onderste VBS-band | Prijs breekt door onder de VWAP-gebaseerde onderband |
 
-### Short entry
+### Short instap
 
-| # | Condition | Description |
+| # | Voorwaarde | Omschrijving |
 |---|-----------|-------------|
-| 1 | BB width within range | BBMinPercentage ≤ BB% ≤ BBMaxPercentage |
-| 2 | RSI overbought (when enabled) | Default: enabled |
-| 3 | Stochastic overbought (optional) | When RequireStochOsOb is enabled |
-| 4 | High or Close > upper VBS band | Price breaks above the VWAP-based upper band |
+| 1 | BB-breedte binnen bereik | BBMinPercentage ≤ BB% ≤ BBMaxPercentage |
+| 2 | RSI overbought (indien ingeschakeld) | Standaard: ingeschakeld |
+| 3 | Stochastic overbought (optioneel) | Wanneer RequireStochOsOb is ingeschakeld |
+| 4 | High of Close > bovenste VBS-band | Prijs breekt door boven de VWAP-gebaseerde bovenband |
 
-## Settings
+## Instellingen
 
-| Parameter | Default | Description |
+| Parameter | Standaard | Omschrijving |
 |-----------|---------|-------------|
-| `Length` | 50 | VWMA and volume-weighted stdev window |
-| `Mult` | 2.5 | Band distance multiplier (× vwStdev) |
-| `UseRsiFilter` | true | Require RSI oversold/overbought for signals |
-| `UseStopLoss` | false | Enable volume-weighted stdev-based stop-loss |
-| `SLStdevFactor` | 1.0 | Stop-loss distance in vwStdev units |
-| `BBMinPercentage` | 1.50 | Minimum Bollinger Bands width percentage |
-| `BBMaxPercentage` | 0.0 | Maximum BB width percentage (0 = disabled) |
-| `RequireStochOsOb` | false | Require Stochastic oversold/overbought |
+| `Length` | 50 | VWMA- en volume-gewogen standaarddeviatie-venster |
+| `Mult` | 2.5 | Bandafstand-vermenigvuldiger (× vwStdev) |
+| `UseRsiFilter` | true | RSI oversold/overbought vereist voor signalen |
+| `UseStopLoss` | false | Volume-gewogen stdev-gebaseerde stop-loss inschakelen |
+| `SLStdevFactor` | 1.0 | Stop-loss-afstand in vwStdev-eenheden |
+| `BBMinPercentage` | 1.50 | Minimale Bollinger Bands breedtepercentage |
+| `BBMaxPercentage` | 0.0 | Maximale BB-breedtepercentage (0 = uitgeschakeld) |
+| `RequireStochOsOb` | false | Stochastic oversold/overbought vereist |
 
-## Indicators used
+## Gebruikte indicatoren
 
-| Indicator | Purpose |
+| Indicator | Doel |
 |-----------|---------|
-| VWMA (HLC3, 50) | Volume-weighted moving average (band basis) |
-| Volume-weighted stdev | Band envelope width |
-| Bollinger Bands | Width gate (separate filter) |
-| RSI | Oversold/overbought filter (enabled by default) |
-| Stochastic | Optional oversold/overbought filter |
+| VWMA (HLC3, 50) | Volume-gewogen voortschrijdend gemiddelde (bandbasis) |
+| Volume-gewogen stdev | Bandenvelopbreedte |
+| Bollinger Bands | Breedte-voorwaarde (apart filter) |
+| RSI | Oversold/overbought-filter (standaard ingeschakeld) |
+| Stochastic | Optioneel oversold/overbought-filter |
 
-## Strategy type
+## Strategietype
 
 - **Mean-reversion / VWAP band-break**
-- Production strategy
+- Productiestrategie
 
-## File structure
+## Bestandsstructuur
 
 ```
 CryptoScanner.Analyzers/Vbs/
@@ -102,8 +102,8 @@ CryptoScanner.Analyzers/Vbs/
     └── VbsSignalShort.cs                 # Short: price above upper VBS band
 ```
 
-Enum value: `CryptoSignalStrategy.Vbs = 28`
+Enum-waarde: `CryptoSignalStrategy.Vbs = 28`
 
-## Registration
+## Registratie
 
-Registered as a **production** strategy in `AnalyzerRegistration.cs`. Strategy name in the UI: **vbs**.
+Geregistreerd als **productie**-strategie in `AnalyzerRegistration.cs`. Strategienaam in de UI: **vbs**.

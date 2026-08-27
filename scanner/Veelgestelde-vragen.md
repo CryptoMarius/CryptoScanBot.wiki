@@ -26,7 +26,7 @@ De scanner heeft optionele opstart parameters waardoor je meerdere scanners kunt
 ```
 CryptoScanBot.exe -e "Binance Spot"
 CryptoScanBot.exe -e "Bybit Spot"
-CryptoScanBot.exe -e "Bybit Futures"
+CryptoScanBot.exe -e "Bybit Perpetual"
 ```
 
 **Data folder** (`-f`):

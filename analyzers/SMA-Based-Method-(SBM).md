@@ -1,124 +1,124 @@
 # SMA-Based Method (SBM)
 
-## Overview
+## Overzicht
 
-The **SBM** strategy family detects oversold/overbought conditions using a combination of SMA (Simple Moving Average) line alignment, Parabolic SAR positioning, MACD histogram recovery, and various BB/price-action triggers. SBM is described as "a special kind of STOBB" — it layers additional moving-average and trend-structure filters on top of BB-based signals to produce higher-quality entries.
+De **SBM**-strategiefamilie detecteert oversold/overbought-condities met behulp van een combinatie van SMA-uitlijning (Simple Moving Average), Parabolic SAR-positionering, MACD-histogramherstel en diverse BB/price-action-triggers. SBM wordt omschreven als "a special kind of STOBB" — het legt extra moving-average- en trendstructuurfilters bovenop BB-gebaseerde signalen voor kwalitatief betere entries.
 
-Three sub-strategies exist with different trigger mechanisms:
-- **SBM1** — requires a recent STOBB event (price was below/above BB + Stoch extreme) in the lookback window.
-- **SBM2** — requires price to have been in the lower/upper part of the Bollinger Bands recently.
-- **SBM3** — requires the Bollinger Bands width to have increased significantly (volatility expansion).
+Drie substrategieen bestaan met verschillende triggermechanismen:
+- **SBM1** — vereist een recent STOBB-event (prijs was onder/boven BB + Stoch-extreem) in het terugkijkvenster.
+- **SBM2** — vereist dat de prijs recent in het onderste/bovenste deel van de Bollinger Bands heeft gezeten.
+- **SBM3** — vereist dat de Bollinger Bands-breedte aanzienlijk is toegenomen (volatiliteitsexpansie).
 
-All three share the same base checks (MA alignment, PSar, MACD recovery, MA percentage distances, MA crossings).
+Alle drie delen dezelfde basischecks (MA-uitlijning, PSar, MACD-herstel, MA-percentageafstanden, MA-crossings).
 
-## How it works
+## Hoe het werkt
 
-### Shared base conditions (all SBM variants)
+### Gedeelde basisvoorwaarden (alle SBM-varianten)
 
-Every SBM signal requires these conditions to pass:
+Elk SBM-signaal vereist dat deze voorwaarden slagen:
 
-1. **BB width filter**: `BBMinPercentage ≤ BB% ≤ BBMaxPercentage`
-2. **SMA alignment** (SBM conditions):
-   - Long (oversold): SMA(200) > SMA(50) > SMA(20) — the MAs are stacked in bearish order, indicating a downtrend where a reversal might occur.
-   - Short (overbought): SMA(200) < SMA(50) < SMA(20) — the MAs are stacked in bullish order.
-3. **Parabolic SAR positioning**:
-   - Long: PSar is below SMA(20) AND above the candle close (bearish SAR, but starting to reverse).
-   - Short: PSar is above SMA(20) AND below the candle close (bullish SAR, but starting to reverse).
-4. **MACD histogram recovery** (AdditionalChecks):
-   - Long: MACD histogram has been rising for `CandlesForMacdRecovery` consecutive bars.
-   - Short: MACD histogram has been falling for `CandlesForMacdRecovery` consecutive bars.
-5. **MA percentage distances** (AdditionalChecks, configurable):
-   - The percentage distance between SMA(200)/SMA(50), SMA(50)/SMA(20), and SMA(200)/SMA(20) must exceed configurable minimums. This ensures the MAs are sufficiently spread apart (real trend, not a flat market).
-6. **MA crossings** (AdditionalChecks, configurable):
-   - Recent crossings between MA pairs must have occurred within configurable lookback windows. This confirms the trend structure developed recently.
+1. **BB-breedtefilter**: `BBMinPercentage <= BB% <= BBMaxPercentage`
+2. **SMA-uitlijning** (SBM-voorwaarden):
+   - Long (oversold): SMA(200) > SMA(50) > SMA(20) — de MA's staan gestapeld in bearish volgorde, wat een downtrend aangeeft waar een omkering zou kunnen plaatsvinden.
+   - Short (overbought): SMA(200) < SMA(50) < SMA(20) — de MA's staan gestapeld in bullish volgorde.
+3. **Parabolic SAR-positionering**:
+   - Long: PSar ligt onder SMA(20) EN boven de candle close (bearish SAR, maar begint om te keren).
+   - Short: PSar ligt boven SMA(20) EN onder de candle close (bullish SAR, maar begint om te keren).
+4. **MACD-histogramherstel** (AdditionalChecks):
+   - Long: het MACD-histogram is gestegen gedurende `CandlesForMacdRecovery` opeenvolgende bars.
+   - Short: het MACD-histogram is gedaald gedurende `CandlesForMacdRecovery` opeenvolgende bars.
+5. **MA-percentageafstanden** (AdditionalChecks, instelbaar):
+   - De percentageafstand tussen SMA(200)/SMA(50), SMA(50)/SMA(20) en SMA(200)/SMA(20) moet instelbare minimumwaarden overschrijden. Dit zorgt ervoor dat de MA's voldoende uit elkaar liggen (echte trend, geen vlakke markt).
+6. **MA-crossings** (AdditionalChecks, instelbaar):
+   - Recente crossings tussen MA-paren moeten hebben plaatsgevonden binnen instelbare terugkijkvensters. Dit bevestigt dat de trendstructuur zich recent heeft ontwikkeld.
 
-### SBM1: STOBB lookback trigger
+### SBM1: STOBB-terugkijktrigger
 
-In addition to the shared base conditions, SBM1 requires that a STOBB-like event (price below/above BB + Stochastic oversold/overbought) occurred in the last `Sbm1CandlesLookbackCount` candles. This means SBM1 fires **after** a STOBB condition, once the MACD and MA structure also confirm.
+Naast de gedeelde basisvoorwaarden vereist SBM1 dat een STOBB-achtig event (prijs onder/boven BB + Stochastic oversold/overbought) heeft plaatsgevonden in de laatste `Sbm1CandlesLookbackCount` candles. Dit betekent dat SBM1 afgaat **nadat** een STOBB-conditie is opgetreden, zodra de MACD- en MA-structuur ook bevestigen.
 
-### SBM2: BB position trigger
+### SBM2: BB-positietrigger
 
-SBM2 requires that price was in the lower/upper part of the Bollinger Bands within the last `Sbm2CandlesLookbackCount` candles. "Lower/upper part" means the price was within `Sbm2BbPercentage`% of the band edge.
+SBM2 vereist dat de prijs in het onderste/bovenste deel van de Bollinger Bands heeft gezeten binnen de laatste `Sbm2CandlesLookbackCount` candles. "Onderste/bovenste deel" betekent dat de prijs binnen `Sbm2BbPercentage`% van de bandrand lag.
 
-### SBM3: BB expansion trigger
+### SBM3: BB-expansietrigger
 
-SBM3 requires that the BB width has **increased significantly** over the last `Sbm3CandlesLookbackCount` candles. Specifically, the current BB width divided by the minimum BB width in the lookback window must exceed `Sbm3CandlesBbRecoveryPercentage`%. This detects a volatility expansion after a squeeze — similar to the BbSqueeze strategy but with all the SBM MA structure on top.
+SBM3 vereist dat de BB-breedte **aanzienlijk is toegenomen** over de laatste `Sbm3CandlesLookbackCount` candles. Concreet moet de huidige BB-breedte gedeeld door de minimale BB-breedte in het terugkijkvenster groter zijn dan `Sbm3CandlesBbRecoveryPercentage`%. Dit detecteert een volatiliteitsexpansie na een squeeze — vergelijkbaar met de BbSqueeze-strategie maar met alle SBM MA-structuur erbij.
 
-### Give-up condition
+### Opgaveconditie
 
-The signal is abandoned when price or LastPrice moves past the opposite Bollinger Band (close or LastPrice above upper BB for long, below lower BB for short).
+Het signaal wordt opgegeven wanneer de prijs of LastPrice voorbij de tegenovergestelde Bollinger Band beweegt (close of LastPrice boven de bovenste BB voor long, onder de onderste BB voor short).
 
-## Signal conditions summary
+## Signaalvoorwaarden
 
-### All variants — shared conditions
+### Alle varianten — gedeelde voorwaarden
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | BB width in range | `BBMinPercentage ≤ BB% ≤ BBMaxPercentage` |
-| 2 | SMA alignment | SMA(200) > SMA(50) > SMA(20) for long, reversed for short |
-| 3 | PSar position | PSar below SMA(20) and above close for long, reversed for short |
-| 4 | MACD recovery | Histogram rising (long) or falling (short) for N bars |
-| 5 | MA percentage distances | Configurable minimum spread between MA pairs |
-| 6 | MA crossings | Recent crossings between MA pairs within lookback windows |
+| 1 | BB-breedte binnen bereik | `BBMinPercentage <= BB% <= BBMaxPercentage` |
+| 2 | SMA-uitlijning | SMA(200) > SMA(50) > SMA(20) voor long, omgekeerd voor short |
+| 3 | PSar-positie | PSar onder SMA(20) en boven close voor long, omgekeerd voor short |
+| 4 | MACD-herstel | Histogram stijgend (long) of dalend (short) gedurende N bars |
+| 5 | MA-percentageafstanden | Instelbare minimale spreiding tussen MA-paren |
+| 6 | MA-crossings | Recente crossings tussen MA-paren binnen terugkijkvensters |
 
-### Per-variant trigger
+### Trigger per variant
 
-| Variant | Trigger | Description |
+| Variant | Trigger | Beschrijving |
 |---------|---------|-------------|
-| SBM1 | Recent STOBB event | Below/above BB + Stoch extreme in last N candles |
-| SBM2 | BB position | Price in lower/upper part of BB in last N candles |
-| SBM3 | BB expansion | BB width increased by ≥ N% over lookback window |
+| SBM1 | Recent STOBB-event | Onder/boven BB + Stoch-extreem in laatste N candles |
+| SBM2 | BB-positie | Prijs in onderste/bovenste deel van BB in laatste N candles |
+| SBM3 | BB-expansie | BB-breedte toegenomen met >= N% over terugkijkvenster |
 
-## Settings
+## Instellingen
 
-| Parameter | Default | Description |
+| Parameter | Standaard | Beschrijving |
 |-----------|---------|-------------|
-| **General** | | |
-| `BBMinPercentage` | 1.50 | Minimum BB width percentage |
-| `BBMaxPercentage` | 100.0 | Maximum BB width percentage |
-| `CandlesForMacdRecovery` | 2 | Bars of MACD histogram recovery required |
-| **MA percentages** | | |
-| `CheckMa200AndMa50Percentage` | true | Enable SMA(200) vs SMA(50) distance check |
-| `Ma200AndMa50Percentage` | 0.25 | Minimum distance (%) between SMA(200) and SMA(50) |
-| `CheckMa50AndMa20Percentage` | true | Enable SMA(50) vs SMA(20) distance check |
-| `Ma50AndMa20Percentage` | 0.25 | Minimum distance (%) between SMA(50) and SMA(20) |
-| `CheckMa200AndMa20Percentage` | true | Enable SMA(200) vs SMA(20) distance check |
-| `Ma200AndMa20Percentage` | 0.50 | Minimum distance (%) between SMA(200) and SMA(20) |
-| **MA crossings** | | |
-| `Ma200AndMa50Crossing` | true | Require SMA(200)/SMA(50) crossing in lookback |
-| `Ma200AndMa50Lookback` | 30 | Lookback candles for SMA(200)/SMA(50) crossing |
-| `Ma50AndMa20Crossing` | true | Require SMA(50)/SMA(20) crossing in lookback |
-| `Ma50AndMa20Lookback` | 10 | Lookback candles for SMA(50)/SMA(20) crossing |
-| `Ma200AndMa20Crossing` | true | Require SMA(200)/SMA(20) crossing in lookback |
-| `Ma200AndMa20Lookback` | 15 | Lookback candles for SMA(200)/SMA(20) crossing |
+| **Algemeen** | | |
+| `BBMinPercentage` | 1.50 | Minimale BB-breedte in procenten |
+| `BBMaxPercentage` | 100.0 | Maximale BB-breedte in procenten |
+| `CandlesForMacdRecovery` | 2 | Vereist aantal bars MACD-histogramherstel |
+| **MA-percentages** | | |
+| `CheckMa200AndMa50Percentage` | true | SMA(200) vs SMA(50) afstandscheck inschakelen |
+| `Ma200AndMa50Percentage` | 0.25 | Minimale afstand (%) tussen SMA(200) en SMA(50) |
+| `CheckMa50AndMa20Percentage` | true | SMA(50) vs SMA(20) afstandscheck inschakelen |
+| `Ma50AndMa20Percentage` | 0.25 | Minimale afstand (%) tussen SMA(50) en SMA(20) |
+| `CheckMa200AndMa20Percentage` | true | SMA(200) vs SMA(20) afstandscheck inschakelen |
+| `Ma200AndMa20Percentage` | 0.50 | Minimale afstand (%) tussen SMA(200) en SMA(20) |
+| **MA-crossings** | | |
+| `Ma200AndMa50Crossing` | true | SMA(200)/SMA(50)-crossing vereisen in terugkijkvenster |
+| `Ma200AndMa50Lookback` | 30 | Terugkijkcandles voor SMA(200)/SMA(50)-crossing |
+| `Ma50AndMa20Crossing` | true | SMA(50)/SMA(20)-crossing vereisen in terugkijkvenster |
+| `Ma50AndMa20Lookback` | 10 | Terugkijkcandles voor SMA(50)/SMA(20)-crossing |
+| `Ma200AndMa20Crossing` | true | SMA(200)/SMA(20)-crossing vereisen in terugkijkvenster |
+| `Ma200AndMa20Lookback` | 15 | Terugkijkcandles voor SMA(200)/SMA(20)-crossing |
 | **SBM1** | | |
-| `Sbm1CandlesLookbackCount` | 5 | Candles to look back for a STOBB event |
-| `UseLowHigh` | false | Use Low/High instead of Open/Close for STOBB check |
+| `Sbm1CandlesLookbackCount` | 5 | Candles om terug te kijken voor een STOBB-event |
+| `UseLowHigh` | false | Low/High gebruiken in plaats van Open/Close voor STOBB-check |
 | **SBM2** | | |
-| `Sbm2CandlesLookbackCount` | 3 | Candles to look back for BB position |
-| `Sbm2BbPercentage` | 2.5 | Percentage threshold for "lower/upper part" of BB |
-| `Sbm2UseLowHigh` | false | Use Low/High instead of Open/Close |
+| `Sbm2CandlesLookbackCount` | 3 | Candles om terug te kijken voor BB-positie |
+| `Sbm2BbPercentage` | 2.5 | Percentagedrempel voor "onderste/bovenste deel" van BB |
+| `Sbm2UseLowHigh` | false | Low/High gebruiken in plaats van Open/Close |
 | **SBM3** | | |
-| `Sbm3CandlesLookbackCount` | 8 | Candles to look back for BB expansion |
-| `Sbm3CandlesBbRecoveryPercentage` | 225 | Required BB width increase (%) over the lookback window |
+| `Sbm3CandlesLookbackCount` | 8 | Candles om terug te kijken voor BB-expansie |
+| `Sbm3CandlesBbRecoveryPercentage` | 225 | Vereiste BB-breedtetoename (%) over het terugkijkvenster |
 
-## Indicators used
+## Gebruikte indicatoren
 
-| Indicator | Purpose |
+| Indicator | Doel |
 |-----------|---------|
-| SMA(20), SMA(50), SMA(200) | Trend structure / MA alignment |
-| Bollinger Bands (SMA 20, 2σ) | Width filter, BB position check (SBM2), BB expansion (SBM3) |
-| Parabolic SAR | Trend reversal confirmation |
-| MACD histogram | Momentum recovery confirmation |
-| Stochastic (%K, %D) | Used by SBM1 via STOBB lookback |
+| SMA(20), SMA(50), SMA(200) | Trendstructuur / MA-uitlijning |
+| Bollinger Bands (SMA 20, 2 sigma) | Breedtefilter, BB-positiecheck (SBM2), BB-expansie (SBM3) |
+| Parabolic SAR | Trendomkeerbevestiging |
+| MACD-histogram | Momentumherstelbevestiging |
+| Stochastic (%K, %D) | Gebruikt door SBM1 via STOBB-terugkijk |
 
-## Strategy type
+## Strategietype
 
-- **Mean-reversion with trend-structure confirmation**
-- More selective than STOBB — requires alignment of multiple trend and momentum indicators.
-- SBM1 is the most popular variant; SBM3 is similar in spirit to BbSqueeze but with full SBM filters.
+- **Mean-reversion met trendstructuurbevestiging**
+- Selectiever dan STOBB — vereist uitlijning van meerdere trend- en momentumindicatoren.
+- SBM1 is de populairste variant; SBM3 lijkt qua opzet op BbSqueeze maar met volledige SBM-filters.
 
-## File structure
+## Bestandsstructuur
 
 ```
 CryptoScanner.Analyzers/Sbm/
@@ -143,8 +143,8 @@ CryptoScanner.Analyzers/Sbm/
     └── SignalSbm3Short.cs                # SBM3 short
 ```
 
-Enum values: `CryptoSignalStrategy.Sbm1 = 1`, `CryptoSignalStrategy.Sbm2 = 2`, `CryptoSignalStrategy.Sbm3 = 3`
+Enum-waarden: `CryptoSignalStrategy.Sbm1 = 1`, `CryptoSignalStrategy.Sbm2 = 2`, `CryptoSignalStrategy.Sbm3 = 3`
 
-## Registration
+## Registratie
 
-Registered as a production strategy in `AnalyzerRegistration.cs`. Strategy names in the UI: **sbm1**, **sbm2**, **sbm3**.
+Geregistreerd als productiestrategie in `AnalyzerRegistration.cs`. Strategienamen in de UI: **sbm1**, **sbm2**, **sbm3**.

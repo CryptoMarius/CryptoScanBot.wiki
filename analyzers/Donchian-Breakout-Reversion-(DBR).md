@@ -1,87 +1,87 @@
 # Donchian Breakout Reversion (DBR)
 
-## Overview
+## Overzicht
 
-The **DBR** strategy is a mean-reversion band strategy based on Donchian channels. It constructs outer bands from the highest high and lowest low over a configurable period and fires when price breaks beyond these bands. This is a **production** strategy — described in the source as "a band strategy which does rather well."
+De **DBR**-strategie is een mean-reversion-bandstrategie gebaseerd op Donchian-channels. Ze construeert buitenbanden uit de hoogste high en laagste low over een configureerbare periode en vuurt wanneer de koers voorbij deze banden breekt. Dit is een **productie**strategie — in de broncode omschreven als "a band strategy which does rather well."
 
-## How it works
+## Hoe het werkt
 
-### Phase 1: Band calculation
+### Fase 1: Bandberekening
 
-The Donchian channel is computed over `BandLength` bars (default 20):
+Het Donchian-channel wordt berekend over `BandLength` bars (standaard 20):
 - `middle = (highestHigh + lowestLow) / 2`
 - `halfRange = (highestHigh − lowestLow) / 2`
 - `band = halfRange × (OuterMult / 2.5)`
-- Upper band = `middle + band`
-- Lower band = `middle − band`
+- Bovenband = `middle + band`
+- Onderband = `middle − band`
 
-The default `OuterMult` of 3.2 places the outer bands roughly 1.28× the half-range from the middle.
+De standaard `OuterMult` van 3.2 plaatst de buitenbanden op ruwweg 1,28x de halve range vanaf het midden.
 
-### Phase 2: Optional RSI / Stochastic filter
+### Fase 2: Optioneel RSI-/Stochastic-filter
 
-- When `UseRsiFilter = true` (default): RSI must be oversold for longs, overbought for shorts.
-- When `RequireStochOsOb = true`: Stochastic must also be at an extreme.
+- Wanneer `UseRsiFilter = true` (standaard): RSI moet oversold zijn voor long, overbought voor short.
+- Wanneer `RequireStochOsOb = true`: Stochastic moet ook op een extreem staan.
 
-### Phase 3: Band break
+### Fase 3: Banddoorbraak
 
-- **Long**: candle Low must break below the lower band.
-- **Short**: candle High must break above the upper band.
+- **Long**: candle Low moet onder de onderband breken.
+- **Short**: candle High moet boven de bovenband breken.
 
-### Stacking behaviour
+### Stapelgedrag
 
-When `AllowStack = true` (default), consecutive signals can fire if price stretches further:
-- First candle to break the band fires immediately.
-- Subsequent candles only fire if they make a new extreme (lower Low for long, higher High for short).
+Wanneer `AllowStack = true` (standaard), kunnen opeenvolgende signalen afgaan als de koers verder uitrekt:
+- De eerste candle die de band doorbreekt vuurt direct.
+- Volgende candles vuren alleen als ze een nieuw extreem bereiken (lagere Low voor long, hogere High voor short).
 
-### Entry price
+### Instapprijs
 
-Wick-only touches enter at the band price; body breaks enter at the close. Stop-loss width is set to the band width percentage.
+Alleen-wick-touches stappen in op de bandprijs; body-breaks stappen in op de close. De stop-loss-breedte wordt gezet op het bandbreedtepercentage.
 
-## Signal conditions summary
+## Signaalvoorwaarden
 
 ### Long entry
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | RSI oversold (when UseRsiFilter) | RSI confirms oversold |
-| 2 | Stochastic oversold (optional) | When RequireStochOsOb is enabled |
-| 3 | Low < lower Donchian band | Price breaks below the calculated lower band |
-| 4 | Stacking: new extreme or first break | AllowStack allows consecutive signals on deeper breaks |
+| 1 | RSI oversold (bij UseRsiFilter) | RSI bevestigt oversold |
+| 2 | Stochastic oversold (optioneel) | Wanneer RequireStochOsOb is ingeschakeld |
+| 3 | Low < onderste Donchian-band | Koers breekt onder de berekende onderband |
+| 4 | Stapelen: nieuw extreem of eerste doorbraak | AllowStack staat opeenvolgende signalen toe bij diepere breaks |
 
 ### Short entry
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | RSI overbought (when UseRsiFilter) | RSI confirms overbought |
-| 2 | Stochastic overbought (optional) | When RequireStochOsOb is enabled |
-| 3 | High > upper Donchian band | Price breaks above the calculated upper band |
-| 4 | Stacking: new extreme or first break | AllowStack allows consecutive signals on higher highs |
+| 1 | RSI overbought (bij UseRsiFilter) | RSI bevestigt overbought |
+| 2 | Stochastic overbought (optioneel) | Wanneer RequireStochOsOb is ingeschakeld |
+| 3 | High > bovenste Donchian-band | Koers breekt boven de berekende bovenband |
+| 4 | Stapelen: nieuw extreem of eerste doorbraak | AllowStack staat opeenvolgende signalen toe bij hogere highs |
 
-## Settings
+## Instellingen
 
-| Parameter | Default | Description |
+| Parameter | Standaard | Beschrijving |
 |-----------|---------|-------------|
-| `BandLength` | 20 | Donchian channel lookback (highest high / lowest low period) |
-| `OuterMult` | 3.2 | Outer band multiplier (scaled by /2.5 internally) |
-| `UseRsiFilter` | true | Require RSI oversold/overbought for signals |
-| `RequireStochOsOb` | false | Require Stochastic oversold/overbought |
-| `AllowStack` | true | Allow consecutive signals on deeper band breaks |
-| `UseStopLoss` | false | Enable band-width-based stop-loss |
+| `BandLength` | 20 | Donchian-channel-lookback (periode van hoogste high / laagste low) |
+| `OuterMult` | 3.2 | Buitenbandmultiplicator (intern geschaald met /2.5) |
+| `UseRsiFilter` | true | RSI oversold/overbought vereisen voor signalen |
+| `RequireStochOsOb` | false | Stochastic oversold/overbought vereisen |
+| `AllowStack` | true | Opeenvolgende signalen toestaan bij diepere banddoorbraken |
+| `UseStopLoss` | false | Stop-loss op basis van bandbreedte inschakelen |
 
-## Indicators used
+## Gebruikte indicatoren
 
-| Indicator | Purpose |
+| Indicator | Doel |
 |-----------|---------|
-| Donchian Channel (20) | Highest High / Lowest Low for band calculation |
-| RSI | Oversold/overbought filter (enabled by default) |
-| Stochastic-RSI | Optional oversold/overbought filter |
+| Donchian Channel (20) | Hoogste High / Laagste Low voor bandberekening |
+| RSI | Oversold/overbought-filter (standaard ingeschakeld) |
+| Stochastic-RSI | Optioneel oversold/overbought-filter |
 
-## Strategy type
+## Strategietype
 
-- **Mean-reversion / band-break**
-- Production strategy
+- **Mean-reversion / banddoorbraak**
+- Productiestrategie
 
-## File structure
+## Bestandsstructuur
 
 ```
 CryptoScanner.Analyzers/Dbr/
@@ -97,8 +97,8 @@ CryptoScanner.Analyzers/Dbr/
     └── DbrSignalShort.cs             # Short signal: High above upper band
 ```
 
-Enum value: `CryptoSignalStrategy.Dbr = 30`
+Enum-waarde: `CryptoSignalStrategy.Dbr = 30`
 
-## Registration
+## Registratie
 
-Registered as a **production** strategy in `AnalyzerRegistration.cs`. Strategy name in the UI: **dbr**.
+Geregistreerd als **productie**strategie in `AnalyzerRegistration.cs`. Strategienaam in de UI: **dbr**.

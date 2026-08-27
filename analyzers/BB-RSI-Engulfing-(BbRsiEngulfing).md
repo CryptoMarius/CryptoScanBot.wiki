@@ -1,71 +1,71 @@
 # BB + RSI + Engulfing (BbRsiEngulfing)
 
-## Overview
+## Overzicht
 
-The **BbRsiEngulfing** strategy fires on engulfing candlestick patterns that occur at Bollinger Band extremes, confirmed by RSI. It acts as a follow-up filter — it only triggers when there was a recent StoRsi or Stobb signal on the same symbol, catching confirmed reversals that those strategies initiated.
+De **BbRsiEngulfing**-strategie vuurt op engulfing candlestick-patronen die optreden bij Bollinger Band-uitersten, bevestigd door RSI. Het werkt als een vervolgfilter — het triggert alleen wanneer er recent een StoRsi- of Stobb-signaal was op hetzelfde symbool, en vangt bevestigde reversals op die door die strategieën zijn geïnitieerd.
 
-This is an experimental strategy (DEBUG-only).
+Dit is een experimentele strategie (alleen in DEBUG).
 
-## How it works
+## Hoe het werkt
 
-### Phase 1: Bollinger Bands width gate
+### Fase 1: Bollinger Bands breedte-voorwaarde
 
-BB width must be at least `BBMinPercentage` (uses the value from Stobb settings).
+BB-breedte moet minstens `BBMinPercentage` zijn (gebruikt de waarde uit de Stobb-instellingen).
 
-### Phase 2: BB extreme + RSI
+### Fase 2: BB-uiterste + RSI
 
-- **Long**: previous candle closed below the lower Bollinger Band, with RSI in oversold territory (threshold + 4-unit margin).
-- **Short**: previous candle closed above the upper Bollinger Band, with RSI in overbought territory (threshold − 4-unit margin).
+- **Long**: vorige candle sloot onder de onderste Bollinger Band, met RSI in oversold-gebied (drempel + 4-eenhedenmarge).
+- **Short**: vorige candle sloot boven de bovenste Bollinger Band, met RSI in overbought-gebied (drempel − 4-eenhedenmarge).
 
-### Phase 3: Engulfing pattern
+### Fase 3: Engulfing-patroon
 
-- **Bullish engulfing (long)**: current candle closes above the previous candle's high.
-- **Bearish engulfing (short)**: current candle closes below the previous candle's low.
+- **Bullish engulfing (long)**: huidige candle sluit boven de High van de vorige candle.
+- **Bearish engulfing (short)**: huidige candle sluit onder de Low van de vorige candle.
 
-### Phase 4: Recent signal confirmation
+### Fase 4: Recent signaalbevestiging
 
-A StoRsi or Stobb signal must have occurred on this symbol within the last 25 candles. This ensures the engulfing pattern happens in the context of a broader oversold/overbought setup, not in isolation.
+Er moet een StoRsi- of Stobb-signaal zijn geweest op dit symbool binnen de laatste 25 candles. Dit zorgt ervoor dat het engulfing-patroon plaatsvindt in de context van een bredere oversold/overbought-opzet, niet geïsoleerd.
 
-## Signal conditions summary
+## Signaalvoorwaarden
 
 ### Long entry
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | BB width ≥ BBMinPercentage | Minimum volatility filter |
-| 2 | Previous close < lower BB | Prior candle was outside the lower band |
-| 3 | Previous RSI oversold | RSI confirms oversold condition (with 4-unit margin) |
-| 4 | Close > previous High | Bullish engulfing pattern |
-| 5 | Recent StoRsi/Stobb signal | Must have occurred within the last 25 candles |
+| 1 | BB breedte ≥ BBMinPercentage | Minimale volatiliteitsfilter |
+| 2 | Vorige close < onderste BB | Vorige candle was buiten de onderste band |
+| 3 | Vorige RSI oversold | RSI bevestigt oversold-conditie (met 4-eenhedenmarge) |
+| 4 | Close > vorige High | Bullish engulfing-patroon |
+| 5 | Recent StoRsi/Stobb-signaal | Moet binnen de laatste 25 candles zijn opgetreden |
 
 ### Short entry
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | BB width ≥ BBMinPercentage | Minimum volatility filter |
-| 2 | Previous close > upper BB | Prior candle was outside the upper band |
-| 3 | Previous RSI overbought | RSI confirms overbought condition (with 4-unit margin) |
-| 4 | Close < previous Low | Bearish engulfing pattern |
-| 5 | Recent StoRsi/Stobb signal | Must have occurred within the last 25 candles |
+| 1 | BB breedte ≥ BBMinPercentage | Minimale volatiliteitsfilter |
+| 2 | Vorige close > bovenste BB | Vorige candle was buiten de bovenste band |
+| 3 | Vorige RSI overbought | RSI bevestigt overbought-conditie (met 4-eenhedenmarge) |
+| 4 | Close < vorige Low | Bearish engulfing-patroon |
+| 5 | Recent StoRsi/Stobb-signaal | Moet binnen de laatste 25 candles zijn opgetreden |
 
-## Settings
+## Instellingen
 
-No strategy-specific settings. Uses `StobbPlugin.Settings.BBMinPercentage` for the BB width gate.
+Geen strategie-specifieke instellingen. Gebruikt `StobbPlugin.Settings.BBMinPercentage` voor de BB-breedte-voorwaarde.
 
-## Indicators used
+## Gebruikte indicatoren
 
-| Indicator | Purpose |
+| Indicator | Doel |
 |-----------|---------|
-| Bollinger Bands (20, 2σ) | Band extreme detection + width filter |
-| RSI | Oversold/overbought confirmation |
-| Stochastic | Used by StoRsi/Stobb signal lookback |
+| Bollinger Bands (20, 2σ) | Detectie van banduitersten + breedtefilter |
+| RSI | Oversold/overbought-bevestiging |
+| Stochastic | Gebruikt door StoRsi/Stobb-signaal lookback |
 
-## Strategy type
+## Strategietype
 
-- **Mean-reversion with candlestick pattern confirmation**
-- Experimental (DEBUG-only)
+- **Mean-reversion met candlestick-patroonbevestiging**
+- Experimenteel (alleen in DEBUG)
 
-## File structure
+## Bestandsstructuur
 
 ```
 CryptoScanner.Analyzers/BbRsiEngulfing/
@@ -77,8 +77,8 @@ CryptoScanner.Analyzers/BbRsiEngulfing/
     └── BbRsiEngulfingShort.cs            # Short: bearish engulfing at upper BB + RSI overbought
 ```
 
-Enum value: `CryptoSignalStrategy.BbRsiEngulfing = 53`
+Enum-waarde: `CryptoSignalStrategy.BbRsiEngulfing = 53`
 
-## Registration
+## Registratie
 
-Registered as a DEBUG-only strategy in `AnalyzerRegistration.cs`. Strategy name in the UI: **bbrsiengulfing**.
+Geregistreerd als DEBUG-only strategie in `AnalyzerRegistration.cs`. Strategienaam in de UI: **bbrsiengulfing**.

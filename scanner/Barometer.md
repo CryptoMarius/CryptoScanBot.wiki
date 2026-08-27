@@ -12,7 +12,7 @@ Maar dat ene getal verbergt iets. Daarom rekent de scanner nog wat extra dingen 
 
 ## Een voorbeeld
 
-Dit is een echte meting op OKX Futures:
+Dit is een echte meting op Okx Perpetual:
 
 | | |
 |---|---|
@@ -69,6 +69,33 @@ Zet ze weer op een rij van grootste daler tot grootste stijger. Negeer nu het kw
 - **Klein getal** (bijvoorbeeld 0,4 procent): alle munten doen ongeveer hetzelfde. De markt beweegt als één blok. Welke munt je kiest maakt weinig uit — je krijgt toch de marktbeweging. Dit zie je bij paniek, en bij een stevige beweging van Bitcoin waar alles achteraan sjokt.
 - **Groot getal** (bijvoorbeeld 3 procent): de munten gaan hun eigen weg. De ene stijgt terwijl de andere daalt. Hier maakt je muntkeuze het verschil.
 
+### Beweging
+
+Hoeveel de doorsnee munt bewoog, ongeacht de richting.
+
+Dit is de enige grootheid die niets over de richting zegt. Stel dat de helft van de munten twee procent stijgt en de andere helft twee procent daalt: het gemiddelde is dan nul, de mediaan is nul, en er zijn evenveel stijgers als dalers. Op papier gebeurt er niets. Maar élke munt bewoog twee procent — er is van alles aan de hand.
+
+De beweging maakt dat verschil zichtbaar. Een markt die stilligt en een markt die heftig heen en weer gaat zonder ergens uit te komen, zien er in alle andere getallen hetzelfde uit.
+
+Loopt dit getal op, dan wordt de markt onrustiger. Dat is nuttig los van de vraag welke kant het op gaat: bij hoge beweging worden stops sneller geraakt en zijn instappen riskanter, ook als de richting gunstig lijkt.
+
+### BTC vs rest
+
+Bitcoin vergeleken met de doorsnee munt.
+
+Staat dit op +1,5 procent, dan deed Bitcoin het anderhalf procentpunt beter dan de middelste munt. Staat het op −1,5, dan bleef Bitcoin juist achter.
+
+Dit zegt niets over de richting van de markt — beide kunnen gebeuren terwijl alles stijgt of terwijl alles daalt. Het gaat om de verhouding:
+
+- **Positief**: geld trekt naar Bitcoin. Dat is het klassieke beeld van voorzichtigheid — als het spannend wordt, gaan mensen naar de grootste en veiligste munt.
+- **Negatief**: geld gaat naar de kleinere munten. Dat gebeurt als beleggers meer risico durven nemen.
+
+Voor wie toch al een scherm met Bitcoin open heeft staan, vat dit getal in één cijfer samen wat je daar probeert af te lezen: doet de rest van de markt mee met Bitcoin, of niet?
+
+De vergelijking gaat tegen de mediaan en niet tegen het gemiddelde. Dat is met opzet: zouden drie willekeurige munten verdubbelen, dan zakt het gemiddelde en zou dit getal een verschuiving laten zien die er niet is.
+
+Op een basismunt zonder Bitcoin-paar blijft dit getal leeg.
+
 ### Aantal munten
 
 Hoeveel munten er meegeteld zijn. In het voorbeeld 155.
@@ -105,13 +132,15 @@ De markt als geheel gaat nergens heen, maar er gebeurt van alles onder de motork
 
 ## De grafiek
 
-De grafiek laat de laatste zeven uur zien; elke verticale lijn is een uur. Met de derde keuzelijst kies je wat er getekend wordt: het gemiddelde, de mediaan, het percentage stijgers of de spreiding.
+De grafiek laat de laatste zeven uur zien; elke verticale lijn is een uur. Met de derde keuzelijst kies je wat er getekend wordt: het gemiddelde, de mediaan, het percentage stijgers, de spreiding, de beweging of Bitcoin tegenover de rest.
 
 De rode lijn is het omslagpunt. Groen erboven, rood eronder.
 
 Bij het percentage stijgers ligt die rode lijn op de helft: boven de lijn stegen er meer munten dan er daalden, eronder andersom. In de grafiek staat dat middelpunt dus op nul, precies zoals bij het gemiddelde, zodat de grafieken hetzelfde lezen. De getallen in het paneel en de tooltip blijven gewoon van 0 tot 100 procent lopen.
 
-De spreiding heeft geen omslagpunt — hij is nooit "goed" of "slecht" — en wordt daarom in één neutrale kleur getekend.
+Bij Bitcoin tegenover de rest betekent de rode lijn dat Bitcoin precies gelijk loopt met de doorsnee munt. Erboven doet Bitcoin het beter, eronder blijft hij achter.
+
+De spreiding en de beweging hebben geen omslagpunt — ze zijn nooit "goed" of "slecht" — en worden daarom in één neutrale kleur getekend.
 
 De verticale schaal past zich aan wat er gebeurt. Bij een rustige markt zoomt de grafiek in zodat je de kleine bewegingen ziet, maar niet verder dan een bepaalde grens, anders zou elke rustige dag eruitzien als een crisis.
 

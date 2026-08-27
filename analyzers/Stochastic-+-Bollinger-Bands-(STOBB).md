@@ -1,95 +1,95 @@
 # Stochastic + Bollinger Bands (STOBB)
 
-## Overview
+## Overzicht
 
-The **STOBB** strategy detects oversold/overbought conditions by combining Bollinger Bands with the Stochastic oscillator. It fires when price touches or crosses outside the Bollinger Bands while the Stochastic indicator confirms an extreme reading. This is one of the original core strategies of the scanner.
+De **STOBB**-strategie detecteert oversold/overbought condities door Bollinger Bands te combineren met de Stochastic oscillator. Het signaal vuurt wanneer de prijs de Bollinger Bands raakt of kruist terwijl de Stochastic indicator een extreme waarde bevestigt. Dit is een van de originele kernstrategieën van de scanner.
 
-Two variants exist:
-- **stobb** — single-timeframe signal.
-- **stobb.multi** — multi-timeframe confirmation: the same conditions must hold across 4 consecutive timeframes simultaneously.
+Twee varianten bestaan:
+- **stobb** — signaal op één timeframe.
+- **stobb.multi** — multi-timeframe bevestiging: dezelfde condities moeten gelijktijdig gelden over 4 opeenvolgende timeframes.
 
-## How it works
+## Hoe het werkt
 
-### Phase 1: Bollinger Bands width filter
+### Fase 1: Bollinger Bands breedte-filter
 
-The BB width percentage must be within a configurable range (`BBMinPercentage` .. `BBMaxPercentage`). This filters out coins with bands that are too narrow (no volatility) or too wide (extreme volatility).
+Het BB-breedtepercentage moet binnen een instelbaar bereik liggen (`BBMinPercentage` .. `BBMaxPercentage`). Dit filtert munten met te smalle bands (geen volatiliteit) of te brede bands (extreme volatiliteit).
 
-### Phase 2: Price outside Bollinger Bands
+### Fase 2: Prijs buiten Bollinger Bands
 
-- **Long**: price (open or close, optionally low) must be at or below the **lower** Bollinger Band.
-- **Short**: price (open or close, optionally high) must be at or above the **upper** Bollinger Band.
+- **Long**: prijs (open of close, optioneel low) moet op of onder de **onderste** Bollinger Band zijn.
+- **Short**: prijs (open of close, optioneel high) moet op of boven de **bovenste** Bollinger Band zijn.
 
-### Phase 3: Stochastic confirmation
+### Fase 3: Stochastic bevestiging
 
-- **Long**: both Stochastic %K and %D must be in the oversold zone.
-- **Short**: both Stochastic %K and %D must be in the overbought zone.
+- **Long**: zowel Stochastic %K als %D moeten in de oversold zone liggen.
+- **Short**: zowel Stochastic %K als %D moeten in de overbought zone liggen.
 
 ### Multi-timeframe variant (stobb.multi)
 
-Instead of checking one timeframe, the multi variant verifies the same conditions (below/above BB + Stochastic oversold/overbought) across **4 out of 6 consecutive timeframes**, starting from the signal interval upward. The first (lowest) interval must always qualify. Higher timeframes are checked by calculating indicators via `IndicatorEngine.CalculateIndicatorsForInterval`.
+In plaats van één timeframe te controleren, verifieert de multi-variant dezelfde condities (onder/boven BB + Stochastic oversold/overbought) over **4 van de 6 opeenvolgende timeframes**, te beginnen vanaf het signaalinterval naar boven. Het eerste (laagste) interval moet altijd kwalificeren. Hogere timeframes worden gecontroleerd door indicatoren te berekenen via `IndicatorEngine.CalculateIndicatorsForInterval`.
 
-### Give-up condition
+### Opgave-conditie
 
-The signal is abandoned when price crosses back past the SMA(20) middle line (close above SMA20 for long, close below SMA20 for short).
+Het signaal wordt opgegeven wanneer de prijs terugkruist voorbij de SMA(20) middenlijn (close boven SMA20 voor long, close onder SMA20 voor short).
 
-## Signal conditions summary
+## Signaalvoorwaarden
 
 ### Long entry (stobb)
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | `BBMinPercentage ≤ BB% ≤ BBMaxPercentage` | BB width within acceptable range |
-| 2 | Price ≤ Lower Bollinger Band | Open/close (or low) at or below the lower band |
-| 3 | Stochastic oversold | Both %K and %D below the oversold threshold |
+| 1 | `BBMinPercentage ≤ BB% ≤ BBMaxPercentage` | BB-breedte binnen aanvaardbaar bereik |
+| 2 | Prijs ≤ onderste Bollinger Band | Open/close (of low) op of onder de onderste band |
+| 3 | Stochastic oversold | Zowel %K als %D onder de oversold drempel |
 
 ### Short entry (stobb)
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | `BBMinPercentage ≤ BB% ≤ BBMaxPercentage` | BB width within acceptable range |
-| 2 | Price ≥ Upper Bollinger Band | Open/close (or high) at or above the upper band |
-| 3 | Stochastic overbought | Both %K and %D above the overbought threshold |
+| 1 | `BBMinPercentage ≤ BB% ≤ BBMaxPercentage` | BB-breedte binnen aanvaardbaar bereik |
+| 2 | Prijs ≥ bovenste Bollinger Band | Open/close (of high) op of boven de bovenste band |
+| 3 | Stochastic overbought | Zowel %K als %D boven de overbought drempel |
 
-## Optional additional checks
+## Optionele controles
 
-These checks are configured in the STOBB settings and only apply when enabled:
+Deze controles worden geconfigureerd in de STOBB-instellingen en zijn alleen actief wanneer ze zijn ingeschakeld:
 
-| Check | Setting | Description |
+| Controle | Instelling | Beschrijving |
 |-------|---------|-------------|
-| SBM MA conditions | `IncludeSoftSbm` | Require the SMA 200/50/20 lines to be in the correct order (bearish for long, bullish for short) |
-| SBM MA percentages + crossings | `IncludeSbmPercAndCrossing` | Require minimum percentage distance between MA lines and recent MA crossings |
-| RSI confirmation | `IncludeRsi` | Require RSI to also be in oversold/overbought territory |
-| Previous STOBB | `OnlyIfPreviousStobb` | Only fire if there was another STOBB signal in the recent past (confirms repeated extremes) |
+| SBM MA-condities | `IncludeSoftSbm` | Vereist dat de SMA 200/50/20 lijnen in de juiste volgorde staan (bearish voor long, bullish voor short) |
+| SBM MA-percentages + crossings | `IncludeSbmPercAndCrossing` | Vereist minimale percentageafstand tussen MA-lijnen en recente MA crossings |
+| RSI-bevestiging | `IncludeRsi` | Vereist dat RSI ook in oversold/overbought gebied is |
+| Vorig STOBB-signaal | `OnlyIfPreviousStobb` | Vuurt alleen als er recent eerder een STOBB-signaal was (bevestigt herhaalde extremen) |
 
-## Settings
+## Instellingen
 
-| Parameter | Default | Description |
+| Parameter | Standaard | Beschrijving |
 |-----------|---------|-------------|
-| `BBMinPercentage` | 1.50 | Minimum BB width percentage — filters out tight, choppy bands |
-| `BBMaxPercentage` | 5.0 | Maximum BB width percentage — filters out extreme volatility |
-| `UseLowHigh` | false | Use candle Low/High instead of Open/Close for band-crossing check |
-| `IncludeRsi` | false | Additionally require RSI oversold/overbought |
-| `IncludeSoftSbm` | false | Additionally require SBM MA line conditions |
-| `IncludeSbmPercAndCrossing` | false | Additionally require SBM MA percentage distances and crossings |
-| `OnlyIfPreviousStobb` | false | Only fire when a previous STOBB signal occurred in the last 5–60 candles |
+| `BBMinPercentage` | 1.50 | Minimaal BB-breedtepercentage — filtert krappe, choppy bands |
+| `BBMaxPercentage` | 5.0 | Maximaal BB-breedtepercentage — filtert extreme volatiliteit |
+| `UseLowHigh` | false | Gebruik candle Low/High in plaats van Open/Close voor band-crossing controle |
+| `IncludeRsi` | false | Vereist aanvullend RSI oversold/overbought |
+| `IncludeSoftSbm` | false | Vereist aanvullend SBM MA-lijncondities |
+| `IncludeSbmPercAndCrossing` | false | Vereist aanvullend SBM MA-percentageafstanden en crossings |
+| `OnlyIfPreviousStobb` | false | Vuurt alleen wanneer er een vorig STOBB-signaal was in de laatste 5–60 candles |
 
-## Indicators used
+## Gebruikte indicatoren
 
-| Indicator | Purpose |
+| Indicator | Doel |
 |-----------|---------|
-| Bollinger Bands (SMA 20, 2σ) | Band crossing detection + width filter |
-| Stochastic (%K, %D) | Oversold/overbought confirmation |
-| SMA(20) | Give-up threshold (middle BB line) |
-| RSI | Optional oversold/overbought confirmation |
-| SMA(50), SMA(200) | Optional SBM conditions |
-| Parabolic SAR | Used by SBM checks when enabled |
+| Bollinger Bands (SMA 20, 2σ) | Band-crossing detectie + breedtefilter |
+| Stochastic (%K, %D) | Oversold/overbought bevestiging |
+| SMA(20) | Opgavedrempel (midden BB-lijn) |
+| RSI | Optionele oversold/overbought bevestiging |
+| SMA(50), SMA(200) | Optionele SBM-condities |
+| Parabolic SAR | Gebruikt door SBM-controles wanneer ingeschakeld |
 
-## Strategy type
+## Strategietype
 
 - **Mean-reversion / Oversold-overbought**
-- The stobb.multi variant is more selective and produces fewer, higher-conviction signals.
+- De stobb.multi variant is selectiever en produceert minder, maar sterkere signalen.
 
-## File structure
+## Bestandsstructuur
 
 ```
 CryptoScanner.Analyzers/Stobb/
@@ -107,9 +107,9 @@ CryptoScanner.Analyzers/Stobb/
     └── SignalStobbMultiShort.cs           # Multi-TF short: 4/6 timeframes above BB + Stoch overbought
 ```
 
-Settings class: `CryptoScanner.Core/Settings/Strategy/StobbSettings.cs` (note: in the Core project, not the Analyzers project)
+Settings class: `CryptoScanner.Core/Settings/Strategy/StobbSettings.cs` (let op: in het Core-project, niet het Analyzers-project)
 Enum values: `CryptoSignalStrategy.Stobb = 6`, `CryptoSignalStrategy.StobbMulti = 7`
 
-## Registration
+## Registratie
 
-Registered as a production strategy in `AnalyzerRegistration.cs`. Strategy names in the UI: **stobb**, **stobb.multi**.
+Geregistreerd als productiestrategie in `AnalyzerRegistration.cs`. Strategienamen in de UI: **stobb**, **stobb.multi**.

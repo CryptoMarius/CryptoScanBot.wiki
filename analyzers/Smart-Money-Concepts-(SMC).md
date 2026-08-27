@@ -1,91 +1,91 @@
 # Smart Money Concepts — Order Blocks (SMC)
 
-## Overview
+## Overzicht
 
-The **SMC** strategy identifies supply and demand zones using the Smart Money Concepts (ICT) Order Block methodology. Zones are detected where a base of small-range candles precedes an expansion (large-range) candle, indicating institutional accumulation or distribution. Two signal variants exist:
+De **SMC**-strategie identificeert supply en demand zones met behulp van de Smart Money Concepts (ICT) Order Block methode. Zones worden gedetecteerd waar een basis van small-range candles voorafgaat aan een expansion (large-range) candle, wat wijst op institutionele accumulatie of distributie. Er bestaan twee signaalvarianten:
 
-- **smc** — fires on zone touch (wick enters the zone).
-- **smc.rejection** — fires on confirmed bounce (candle closes beyond the proximal edge after a recent zone test).
+- **smc** — vuurt bij zone touch (wick komt in de zone).
+- **smc.rejection** — vuurt bij bevestigde bounce (candle sluit voorbij de proximal edge na een recente zone test).
 
-This is a **production** strategy.
+Dit is een **productie**-strategie.
 
-## How it works
+## Hoe het werkt
 
-### Zone detection (ZoneSmc)
+### Zone-detectie (ZoneSmc)
 
-Order Block zones are identified using a base + expansion pattern:
+Order Block zones worden geïdentificeerd aan de hand van een basis + expansion patroon:
 
-1. **Base candles**: up to `BaseMaxCandles` (default 6) consecutive candles with range ≤ `BaseMaxRangeFactor` × average range (default 0.8×). These represent consolidation.
-2. **Expansion candle**: a candle with range ≥ `ExpansionMinRangeFactor` × average range (default 1.5×) and body ≥ `ExpansionBodyFraction` × range (default 50%). This represents the institutional move.
-3. Zone boundaries are set to the base candles' high/low.
-4. Zone strength: expansion ≥ `StrongExpansionFactor` (default 2.5×) = Strong; below = Weak.
-5. Optional `RequireOppositeBaseColor`: requires the last base candle to be opposite colour to the expansion (classical ICT definition).
+1. **Basis-candles**: maximaal `BaseMaxCandles` (standaard 6) opeenvolgende candles met range ≤ `BaseMaxRangeFactor` × gemiddelde range (standaard 0,8×). Deze vertegenwoordigen consolidatie.
+2. **Expansion candle**: een candle met range ≥ `ExpansionMinRangeFactor` × gemiddelde range (standaard 1,5×) en body ≥ `ExpansionBodyFraction` × range (standaard 50%). Dit vertegenwoordigt de institutionele beweging.
+3. Zonegrenzen worden ingesteld op de high/low van de basis-candles.
+4. Zonesterkte: expansion ≥ `StrongExpansionFactor` (standaard 2,5×) = Strong; daaronder = Weak.
+5. Optioneel `RequireOppositeBaseColor`: vereist dat de laatste basis-candle de tegenovergestelde kleur heeft van de expansion (klassieke ICT-definitie).
 
-### Signal: SMC touch (smc)
+### Signaal: SMC touch (smc)
 
-Iterates over `IntervalList` (default: `["1h"]`):
+Itereert over `IntervalList` (standaard: `["1h"]`):
 
-- **Long (demand zone)**: candle wick intersects zone (Low ≤ zone.Top AND High ≥ zone.Bottom). Zone must not be closed, TouchCount must be ≤ MaxTouches. If `OnlyStrong`: zone must be Strong.
-- **Short (supply zone)**: mirror logic.
+- **Long (demand zone)**: candle-wick snijdt de zone (Low ≤ zone.Top AND High ≥ zone.Bottom). Zone mag niet gesloten zijn, TouchCount moet ≤ MaxTouches zijn. Indien `OnlyStrong`: zone moet Strong zijn.
+- **Short (supply zone)**: spiegellogica.
 
-Alarm rate-limited to once per zone per hour.
+Alarm is beperkt tot maximaal één keer per zone per uur.
 
-### Signal: SMC rejection (smc.rejection)
+### Signaal: SMC rejection (smc.rejection)
 
-Confirmed bounce with lookback:
+Bevestigde bounce met lookback:
 
-- **Long**: current candle closes **above** zone.Top (proximal edge). Within the last `RejectionLookback` candles (default 3), at least one candle must have wicked into the zone. Signal price is set to zone.Top for limit-order entry.
-- **Short**: current candle closes **below** zone.Bottom. Lookback must show a candle that tested the zone.
+- **Long**: huidige candle sluit **boven** zone.Top (proximal edge). Binnen de laatste `RejectionLookback` candles (standaard 3) moet minstens één candle in de zone gewickt hebben. Signaalprijs wordt ingesteld op zone.Top voor limit-order entry.
+- **Short**: huidige candle sluit **onder** zone.Bottom. Lookback moet een candle tonen die de zone heeft getest.
 
-## Signal conditions summary
+## Signaalvoorwaarden
 
 ### Long entry (smc — touch)
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | Open demand zone exists | Zone with Side = Long, not closed |
-| 2 | Zone not exhausted | TouchCount ≤ MaxTouches |
-| 3 | Wick intersects zone | Low ≤ zone.Top AND High ≥ zone.Bottom |
-| 4 | Zone is Strong (optional) | When OnlyStrong is enabled |
+| 1 | Open demand zone bestaat | Zone met Side = Long, niet gesloten |
+| 2 | Zone niet uitgeput | TouchCount ≤ MaxTouches |
+| 3 | Wick snijdt zone | Low ≤ zone.Top AND High ≥ zone.Bottom |
+| 4 | Zone is Strong (optioneel) | Wanneer OnlyStrong is ingeschakeld |
 
 ### Long entry (smc.rejection — bounce)
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | Open demand zone exists | Zone with Side = Long, not closed |
-| 2 | Close > zone.Top | Price bounced above proximal edge |
-| 3 | Recent zone test | A candle within RejectionLookback wicked into the zone |
+| 1 | Open demand zone bestaat | Zone met Side = Long, niet gesloten |
+| 2 | Close > zone.Top | Prijs is teruggekaatst boven proximal edge |
+| 3 | Recente zone test | Een candle binnen RejectionLookback heeft in de zone gewickt |
 
-## Settings
+## Instellingen
 
-| Parameter | Default | Description |
+| Parameter | Standaard | Beschrijving |
 |-----------|---------|-------------|
-| `IntervalList` | ["1h"] | Timeframe intervals to monitor |
-| `AverageWindow` | 20 | Trailing window for average candle range |
-| `BaseMaxRangeFactor` | 0.8 | Base candle max range as fraction of average |
-| `ExpansionMinRangeFactor` | 1.5 | Expansion candle min range multiple |
-| `ExpansionBodyFraction` | 0.5 | Expansion body must be this fraction of range |
-| `StrongExpansionFactor` | 2.5 | Expansion factor for Strong classification |
-| `BaseMaxCandles` | 6 | Max consecutive small candles in one base |
-| `MaxBlocksPerInterval` | 50 | Max zones tracked per interval |
-| `RequireOppositeBaseColor` | false | Classical ICT: last base candle opposite colour |
-| `OnlyStrong` | false | Only fire on Strong zones |
-| `MaxTouches` | 1 | Max touches before zone exhaustion |
-| `RejectionLookback` | 3 | Candles to look back for zone test (rejection variant) |
+| `IntervalList` | ["1h"] | Timeframe-intervallen om te monitoren |
+| `AverageWindow` | 20 | Trailing venster voor gemiddelde candle-range |
+| `BaseMaxRangeFactor` | 0.8 | Maximale range van basis-candle als fractie van het gemiddelde |
+| `ExpansionMinRangeFactor` | 1.5 | Minimale range-vermenigvuldigingsfactor voor expansion candle |
+| `ExpansionBodyFraction` | 0.5 | Body van expansion moet deze fractie van de range zijn |
+| `StrongExpansionFactor` | 2.5 | Expansion-factor voor Strong-classificatie |
+| `BaseMaxCandles` | 6 | Maximaal opeenvolgende kleine candles in één basis |
+| `MaxBlocksPerInterval` | 50 | Maximaal aantal zones bijgehouden per interval |
+| `RequireOppositeBaseColor` | false | Klassiek ICT: laatste basis-candle tegenovergestelde kleur |
+| `OnlyStrong` | false | Alleen vuren op Strong zones |
+| `MaxTouches` | 1 | Maximale touches voordat de zone is uitgeput |
+| `RejectionLookback` | 3 | Candles om terug te kijken voor zone test (rejection-variant) |
 
-## Indicators used
+## Gebruikte indicatoren
 
-| Indicator | Purpose |
+| Indicator | Doel |
 |-----------|---------|
-| SMC zones (pre-calculated) | Base + expansion pattern detection |
-| Average candle range | Base/expansion classification |
+| SMC zones (voorberekend) | Basis + expansion patroondetectie |
+| Gemiddelde candle-range | Basis/expansion classificatie |
 
-## Strategy type
+## Strategietype
 
-- **Zone-based supply/demand (ICT Order Block)**
-- Production strategy
+- **Zone-gebaseerde supply/demand (ICT Order Block)**
+- Productiestrategie
 
-## File structure
+## Bestandsstructuur
 
 ```
 CryptoScanner.Analyzers/Smc/
@@ -104,6 +104,6 @@ CryptoScanner.Analyzers/Smc/
 Settings class: `CryptoScanner.Core/Settings/Strategy/SettingsSignalStrategySmc.cs`
 Enum values: `CryptoSignalStrategy.OrderBlock = 1004`, `CryptoSignalStrategy.OrderBlockRejection = 1006`
 
-## Registration
+## Registratie
 
-Registered as a **production** strategy in `AnalyzerRegistration.cs`. Strategy names in the UI: **smc**, **smc.rejection**.
+Geregistreerd als **productie**-strategie in `AnalyzerRegistration.cs`. Strategienamen in de UI: **smc**, **smc.rejection**.

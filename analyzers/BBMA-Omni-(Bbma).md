@@ -1,96 +1,96 @@
 # Bollinger Bands + Moving Average — BBMA Omni (Bbma)
 
-## Overview
+## Overzicht
 
-The **BBMA Omni** strategy is a port of the MQL5 "BBMA Oma Ally OmniView" indicator. It is a complex multi-timeframe hybrid strategy that classifies price action into discrete states (Extreme, CSD, CSM, TPW, MHV, Reentry, etc.) using Bollinger Bands, WMA zones, and EMA50. The signal fires on **Reentry** — a pullback to the WMA zone after a prior setup event — confirmed across three timeframes (LTF, MTF, HTF).
+De **BBMA Omni**-strategie is een port van de MQL5 "BBMA Oma Ally OmniView"-indicator. Het is een complexe multi-timeframe hybride strategie die prijsactie classificeert in discrete toestanden (Extreme, CSD, CSM, TPW, MHV, Reentry, etc.) met behulp van Bollinger Bands, WMA-zones en EMA50. Het signaal vuurt op **Reentry** — een pullback naar de WMA-zone na een eerdere setup-gebeurtenis — bevestigd over drie timeframes (LTF, MTF, HTF).
 
-This is an experimental strategy (DEBUG-only).
+Dit is een experimentele strategie (alleen in DEBUG).
 
-## How it works
+## Hoe het werkt
 
-### Three-timeframe framework
+### Drie-timeframe raamwerk
 
-The strategy operates on a fixed triplet of timeframes derived from the signal interval:
+De strategie werkt op een vaste drieling van timeframes afgeleid van het signaalinterval:
 
-| Role | Example (LTF = 1h) |
+| Rol | Voorbeeld (LTF = 1h) |
 |------|---------------------|
-| LTF (Low Timeframe) | 1h — current interval, where the signal fires |
-| MTF (Mid Timeframe) | 4h — confirmation layer |
-| HTF (High Timeframe) | 1d — trend bias and setup detection |
+| LTF (Low Timeframe) | 1h — huidig interval, waar het signaal vuurt |
+| MTF (Mid Timeframe) | 4h — bevestigingslaag |
+| HTF (High Timeframe) | 1d — trend-bias en setup-detectie |
 
-### OmniState classification
+### OmniState-classificatie
 
-Each candle is classified into one of these states:
+Elke candle wordt geclassificeerd in een van deze toestanden:
 
-| State | Description |
+| Toestand | Beschrijving |
 |-------|-------------|
-| **Extreme** | WMA zone pokes outside BB + wick rejection (exhaustion signal) |
-| **CSD (CSAK)** | BB-mid cross with price extending beyond WMA5/10 zone |
-| **CSAK2** | Continuation — price beyond mid/WMA without reaching the outer band |
-| **CSM (Momentum)** | Close beyond outer Bollinger Band |
-| **CSAA** | WMA zone pullback through mid-BB |
-| **Cross** | BB-mid or EMA50 crossover confirmed by the other level |
-| **TPW** | First WMA-zone touch after an Extreme |
-| **MHV** | Fractal pivot confirmed after TPW phase |
-| **RejectedEma50** | EMA50 wick rejection filtered by ATR body size |
-| **GapBbEma50** | EMA50 drifts outside BB, price returns inside |
-| **Reentry** | Pullback to WMA zone, close on the correct side of BB-mid |
+| **Extreme** | WMA-zone steekt buiten BB + wick-afwijzing (uitputtingssignaal) |
+| **CSD (CSAK)** | BB-mid crossover met prijs voorbij WMA5/10-zone |
+| **CSAK2** | Voortzetting — prijs voorbij mid/WMA zonder de buitenste band te bereiken |
+| **CSM (Momentum)** | Close voorbij de buitenste Bollinger Band |
+| **CSAA** | WMA-zone pullback door mid-BB |
+| **Cross** | BB-mid of EMA50 crossover bevestigd door het andere niveau |
+| **TPW** | Eerste WMA-zone touch na een Extreme |
+| **MHV** | Fractal-draaipunt bevestigd na TPW-fase |
+| **RejectedEma50** | EMA50 wick-afwijzing gefilterd op ATR body-grootte |
+| **GapBbEma50** | EMA50 drijft buiten BB, prijs keert terug naar binnen |
+| **Reentry** | Pullback naar WMA-zone, close aan de juiste kant van BB-mid |
 
-### Signal flow
+### Signaalstroom
 
-1. **LTF** must be in **Reentry** state.
-2. Walk back up to 30 LTF bars to find the preceding trigger (Extreme, TPW, MHV, CSM, CSD, RejectedEma50, or GapBbEma50).
-3. **HTF** must also be in Reentry with a confirmed setup (priority: MHV > TPW > CSM > CSD).
-4. **HTF trend filter** (long): EMA50 below BB-mid AND WMA05Low below BB-mid.
-5. Code match: HTF = 'R' (Reentry) AND LTF lookback code ≠ '-' or 'R'.
+1. **LTF** moet in **Reentry**-toestand zijn.
+2. Loop maximaal 30 LTF-bars terug om de voorafgaande trigger te vinden (Extreme, TPW, MHV, CSM, CSD, RejectedEma50 of GapBbEma50).
+3. **HTF** moet ook in Reentry zijn met een bevestigde setup (prioriteit: MHV > TPW > CSM > CSD).
+4. **HTF trend-filter** (long): EMA50 onder BB-mid EN WMA05Low onder BB-mid.
+5. Code-match: HTF = 'R' (Reentry) EN LTF lookback-code ≠ '-' of 'R'.
 
-### Give-up condition
+### Opgave-conditie
 
-An opposite-side **Extreme** on the current candle abandons the signal (e.g., bearish Extreme kills a waiting long signal).
+Een tegengestelde **Extreme** op de huidige candle breekt het signaal af (bijv. een bearish Extreme annuleert een wachtend long signaal).
 
-## Signal conditions summary
+## Signaalvoorwaarden
 
 ### Long entry (bbma.omni)
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | LTF state = Reentry | Pullback to WMA zone, close above BB-mid |
-| 2 | LTF trigger found (≤30 bars back) | Preceding Extreme, TPW, MHV, CSM, CSD, etc. |
-| 3 | HTF trend bullish | EMA50 < BB-mid AND WMA05Low < BB-mid |
-| 4 | HTF state = Reentry + setup | Reentry confirmed by MHV/TPW/CSM/CSD lookback |
-| 5 | Code match | HTF code = 'R', LTF trigger code ≠ '-' or 'R' |
+| 1 | LTF toestand = Reentry | Pullback naar WMA-zone, close boven BB-mid |
+| 2 | LTF trigger gevonden (≤30 bars terug) | Voorafgaande Extreme, TPW, MHV, CSM, CSD, etc. |
+| 3 | HTF trend bullish | EMA50 < BB-mid EN WMA05Low < BB-mid |
+| 4 | HTF toestand = Reentry + setup | Reentry bevestigd door MHV/TPW/CSM/CSD lookback |
+| 5 | Code-match | HTF code = 'R', LTF trigger-code ≠ '-' of 'R' |
 
 ### Short entry (bbma.omni)
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | LTF state = Reentry | Pullback to WMA zone, close below BB-mid |
-| 2 | LTF trigger found (≤30 bars back) | Preceding bearish setup event |
-| 3 | HTF trend bearish | EMA50 > BB-mid AND WMA05High > BB-mid |
-| 4 | HTF state = Reentry + setup | Reentry confirmed by matching setup lookback |
-| 5 | Code match | HTF code = 'R', LTF trigger code ≠ '-' or 'R' |
+| 1 | LTF toestand = Reentry | Pullback naar WMA-zone, close onder BB-mid |
+| 2 | LTF trigger gevonden (≤30 bars terug) | Voorafgaande bearish setup-gebeurtenis |
+| 3 | HTF trend bearish | EMA50 > BB-mid EN WMA05High > BB-mid |
+| 4 | HTF toestand = Reentry + setup | Reentry bevestigd door overeenkomende setup lookback |
+| 5 | Code-match | HTF code = 'R', LTF trigger-code ≠ '-' of 'R' |
 
-## Settings
+## Instellingen
 
-No strategy-specific settings beyond the base class. Sound files: `sound-bbma-long.wav` / `sound-bbma-short.wav`.
+Geen strategie-specifieke instellingen buiten de basisklasse. Geluidsbestanden: `sound-bbma-long.wav` / `sound-bbma-short.wav`.
 
-## Indicators used
+## Gebruikte indicatoren
 
-| Indicator | Purpose |
+| Indicator | Doel |
 |-----------|---------|
-| SMA(20) | BB mid-line (basis) |
-| Bollinger Bands (20, 2σ) | Band classification (Extreme, CSM, CSD) |
-| WMA05High / WMA05Low | WMA zone boundaries (Reentry, TPW detection) |
-| WMA10High / WMA10Low | Extended WMA zone for CSD/CSAK classification |
-| EMA(50) | Trend filter + RejectedEma50 / GapBbEma50 states |
-| ATR(14) | Body-size filter for EMA50 rejection |
+| SMA(20) | BB middenlijn (basis) |
+| Bollinger Bands (20, 2σ) | Bandclassificatie (Extreme, CSM, CSD) |
+| WMA05High / WMA05Low | WMA-zonegrenzen (Reentry, TPW-detectie) |
+| WMA10High / WMA10Low | Uitgebreide WMA-zone voor CSD/CSAK-classificatie |
+| EMA(50) | Trend-filter + RejectedEma50 / GapBbEma50-toestanden |
+| ATR(14) | Body-groottefilter voor EMA50-afwijzing |
 
-## Strategy type
+## Strategietype
 
-- **Multi-timeframe hybrid** (mean-reversion entries within a trend-following framework)
-- Experimental (DEBUG-only)
+- **Multi-timeframe hybride** (mean-reversion entries binnen een trend-following raamwerk)
+- Experimenteel (alleen in DEBUG)
 
-## File structure
+## Bestandsstructuur
 
 ```
 CryptoScanner.Analyzers/Bbma/
@@ -106,8 +106,8 @@ CryptoScanner.Analyzers/Bbma/
     └── SignalBbmaOmniShort.cs            # Short: bearish Reentry + HTF trend
 ```
 
-Enum value: `CryptoSignalStrategy.BbmaOmni = 43`
+Enum-waarde: `CryptoSignalStrategy.BbmaOmni = 43`
 
-## Registration
+## Registratie
 
-Registered as a DEBUG-only strategy in `AnalyzerRegistration.cs`. Strategy name in the UI: **bbma.omni**.
+Geregistreerd als DEBUG-only strategie in `AnalyzerRegistration.cs`. Strategienaam in de UI: **bbma.omni**.

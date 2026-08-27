@@ -1,67 +1,67 @@
 # Trend Following (Trend)
 
-## Overview
+## Overzicht
 
-The **Trend** strategy fires on primary market trend changes detected via ZigZag analysis. It signals the moment a downtrend transitions to an uptrend (long) or vice versa (short). The step-in logic then waits for a pullback pivot before confirming entry. This is an experimental strategy (DEBUG-only).
+De **Trend**-strategie vuurt op primaire markt-trendwijzigingen gedetecteerd via ZigZag-analyse. Het signaleert het moment dat een downtrend overgaat in een uptrend (long) of omgekeerd (short). De step-in logica wacht vervolgens op een pullback pivot voordat de entry wordt bevestigd. Dit is een experimentele strategie (alleen DEBUG).
 
-## How it works
+## Hoe het werkt
 
-### Phase 1: Trend change detection
+### Fase 1: Trendwijziging-detectie
 
-The strategy calculates the primary market trend using `MarketTrend.CalculateMarketTrendAsync`. A signal fires when the trend flips:
-- **Long**: previous trend was Bearish → current trend is Bullish.
-- **Short**: previous trend was Bullish → current trend is Bearish.
+De strategie berekent de primaire markttrend met behulp van `MarketTrend.CalculateMarketTrendAsync`. Een signaal vuurt wanneer de trend flipt:
+- **Long**: vorige trend was Bearish → huidige trend is Bullish.
+- **Short**: vorige trend was Bullish → huidige trend is Bearish.
 
-Only intervals ≥ 10m are evaluated. A deduplication guard prevents multiple signals for the same trend transition.
+Alleen intervallen ≥ 10m worden geëvalueerd. Een deduplicatie-guard voorkomt meerdere signalen voor dezelfde trendovergang.
 
-### Phase 2: Step-in (AllowStepIn)
+### Fase 2: Step-in (AllowStepIn)
 
-After the initial signal, the strategy waits for a confirmed pullback before stepping in:
+Na het initiële signaal wacht de strategie op een bevestigde pullback voordat wordt ingestapt:
 
-1. **Long**: wait for a ZigZag Low pivot to form (the pullback creates a higher low). Then: current candle must close above the pivot value, and the candle must be bullish (Close > Open).
-2. **Short**: wait for a ZigZag High pivot. Candle must close below pivot, must be bearish.
+1. **Long**: wacht tot er een ZigZag Low pivot vormt (de pullback creëert een higher low). Vervolgens: de huidige candle moet sluiten boven de pivotwaarde, en de candle moet bullish zijn (Close > Open).
+2. **Short**: wacht op een ZigZag High pivot. Candle moet sluiten onder de pivot, moet bearish zijn.
 
-### Give-up conditions
+### Opgave-condities
 
-- **Trend revert**: if the primary trend flips back (Bullish → Bearish for long), the signal is immediately abandoned.
-- **Time budget**: once a pullback pivot has formed, the signal is abandoned if price does not resume within 5 candles (counted from the pivot, not the original signal).
-- **While waiting for pivot**: no time limit — only a trend revert cancels.
+- **Trend keert terug**: als de primaire trend terugflipt (Bullish → Bearish voor long) wordt het signaal onmiddellijk opgegeven.
+- **Tijdsbudget**: zodra een pullback pivot is gevormd, wordt het signaal opgegeven als de prijs niet hervat binnen 5 candles (geteld vanaf de pivot, niet het oorspronkelijke signaal).
+- **Tijdens wachten op pivot**: geen tijdslimiet — alleen een trendterugkeer annuleert.
 
-## Signal conditions summary
+## Signaalvoorwaarden
 
 ### Long entry
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | Trend flip: Bearish → Bullish | Primary ZigZag trend changed |
-| 2 | Interval ≥ 10m | Small intervals excluded |
-| 3 | Not already fired | One signal per transition |
+| 1 | Trend flip: Bearish → Bullish | Primaire ZigZag trend is gewijzigd |
+| 2 | Interval ≥ 10m | Kleine intervallen zijn uitgesloten |
+| 3 | Nog niet gevuurd | Eén signaal per overgang |
 
 ### Step-in (long)
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | ZigZag Low pivot formed | Pullback creates a higher low |
-| 2 | Close > pivot value | Price resumes above pullback |
-| 3 | Close > Open | Bullish confirmation candle |
+| 1 | ZigZag Low pivot gevormd | Pullback creëert een higher low |
+| 2 | Close > pivotwaarde | Prijs hervat boven de pullback |
+| 3 | Close > Open | Bullish bevestigingscandle |
 
-## Settings
+## Instellingen
 
-No strategy-specific settings beyond the base class. Sound files: `sound-trend-oversold.wav` / `sound-trend-overbought.wav`.
+Geen strategie-specifieke instellingen naast de basisklasse. Geluidsbestanden: `sound-trend-oversold.wav` / `sound-trend-overbought.wav`.
 
-## Indicators used
+## Gebruikte indicatoren
 
-| Indicator | Purpose |
+| Indicator | Doel |
 |-----------|---------|
-| ZigZag (Primary) | Trend detection and pivot identification |
-| MarketTrend | Trend state calculation |
+| ZigZag (Primary) | Trenddetectie en pivotidentificatie |
+| MarketTrend | Trendstatusberekening |
 
-## Strategy type
+## Strategietype
 
 - **Trend-following**
-- Experimental (DEBUG-only)
+- Experimenteel (alleen DEBUG)
 
-## File structure
+## Bestandsstructuur
 
 ```
 CryptoScanner.Analyzers/Trend/
@@ -75,6 +75,6 @@ CryptoScanner.Analyzers/Trend/
 
 Enum value: `CryptoSignalStrategy.Trend = 31`
 
-## Registration
+## Registratie
 
-Registered as a DEBUG-only strategy in `AnalyzerRegistration.cs`. Strategy name in the UI: **trend**.
+Geregistreerd als een DEBUG-only strategie in `AnalyzerRegistration.cs`. Strategienaam in de UI: **trend**.

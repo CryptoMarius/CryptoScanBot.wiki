@@ -1,88 +1,88 @@
 # Stochastic + RSI (StoRsi / STORSI)
 
-## Overview
+## Overzicht
 
-The **StoRsi** strategy (also known as WGHM — Wave Generation High Momentum) detects extreme oversold/overbought conditions by requiring **both** the Stochastic oscillator and RSI to be in their extreme zones simultaneously. This dual-momentum confirmation produces fewer but higher-conviction signals compared to checking either indicator alone.
+De **StoRsi**-strategie (ook bekend als WGHM — Wave Generation High Momentum) detecteert extreme oversold/overbought condities door te vereisen dat **zowel** de Stochastic oscillator als RSI zich gelijktijdig in hun extreme zones bevinden. Deze dubbele momentum-bevestiging levert minder maar sterkere signalen op vergeleken met het controleren van één indicator alleen.
 
-Based on the TradingView indicator [WGHBM](https://www.tradingview.com/script/0F1sNM49-WGHBM/).
+Gebaseerd op de TradingView indicator [WGHBM](https://www.tradingview.com/script/0F1sNM49-WGHBM/).
 
-Two variants exist:
-- **storsi** — single-timeframe signal.
-- **storsi.multi** — multi-timeframe confirmation: both Stochastic AND RSI must be simultaneously oversold/overbought across 4 consecutive timeframes.
+Twee varianten bestaan:
+- **storsi** — signaal op één timeframe.
+- **storsi.multi** — multi-timeframe bevestiging: zowel Stochastic ALS RSI moeten gelijktijdig oversold/overbought zijn over 4 opeenvolgende timeframes.
 
-## How it works
+## Hoe het werkt
 
-### Phase 1: Bollinger Bands width filter
+### Fase 1: Bollinger Bands breedte-filter
 
-The BB width percentage must be within a configurable range. This is the same volatility gate used by STOBB.
+Het BB-breedtepercentage moet binnen een instelbaar bereik liggen. Dit is dezelfde volatiliteitspoort die door STOBB wordt gebruikt.
 
-### Phase 2: Stochastic + RSI double confirmation
+### Fase 2: Stochastic + RSI dubbele bevestiging
 
-- **Long**: Stochastic must be oversold AND RSI must be oversold (with optional adjustment via `AddRsiAmount`).
-- **Short**: Stochastic must be overbought AND RSI must be overbought.
+- **Long**: Stochastic moet oversold zijn EN RSI moet oversold zijn (met optionele aanpassing via `AddRsiAmount`).
+- **Short**: Stochastic moet overbought zijn EN RSI moet overbought zijn.
 
 ### Multi-timeframe variant (storsi.multi)
 
-The conditions must hold across **4 out of 6 consecutive timeframes**, starting from the signal interval upward. The first (lowest) interval must always qualify.
+De condities moeten gelden over **4 van de 6 opeenvolgende timeframes**, te beginnen vanaf het signaalinterval naar boven. Het eerste (laagste) interval moet altijd kwalificeren.
 
-An important detail: on higher timeframes, the oversold/overbought thresholds are progressively **relaxed** (by −2 per step for both RSI and Stochastic). This is intentional — higher timeframes rarely reach the same extremes as lower ones, so the threshold is loosened to make the multi-TF check feasible.
+Een belangrijk detail: op hogere timeframes worden de oversold/overbought drempels progressief **versoepeld** (met −2 per stap voor zowel RSI als Stochastic). Dit is bewust — hogere timeframes bereiken zelden dezelfde extremen als lagere, dus de drempel wordt losser gemaakt om de multi-timeframe controle haalbaar te maken.
 
-### Give-up condition
+### Opgave-conditie
 
-Same as STOBB: the signal is abandoned when price crosses back past the SMA(20) middle line.
+Hetzelfde als STOBB: het signaal wordt opgegeven wanneer de prijs terugkruist voorbij de SMA(20) middenlijn.
 
-## Signal conditions summary
+## Signaalvoorwaarden
 
 ### Long entry (storsi)
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | `BBMinPercentage ≤ BB% ≤ BBMaxPercentage` | BB width within range |
-| 2 | Stochastic oversold | %K and %D below oversold threshold |
-| 3 | RSI oversold | RSI below oversold threshold (adjusted by `AddRsiAmount`) |
+| 1 | `BBMinPercentage ≤ BB% ≤ BBMaxPercentage` | BB-breedte binnen bereik |
+| 2 | Stochastic oversold | %K en %D onder oversold drempel |
+| 3 | RSI oversold | RSI onder oversold drempel (aangepast door `AddRsiAmount`) |
 
 ### Short entry (storsi)
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | `BBMinPercentage ≤ BB% ≤ BBMaxPercentage` | BB width within range |
-| 2 | Stochastic overbought | %K and %D above overbought threshold |
-| 3 | RSI overbought | RSI above overbought threshold (adjusted by `AddRsiAmount`) |
+| 1 | `BBMinPercentage ≤ BB% ≤ BBMaxPercentage` | BB-breedte binnen bereik |
+| 2 | Stochastic overbought | %K en %D boven overbought drempel |
+| 3 | RSI overbought | RSI boven overbought drempel (aangepast door `AddRsiAmount`) |
 
-## Optional additional checks
+## Optionele controles
 
-| Check | Setting | Description |
+| Controle | Instelling | Beschrijving |
 |-------|---------|-------------|
-| BB position | `CheckBollingerBandsCondition` | Require price to be in the lower/upper part of the Bollinger Bands (last 3 candles within 5% of the band edge) |
-| Skip first signal | `SkipFirstSignal` | Ignore the first StoRsi signal — only fire on the second occurrence within 3 candles (confirms persistence) |
+| BB-positie | `CheckBollingerBandsCondition` | Vereist dat de prijs zich in het onderste/bovenste deel van de Bollinger Bands bevindt (laatste 3 candles binnen 5% van de band-rand) |
+| Eerste signaal overslaan | `SkipFirstSignal` | Negeer het eerste StoRsi-signaal — vuurt alleen op het tweede voorkomen binnen 3 candles (bevestigt persistentie) |
 
-## Settings
+## Instellingen
 
-| Parameter | Default | Description |
+| Parameter | Standaard | Beschrijving |
 |-----------|---------|-------------|
-| `BBMinPercentage` | 1.50 | Minimum BB width percentage |
-| `BBMaxPercentage` | 100.0 | Maximum BB width percentage (effectively disabled by default) |
-| `AddRsiAmount` | 0 | Adjustment to the RSI oversold/overbought threshold. Positive = stricter, negative = looser. |
-| `CheckBollingerBandsCondition` | false | Additionally require price to be near the BB edge |
-| `CheckMacdRecovery` | false | Reserved setting (not currently used in signal logic) |
-| `SkipFirstSignal` | false | Skip the first StoRsi and only signal on the second within 3 candles |
+| `BBMinPercentage` | 1.50 | Minimaal BB-breedtepercentage |
+| `BBMaxPercentage` | 100.0 | Maximaal BB-breedtepercentage (effectief standaard uitgeschakeld) |
+| `AddRsiAmount` | 0 | Aanpassing van de RSI oversold/overbought drempel. Positief = strenger, negatief = losser. |
+| `CheckBollingerBandsCondition` | false | Vereist aanvullend dat de prijs nabij de BB-rand is |
+| `CheckMacdRecovery` | false | Gereserveerde instelling (momenteel niet gebruikt in signaallogica) |
+| `SkipFirstSignal` | false | Sla het eerste StoRsi-signaal over en geef alleen een signaal op het tweede binnen 3 candles |
 
-## Indicators used
+## Gebruikte indicatoren
 
-| Indicator | Purpose |
+| Indicator | Doel |
 |-----------|---------|
-| Stochastic (%K, %D) | Oversold/overbought detection |
-| RSI | Second momentum confirmation |
-| Bollinger Bands (SMA 20, 2σ) | Width filter + optional position check |
-| SMA(20) | Give-up threshold |
+| Stochastic (%K, %D) | Oversold/overbought detectie |
+| RSI | Tweede momentum-bevestiging |
+| Bollinger Bands (SMA 20, 2σ) | Breedtefilter + optionele positiecontrole |
+| SMA(20) | Opgavedrempel |
 
-## Strategy type
+## Strategietype
 
 - **Mean-reversion / Oversold-overbought**
-- More selective than STOBB because it requires two independent momentum indicators to agree.
-- The multi variant is intentionally strict: it only fires during broad market selloffs/rallies where extreme conditions have propagated from low to high timeframes.
+- Selectiever dan STOBB omdat het vereist dat twee onafhankelijke momentum-indicatoren overeenstemmen.
+- De multi-variant is bewust streng: hij vuurt alleen tijdens brede markt-selloffs/rallies waarbij extreme condities zich van lage naar hoge timeframes hebben verspreid.
 
-## File structure
+## Bestandsstructuur
 
 ```
 CryptoScanner.Analyzers/Storsi/
@@ -105,6 +105,6 @@ CryptoScanner.Analyzers/Storsi/
 
 Enum values: `CryptoSignalStrategy.StoRsi = 10`, `CryptoSignalStrategy.StoRsiMulti = 11`
 
-## Registration
+## Registratie
 
-Registered as a production strategy in `AnalyzerRegistration.cs`. Strategy names in the UI: **storsi**, **storsi.multi**.
+Geregistreerd als productiestrategie in `AnalyzerRegistration.cs`. Strategienamen in de UI: **storsi**, **storsi.multi**.

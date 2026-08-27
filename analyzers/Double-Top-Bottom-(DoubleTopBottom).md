@@ -1,20 +1,20 @@
 # Double Top / Double Bottom (DoubleTopBottom)
 
-## Overview
+## Overzicht
 
-The **DoubleTopBottom** strategy is an experimental placeholder for recognising classic double top and double bottom reversal patterns. It is currently **non-functional** — the signal logic is entirely commented out and no strategies are registered. The source notes: "This was just a thought, there is lots of noise!!!!"
+De **DoubleTopBottom**-strategie is een experimentele placeholder voor het herkennen van klassieke double top- en double bottom-omkeerpatronen. De strategie is momenteel **niet functioneel** — de signaallogica is volledig uitgecommentarieerd en er zijn geen strategieen geregistreerd. De broncode vermeldt: "This was just a thought, there is lots of noise!!!!"
 
 ## Status
 
-- No strategies registered (the `Strategies` list in the plugin is empty).
-- The only signal file (`SignalDoubleTopBottomShort.cs`) has its `IsSignal()` logic fully commented out.
-- This strategy serves as a skeleton for future experimentation.
+- Geen strategieen geregistreerd (de `Strategies`-lijst in de plugin is leeg).
+- Het enige signaalbestand (`SignalDoubleTopBottomShort.cs`) heeft de volledige `IsSignal()`-logica uitgecommentarieerd.
+- Deze strategie dient als skelet voor toekomstige experimenten.
 
-## Intended approach
+## Beoogde aanpak
 
-The original concept was to detect double-top and double-bottom chart patterns, but the high false-positive rate ("lots of noise") prevented a working implementation.
+Het oorspronkelijke concept was om double-top- en double-bottom-patronen te detecteren, maar het hoge percentage fout-positieven ("lots of noise") heeft een werkende implementatie verhinderd.
 
-## File structure
+## Bestandsstructuur
 
 ```
 CryptoScanner.Analyzers/DoubleTopBottom/
@@ -25,11 +25,11 @@ CryptoScanner.Analyzers/DoubleTopBottom/
     └── SignalDoubleTopBottomShort.cs          # Entirely commented out
 ```
 
-## Strategy type
+## Strategietype
 
-- **Pattern recognition (placeholder / non-functional)**
-- Experimental (DEBUG-only, no active registration)
+- **Patroonherkenning (placeholder / niet functioneel)**
+- Experimenteel (alleen DEBUG, geen actieve registratie)
 
-## Registration
+## Registratie
 
-Not registered. The plugin exists but has an empty strategies list.
+Niet geregistreerd. De plugin bestaat maar heeft een lege strategieenlijst.

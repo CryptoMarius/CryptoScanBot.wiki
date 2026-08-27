@@ -7,16 +7,21 @@ De Crypto scanner was initieel alleen bedoeld voor het genereren van oversold si
 Het doel van deze applicatie is om diverse type signalen te genereren (STOBB, SBM, STORSI, JUMP en meer). Deze signalen kunnen worden gebruikt om op vooraf ingestelde condities in te kunnen stappen in de crypto markt. Bij al deze signalen geldt dat er enkel bepaalde condities zijn opgetreden — valideer altijd alsnog de markt- en muntcondities voordat je ergens instapt.
 
 De applicatie ondersteunt momenteel de volgende exchanges:
-- Binance (Spot + Futures)
+- Alpaca (aandelen) — **experimenteel**, nog nooit opgestart of getest
+- Binance (Spot + Perpetual)
+- BitMart (Perpetual)
 - Bitvavo (Spot)
-- Blofin (Futures)
-- Bybit (Spot + Futures)
+- BloFin (Perpetual)
+- Bybit (Spot + Perpetual)
 - Bybit EU (Spot)
-- HyperLiquid (Spot)
-- Kraken (Spot + Futures)
-- Kucoin (Spot)
-- Mexc (Spot)
-- OKX (Spot + Futures)
+- Coinbase (Spot)
+- HyperLiquid (Spot + Perpetual)
+- Kraken (Spot + Perpetual)
+- Kucoin (Spot + Perpetual)
+- Mexc (Spot + Perpetual)
+- Okx (Spot + Perpetual + XPerp)
+
+De markten die tot 27 augustus 2026 "Futures" heetten, heten nu "Perpetual". Dat is geen andere markt maar een juistere naam: een future loopt af op een vaste dag, en deze contracten doen dat nooit. Een snelkoppeling met de oude naam blijft werken, de scanner vertaalt hem.
 
 ## Disclaimer
 

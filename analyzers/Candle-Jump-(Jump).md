@@ -1,71 +1,71 @@
 # Candle Jump (Jump)
 
-## Overview
+## Overzicht
 
-The **Jump** strategy detects sudden, sharp price movements — a percentage-based spike within a short window of candles. It does not use any technical indicators; it is purely price-action based. This makes it the simplest strategy in the scanner but also one of the most universal — it works on any market condition and any timeframe.
+De **Jump**-strategie detecteert plotselinge, scherpe koersbewegingen — een procentuele piek binnen een kort venster van candles. Er worden geen technische indicatoren gebruikt; de strategie is puur gebaseerd op price-action. Dit maakt het de eenvoudigste strategie in de scanner, maar ook een van de meest universele — hij werkt onder alle marktomstandigheden en op elk tijdsinterval.
 
-## How it works
+## Hoe het werkt
 
-The strategy examines the last `CandlesLookbackCount` candles and finds the lowest and highest price points within that window. It then checks two things:
+De strategie bekijkt de laatste `CandlesLookbackCount` candles en vindt het laagste en hoogste prijspunt binnen dat venster. Vervolgens worden twee dingen gecontroleerd:
 
-1. **Direction**: did the low come before the high (= upward jump) or did the high come before the low (= downward jump)?
-2. **Magnitude**: is the percentage move from low to high at least `CandlePercentage`%?
+1. **Richting**: kwam het dieptepunt vóór het hoogtepunt (= opwaartse jump) of kwam het hoogtepunt vóór het dieptepunt (= neerwaartse jump)?
+2. **Grootte**: is de procentuele beweging van laag naar hoog minimaal `CandlePercentage`%?
 
-If both conditions are met, the signal fires:
-- **Long**: the minimum was reached before the maximum (price moved up sharply).
-- **Short**: the maximum was reached before the minimum (price moved down sharply).
+Als aan beide voorwaarden is voldaan, wordt het signaal afgegeven:
+- **Long**: het minimum werd bereikt vóór het maximum (koers steeg scherp).
+- **Short**: het maximum werd bereikt vóór het minimum (koers daalde scherp).
 
 ### No give-up override
 
-Jump uses the default `GiveUp` behavior from `SignalCreateBase` — there is no strategy-specific give-up logic. The base class handles timeout-based expiry.
+Jump gebruikt het standaard `GiveUp`-gedrag van `SignalCreateBase` — er is geen strategiespecifieke give-up-logica. De basisklasse handelt het verlopen op basis van tijd af.
 
 ### No additional checks
 
-Jump has no `AdditionalChecks` — no indicator confirmations, no trend filters, no BB conditions. The raw price move is the signal.
+Jump heeft geen `AdditionalChecks` — geen indicatorbevestigingen, geen trendfilters, geen BB-voorwaarden. De ruwe koersbeweging is het signaal.
 
-## Signal conditions summary
+## Signaalvoorwaarden
 
 ### Long entry
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | Min before max in lookback window | Price rose: lowest point appeared before highest point |
-| 2 | `(max / min - 1) × 100 ≥ CandlePercentage` | The rise is at least N% |
+| 1 | Min vóór max in lookback-venster | Koers steeg: het laagste punt verscheen vóór het hoogste punt |
+| 2 | `(max / min - 1) × 100 ≥ CandlePercentage` | De stijging is minimaal N% |
 
 ### Short entry
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | Max before min in lookback window | Price dropped: highest point appeared before lowest point |
-| 2 | `(max / min - 1) × 100 ≥ CandlePercentage` | The drop is at least N% |
+| 1 | Max vóór min in lookback-venster | Koers daalde: het hoogste punt verscheen vóór het laagste punt |
+| 2 | `(max / min - 1) × 100 ≥ CandlePercentage` | De daling is minimaal N% |
 
-## Settings
+## Instellingen
 
-| Parameter | Default | Description |
+| Parameter | Standaard | Beschrijving |
 |-----------|---------|-------------|
-| `CandlesLookbackCount` | 5 | Number of candles to scan for the price jump |
-| `CandlePercentage` | 4.0 | Minimum percentage move required to trigger a signal |
-| `UseLowHighCalculation` | false | Use candle Low/High for price extremes instead of Open/Close |
+| `CandlesLookbackCount` | 5 | Aantal candles dat wordt gescand op een koerssprong |
+| `CandlePercentage` | 4.0 | Minimaal vereist percentage beweging om een signaal af te geven |
+| `UseLowHighCalculation` | false | Gebruik candle Low/High voor prijsextremen in plaats van Open/Close |
 
-## Indicators used
+## Gebruikte indicatoren
 
-None. This is a pure price-action strategy.
+Geen. Dit is een pure price-action-strategie.
 
-## Strategy type
+## Strategietype
 
-- **Momentum / Price spike detection**
-- Not trend-following and not mean-reversion — it simply detects sharp moves in either direction.
-- Commonly used as an alerting tool rather than a trading signal.
-- Lower `CandlePercentage` values produce many signals; values above 5% typically catch only significant market events.
+- **Momentum / detectie van koerspieken**
+- Niet trend-following en niet mean-reversion — detecteert simpelweg scherpe bewegingen in beide richtingen.
+- Wordt vaak gebruikt als waarschuwingstool in plaats van als handelssignaal.
+- Lagere `CandlePercentage`-waarden produceren veel signalen; waarden boven 5% vangen doorgaans alleen significante marktgebeurtenissen.
 
-## Tuning tips
+## Afsteltips
 
-- **Alert-only use**: set `CandlePercentage` high (e.g. 6–10%) to catch only major pumps/dumps.
-- **Trading use**: combine with other strategies or entry conditions to filter false breakouts.
-- **Lookback window**: shorter windows (2–3 candles) catch sharper, more violent spikes; longer windows (8–10) also catch more gradual but sustained moves.
-- **Low/High vs Open/Close**: enabling `UseLowHighCalculation` includes wicks in the calculation, which captures flash-wick events but may also trigger on wicks that immediately reversed.
+- **Alleen als alert**: stel `CandlePercentage` hoog in (bijv. 6–10%) om alleen grote pumps/dumps te vangen.
+- **Als handelssignaal**: combineer met andere strategieën of instapvoorwaarden om valse breakouts te filteren.
+- **Lookback-venster**: kortere vensters (2–3 candles) vangen scherpere, heftigere pieken; langere vensters (8–10) vangen ook meer geleidelijke maar aanhoudende bewegingen.
+- **Low/High vs Open/Close**: het inschakelen van `UseLowHighCalculation` neemt wicks mee in de berekening, wat flash-wick-events vangt maar ook kan triggeren op wicks die direct omkeerden.
 
-## File structure
+## Bestandsstructuur
 
 ```
 CryptoScanner.Analyzers/Jump/
@@ -83,8 +83,8 @@ CryptoScanner.Analyzers/Jump/
     └── SignalCandleJumpShort.cs           # Short signal: sharp price decrease in lookback window
 ```
 
-Enum value: `CryptoSignalStrategy.Jump = 0`
+Enum-waarde: `CryptoSignalStrategy.Jump = 0`
 
-## Registration
+## Registratie
 
-Registered as a production strategy in `AnalyzerRegistration.cs`. Strategy name in the UI: **jump**.
+Geregistreerd als productiestrategie in `AnalyzerRegistration.cs`. Strategienaam in de UI: **jump**.

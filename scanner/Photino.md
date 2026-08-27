@@ -37,12 +37,12 @@ De instellingendialoog bevat dezelfde tabbladen als de Avalonia-versie: Algemeen
 De Photino-versie gebruikt dezelfde opstart parameters als de standaard scanner:
 
 ```
-CryptoScanBot.Photino.exe -e "OKX Futures" -f "E:\CryptoScanBot\Data\OKX\Futures"
+CryptoScanBot.Photino.exe -e "Okx Perpetual" -f "E:\CryptoScanBot\Data\Okx\Perpetual"
 ```
 
 | Parameter | Beschrijving |
 |-----------|-------------|
-| `-e` | Exchange naam (bijv. "Binance Spot", "Bybit Futures") |
+| `-e` | Marktnaam (bijv. "Binance Spot", "Bybit Perpetual") |
 | `-f` | Data folder pad |
 | `-t` | Beperk het aantal symbolen (voor testen) |
 

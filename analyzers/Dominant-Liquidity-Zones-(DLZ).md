@@ -1,95 +1,95 @@
 # Dominant Liquidity Zones (DLZ)
 
-## Overview
+## Overzicht
 
-The **DLZ** strategy monitors pre-calculated support/resistance zones derived from ZigZag analysis. When price touches an active zone, the strategy fires a signal and closes the zone. A secondary "near" variant fires an early warning when price approaches a zone. This is a **production** strategy and one of the core zone-based strategies in the scanner.
+De **DLZ**-strategie bewaakt vooraf berekende support/resistance-zones afgeleid van ZigZag-analyse. Wanneer de koers een actieve zone raakt, geeft de strategie een signaal af en sluit de zone. Een secundaire "near"-variant geeft een vroegtijdige waarschuwing wanneer de koers een zone nadert. Dit is een **productie**strategie en een van de kernstrategieën op basis van zones in de scanner.
 
-Two signal variants:
-- **dlz** — fires when price touches a zone (zone is then closed).
-- **dlz.near** — fires an early warning when price approaches within `WarnPercentage` of a zone.
+Twee signaalvarianten:
+- **dlz** — vuurt wanneer de koers een zone raakt (zone wordt daarna gesloten).
+- **dlz.near** — vuurt een vroegtijdige waarschuwing wanneer de koers binnen `WarnPercentage` van een zone komt.
 
-## How it works
+## Hoe het werkt
 
-### Zone source
+### Zonebron
 
-Zones are pre-calculated by `ZoneDlz` using ZigZag pivot analysis over a configurable candle lookback. Each zone has:
-- `Top` / `Bottom` — price boundaries
-- `Side` — Long (demand/support) or Short (supply/resistance)
-- `Strength` — Strong or Weak (based on zone characteristics)
-- `TouchCount` — number of wick touches before exhaustion
+Zones worden vooraf berekend door `ZoneDlz` met behulp van ZigZag-draaipuntanalyse over een configureerbare candle-lookback. Elke zone heeft:
+- `Top` / `Bottom` — prijsgrenzen
+- `Side` — Long (demand/support) of Short (supply/resistance)
+- `Strength` — Strong of Weak (op basis van zone-eigenschappen)
+- `TouchCount` — aantal wick-touches vóór uitputting
 
-Zones can be zoomed from higher timeframes to lower ones for additional precision. Unzoomed zones apply at their original interval; zoomed zones inherit the parent zone's boundaries scaled to the lower timeframe.
+Zones kunnen worden ingezoomd van hogere tijdsintervallen naar lagere voor extra precisie. Niet-ingezoomde zones gelden op hun oorspronkelijke interval; ingezoomde zones erven de grenzen van de bovenliggende zone, geschaald naar het lagere tijdsinterval.
 
-### Signal: DLZ touch (dlz)
+### Signaal: DLZ touch (dlz)
 
-Iterates over the configured `IntervalList` (default: `["1h"]`):
+Itereert over de geconfigureerde `IntervalList` (standaard: `["1h"]`):
 
-- **Long**: for each open demand zone (sorted by Top descending), if candle Low ≤ zone.Top → signal fires, zone is closed. If price breaks below zone.Bottom → zone is invalidated.
-- **Short**: for each open supply zone, if candle High ≥ zone.Bottom → signal fires, zone is closed.
+- **Long**: voor elke open demand-zone (gesorteerd op Top aflopend), als candle Low <= zone.Top, vuurt het signaal en wordt de zone gesloten. Als de koers onder zone.Bottom zakt, wordt de zone ongeldig verklaard.
+- **Short**: voor elke open supply-zone, als candle High >= zone.Bottom, vuurt het signaal en wordt de zone gesloten.
 
-Weak zones can be skipped when `ZoneStartApply = true`.
+Weak zones kunnen worden overgeslagen wanneer `ZoneStartApply = true`.
 
-### Signal: DLZ near (dlz.near)
+### Signaal: DLZ near (dlz.near)
 
-Alarm-only — does not close zones:
+Alleen alarm — sluit geen zones:
 
-- **Long**: `alarmPrice = zone.Top × (100 + WarnPercentage) / 100`. Fires if candle Low ≤ alarmPrice.
-- **Short**: `alarmPrice = zone.Bottom × (100 − WarnPercentage) / 100`. Fires if candle High ≥ alarmPrice.
+- **Long**: `alarmPrice = zone.Top × (100 + WarnPercentage) / 100`. Vuurt als candle Low <= alarmPrice.
+- **Short**: `alarmPrice = zone.Bottom × (100 − WarnPercentage) / 100`. Vuurt als candle High >= alarmPrice.
 
-At most one alarm per zone per hour.
+Maximaal één alarm per zone per uur.
 
-## Signal conditions summary
+## Signaalvoorwaarden
 
 ### Long entry (dlz)
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | Open demand zone exists | Zone with Side = Long in the configured intervals |
-| 2 | Candle Low ≤ zone.Top | Price touches the zone from above |
-| 3 | Zone not Weak (optional) | When ZoneStartApply is enabled |
+| 1 | Open demand-zone aanwezig | Zone met Side = Long in de geconfigureerde intervallen |
+| 2 | Candle Low <= zone.Top | Koers raakt de zone van bovenaf |
+| 3 | Zone niet Weak (optioneel) | Wanneer ZoneStartApply is ingeschakeld |
 
 ### Short entry (dlz)
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | Open supply zone exists | Zone with Side = Short in the configured intervals |
-| 2 | Candle High ≥ zone.Bottom | Price touches the zone from below |
-| 3 | Zone not Weak (optional) | When ZoneStartApply is enabled |
+| 1 | Open supply-zone aanwezig | Zone met Side = Short in de geconfigureerde intervallen |
+| 2 | Candle High >= zone.Bottom | Koers raakt de zone van onderaf |
+| 3 | Zone niet Weak (optioneel) | Wanneer ZoneStartApply is ingeschakeld |
 
-## Settings
+## Instellingen
 
-| Parameter | Default | Description |
+| Parameter | Standaard | Beschrijving |
 |-----------|---------|-------------|
-| `IntervalList` | ["1h"] | Timeframe intervals to monitor for zones |
-| `CandleCount` | 500 | Lookback period for zone calculation |
-| `CandleCountZoom` | 125 | Lookback for zoomed zones |
-| `ZonesApplyUnzoomed` | false | Apply unzoomed (original interval) zones |
-| `MinimumUnZoomedPercentage` | 0.0 | Min zone width % for unzoomed zones |
-| `MaximumUnZoomedPercentage` | 0.0 | Max zone width % for unzoomed zones |
-| `ZoomLowerTimeFrames` | true | Zoom zones to lower timeframes |
-| `MinimumZoomedPercentage` | 0.2 | Min zone width % for zoomed zones |
-| `MaximumZoomedPercentage` | 0.7 | Max zone width % for zoomed zones |
-| `WarnPercentage` | 0.25 | Distance % for "near" warning signals |
-| `NearZonePercentage` | 0.25 | Proximity % for combined strategy checks |
-| `MaxTouches` | 2 | Max wick touches before zone exhaustion |
-| `RejectionLookback` | 1 | Candles to look back for zone rejection |
-| `DisqualifyOnMitigation` | false | Disqualify zone on 50% midpoint penetration (ICT consequent encroachment) |
-| `ZoneStartApply` | false | Skip Weak zones |
-| `ZoneStartCandleCount` | 5 | Zone start lookback for strength |
-| `ZoneStartPercentage` | 2.5 | Zone start percentage threshold |
+| `IntervalList` | ["1h"] | Tijdsintervallen die worden bewaakt op zones |
+| `CandleCount` | 500 | Lookback-periode voor zoneberekening |
+| `CandleCountZoom` | 125 | Lookback voor ingezoomde zones |
+| `ZonesApplyUnzoomed` | false | Niet-ingezoomde (oorspronkelijk interval) zones toepassen |
+| `MinimumUnZoomedPercentage` | 0.0 | Minimale zonebreedte in % voor niet-ingezoomde zones |
+| `MaximumUnZoomedPercentage` | 0.0 | Maximale zonebreedte in % voor niet-ingezoomde zones |
+| `ZoomLowerTimeFrames` | true | Zones inzoomen naar lagere tijdsintervallen |
+| `MinimumZoomedPercentage` | 0.2 | Minimale zonebreedte in % voor ingezoomde zones |
+| `MaximumZoomedPercentage` | 0.7 | Maximale zonebreedte in % voor ingezoomde zones |
+| `WarnPercentage` | 0.25 | Afstand in % voor "near"-waarschuwingssignalen |
+| `NearZonePercentage` | 0.25 | Nabijheid in % voor gecombineerde strategiecontroles |
+| `MaxTouches` | 2 | Maximaal aantal wick-touches vóór zone-uitputting |
+| `RejectionLookback` | 1 | Aantal candles terug voor zone-afwijzing |
+| `DisqualifyOnMitigation` | false | Zone diskwalificeren bij 50% middelpuntpenetratie (ICT consequent encroachment) |
+| `ZoneStartApply` | false | Weak zones overslaan |
+| `ZoneStartCandleCount` | 5 | Zone-start-lookback voor sterkte |
+| `ZoneStartPercentage` | 2.5 | Zone-start-percentagedrempel |
 
-## Indicators used
+## Gebruikte indicatoren
 
-| Indicator | Purpose |
+| Indicator | Doel |
 |-----------|---------|
-| ZigZag (Primary, configurable) | Zone boundary detection via pivot analysis |
+| ZigZag (Primary, configureerbaar) | Zonegrenzen detecteren via draaipuntanalyse |
 
-## Strategy type
+## Strategietype
 
-- **Zone-based supply/demand**
-- Production strategy
+- **Zone-gebaseerde supply/demand**
+- Productiestrategie
 
-## File structure
+## Bestandsstructuur
 
 ```
 CryptoScanner.Analyzers/Dlz/
@@ -105,9 +105,9 @@ CryptoScanner.Analyzers/Dlz/
     └── SignalDominantLevelNearShort.cs        # Short near: alarm when approaching supply zone
 ```
 
-Settings class: `CryptoScanner.Core/Settings/Strategy/SettingsSignalStrategyDlz.cs`
-Enum values: `CryptoSignalStrategy.DominantLevel = 1000`, `CryptoSignalStrategy.DominantLevelNear = 1001`
+Instellingenklasse: `CryptoScanner.Core/Settings/Strategy/SettingsSignalStrategyDlz.cs`
+Enum-waarden: `CryptoSignalStrategy.DominantLevel = 1000`, `CryptoSignalStrategy.DominantLevelNear = 1001`
 
-## Registration
+## Registratie
 
-Registered as a **production** strategy in `AnalyzerRegistration.cs`. Strategy names in the UI: **dlz**, **dlz.near**.
+Geregistreerd als **productie**strategie in `AnalyzerRegistration.cs`. Strategienamen in de UI: **dlz**, **dlz.near**.

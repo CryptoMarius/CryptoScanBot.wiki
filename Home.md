@@ -17,6 +17,9 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
 - [[Tabblad Signalen|Tabblad-Signalen]] — Alle kolommen van het signalen-grid één voor één
 - [[Barometer]] — Marktbreedte: gemiddelde, mediaan, stijgers, spreiding en het aantal munten
 - [[Bandbreedte-index]] — Range en Range n: heeft deze munt genoeg beweging om op te handelen
+- [[Black- en whitelist|Black-en-Whitelist]] — Munten uitsluiten of beperken tot een selectie
+- [[Chart en candle dump|Chart-en-candle-dump]] — Intern chart-venster en Excel-export van candles
+- [[API Keys|API-Keys]] — Exchange-, Altrady- en Telegram-sleutels configureren
 - [[Veelgestelde vragen|Veelgestelde-vragen]] — Werking, opstart parameters, data locatie, troubleshooting
 - [[Support]] — Open source, Telegram groep, donaties
 - [[SignalR]] — Externe signaalverbinding voor andere applicaties

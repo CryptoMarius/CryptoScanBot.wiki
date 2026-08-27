@@ -1,83 +1,83 @@
 # Change of Character (Choch)
 
-## Overview
+## Overzicht
 
-The **Choch** (Change of Character) strategy detects market structure shifts using ZigZag-derived trend analysis. A CHoCH event marks the moment a prevailing trend reverses — the first higher-low in a downtrend (bullish CHoCH) or the first lower-high in an uptrend (bearish CHoCH). Four signal variants exist, combining two ZigZag trend depths with optional pullback confirmation.
+De **Choch** (Change of Character)-strategie detecteert verschuivingen in de marktstructuur met behulp van ZigZag-gebaseerde trendanalyse. Een CHoCH-event markeert het moment waarop een heersende trend omkeert — de eerste higher-low in een downtrend (bullish CHoCH) of de eerste lower-high in een uptrend (bearish CHoCH). Er bestaan vier signaalvarianten, die twee ZigZag-trenddieptes combineren met optionele pullback-bevestiging.
 
-This is an experimental strategy (DEBUG-only).
+Dit is een experimentele strategie (alleen in DEBUG).
 
-## How it works
+## Hoe het werkt
 
-### Trend detection
+### Trenddetectie
 
-Market structure is determined via ZigZag analysis. Two trend depths are available:
-- **Primary** — major market swings (fewer, larger pivots).
-- **Secondary** — intermediate swings (more frequent pivots).
+De marktstructuur wordt bepaald via ZigZag-analyse. Twee trenddieptes zijn beschikbaar:
+- **Primary** — grote marktswings (minder, grotere draaipunten).
+- **Secondary** — tussenliggende swings (frequentere draaipunten).
 
-A CHoCH event is detected when the ZigZag-derived trend changes direction (e.g., from Bearish to Bullish).
+Een CHoCH-event wordt gedetecteerd wanneer de ZigZag-afgeleide trend van richting verandert (bijv. van Bearish naar Bullish).
 
-### Direct variant (choch.primary / choch.secondary)
+### Directe variant (choch.primary / choch.secondary)
 
-Fires immediately on the CHoCH event. The signal price is set to the CHoCH pivot price. Includes a warm-start guard: on first evaluation the current event is silently adopted without firing, to avoid false signals at startup.
+Vuurt direct bij het CHoCH-event. De signaalprijs wordt gezet op de CHoCH-draaipuntprijs. Bevat een warm-start-beveiliging: bij de eerste evaluatie wordt het huidige event stilzwijgend geadopteerd zonder te vuren, om valse signalen bij het opstarten te voorkomen.
 
-### Pullback variant (choch.primary.pullback / choch.secondary.pullback)
+### Pullback-variant (choch.primary.pullback / choch.secondary.pullback)
 
-Waits for a confirmed pullback after the CHoCH:
+Wacht op een bevestigde pullback na de CHoCH:
 
-1. A ZigZag pivot must form in the expected direction (Low pivot for long, High pivot for short).
-2. The current candle must close beyond the pivot value (above for long, below for short).
-3. The candle must be directionally correct (bullish candle for long, bearish for short).
-4. Optionally (`RequireBosConfirmation = true`): a Break of Structure (BOS) event must confirm the CHoCH before the pullback signal fires.
+1. Er moet een ZigZag-draaipunt vormen in de verwachte richting (Low-draaipunt voor long, High-draaipunt voor short).
+2. De huidige candle moet voorbij de draaipuntwaarde sluiten (erboven voor long, eronder voor short).
+3. De candle moet de juiste richting hebben (bullish candle voor long, bearish voor short).
+4. Optioneel (`RequireBosConfirmation = true`): een Break of Structure (BOS)-event moet de CHoCH bevestigen voordat het pullback-signaal afgaat.
 
-### Give-up condition
+### Give-up-voorwaarde
 
-The signal is abandoned when the BOS trend reverts to the original direction (Bearish for long, Bullish for short).
+Het signaal wordt opgegeven wanneer de BOS-trend terugkeert naar de oorspronkelijke richting (Bearish voor long, Bullish voor short).
 
-## Signal conditions summary
+## Signaalvoorwaarden
 
 ### Long entry (direct)
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | CHoCH event detected | ZigZag trend changes to Bullish |
-| 2 | Not already fired | One signal per CHoCH event |
-| 3 | Warm-start passed | First evaluation after startup is skipped |
+| 1 | CHoCH-event gedetecteerd | ZigZag-trend wisselt naar Bullish |
+| 2 | Nog niet eerder afgegeven | Eén signaal per CHoCH-event |
+| 3 | Warm-start doorlopen | Eerste evaluatie na opstarten wordt overgeslagen |
 
 ### Long entry (pullback)
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | CHoCH event detected | ZigZag trend changes to Bullish |
-| 2 | ZigZag Low pivot formed | Pullback creates a higher low |
-| 3 | Close > pivot value | Candle closes above the pullback pivot |
+| 1 | CHoCH-event gedetecteerd | ZigZag-trend wisselt naar Bullish |
+| 2 | ZigZag Low-draaipunt gevormd | Pullback creëert een higher low |
+| 3 | Close > draaipuntwaarde | Candle sluit boven het pullback-draaipunt |
 | 4 | Bullish candle | Close > Open |
-| 5 | BOS confirmation (optional) | Break of Structure after CHoCH (when RequireBosConfirmation is enabled) |
+| 5 | BOS-bevestiging (optioneel) | Break of Structure na CHoCH (wanneer RequireBosConfirmation is ingeschakeld) |
 
-### Short entry (mirror of long)
+### Short entry (spiegelbeeld van long)
 
-Same logic with reversed conditions — bearish CHoCH, ZigZag High pivot, close below pivot, bearish candle.
+Dezelfde logica met omgekeerde voorwaarden — bearish CHoCH, ZigZag High-draaipunt, close onder draaipunt, bearish candle.
 
-## Settings
+## Instellingen
 
-| Parameter | Default | Description |
+| Parameter | Standaard | Beschrijving |
 |-----------|---------|-------------|
-| `RequireBosConfirmation` | false | Pullback variants: require a BOS event between CHoCH and signal |
+| `RequireBosConfirmation` | false | Pullback-varianten: vereist een BOS-event tussen CHoCH en signaal |
 
-## Indicators used
+## Gebruikte indicatoren
 
-| Indicator | Purpose |
+| Indicator | Doel |
 |-----------|---------|
-| ZigZag (Primary or Secondary) | Trend structure and pivot detection |
-| BOS (Break of Structure) | Trend confirmation and give-up condition |
-| MarketTrend | Trend state calculation |
+| ZigZag (Primary of Secondary) | Trendstructuur en draaipuntdetectie |
+| BOS (Break of Structure) | Trendbevestiging en give-up-voorwaarde |
+| MarketTrend | Berekening van de trendstatus |
 
-## Strategy type
+## Strategietype
 
-- **Trend-reversal / structural**
-- Four variants: 2 trend depths × 2 entry modes (direct / pullback)
-- Experimental (DEBUG-only)
+- **Trend-reversal / structureel**
+- Vier varianten: 2 trenddieptes x 2 instapmodi (direct / pullback)
+- Experimenteel (alleen in DEBUG)
 
-## File structure
+## Bestandsstructuur
 
 ```
 CryptoScanner.Analyzers/Choch/
@@ -97,8 +97,8 @@ CryptoScanner.Analyzers/Choch/
     └── SignalChochSecondaryPullbackShort.cs       # Secondary trend, pullback entry
 ```
 
-Enum values: `CryptoSignalStrategy.ChochPrimary = 60`, `ChochPrimaryPullback = 61`, `ChochSecondary = 62`, `ChochSecondaryPullback = 63`
+Enum-waarden: `CryptoSignalStrategy.ChochPrimary = 60`, `ChochPrimaryPullback = 61`, `ChochSecondary = 62`, `ChochSecondaryPullback = 63`
 
-## Registration
+## Registratie
 
-Registered as a DEBUG-only strategy in `AnalyzerRegistration.cs`. Strategy names in the UI: **choch.primary**, **choch.primary.pullback**, **choch.secondary**, **choch.secondary.pullback**.
+Geregistreerd als DEBUG-only-strategie in `AnalyzerRegistration.cs`. Strategienamen in de UI: **choch.primary**, **choch.primary.pullback**, **choch.secondary**, **choch.secondary.pullback**.

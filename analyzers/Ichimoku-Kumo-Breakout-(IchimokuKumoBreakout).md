@@ -1,75 +1,75 @@
 # Ichimoku Cloud (Kumo) Breakout (IchimokuKumoBreakout)
 
-## Overview
+## Overzicht
 
-The **IchimokuKumoBreakout** strategy detects breakouts through the Ichimoku Cloud (Kumo). It fires when price closes above or below the cloud on the current candle after being on the opposite side on the previous candle, confirmed by Kijun-Sen alignment. This is an experimental strategy (DEBUG-only).
+De **IchimokuKumoBreakout**-strategie detecteert breakouts door de Ichimoku Cloud (Kumo). Het signaal wordt afgegeven wanneer de prijs boven of onder de cloud sluit op de huidige candle, nadat deze op de vorige candle aan de tegenovergestelde kant stond, bevestigd door Kijun-Sen-uitlijning. Dit is een experimentele strategie (alleen DEBUG).
 
-## How it works
+## Hoe het werkt
 
-### Phase 1: Bollinger Bands width gate
+### Fase 1: Bollinger Bands breedte-voorwaarde
 
-BB width must be at least `BBMinPercentage` (from Stobb settings). No maximum is applied — this is a momentum strategy that benefits from volatility.
+De BB-breedte moet minimaal `BBMinPercentage` zijn (uit Stobb-instellingen). Er wordt geen maximum toegepast — dit is een momentumstrategie die profiteert van volatiliteit.
 
-### Phase 2: Ichimoku calculation
+### Fase 2: Ichimoku-berekening
 
-Standard Ichimoku parameters are used:
-- Tenkan-Sen: 9 periods
-- Kijun-Sen: 26 periods
-- Senkou Span B: 52 periods
+Standaard Ichimoku-parameters worden gebruikt:
+- Tenkan-Sen: 9 periodes
+- Kijun-Sen: 26 periodes
+- Senkou Span B: 52 periodes
 
-Cloud values (Senkou Span A and B) are aligned to the current candle by offsetting 26 periods back from the calculated values.
+Cloud-waarden (Senkou Span A en B) worden uitgelijnd op de huidige candle door 26 periodes terug te verschuiven vanaf de berekende waarden.
 
-### Phase 3: Breakout detection
+### Fase 3: Breakout-detectie
 
 - **Long (bullish breakout)**:
   1. `cloudTop = max(SenkouSpanA, SenkouSpanB)`
-  2. Previous candle close must be below `cloudTop` (still inside or below the cloud).
-  3. Current candle close must be above `cloudTop` (the breakout).
-  4. Current candle close must be above Kijun-Sen (momentum confirmation).
+  2. De close van de vorige candle moet onder `cloudTop` liggen (nog in of onder de cloud).
+  3. De close van de huidige candle moet boven `cloudTop` liggen (de breakout).
+  4. De close van de huidige candle moet boven Kijun-Sen liggen (momentumbevestiging).
 
 - **Short (bearish breakout)**:
   1. `cloudBottom = min(SenkouSpanA, SenkouSpanB)`
-  2. Previous candle close must be above `cloudBottom`.
-  3. Current candle close must be below `cloudBottom`.
-  4. Current candle close must be below Kijun-Sen.
+  2. De close van de vorige candle moet boven `cloudBottom` liggen.
+  3. De close van de huidige candle moet onder `cloudBottom` liggen.
+  4. De close van de huidige candle moet onder Kijun-Sen liggen.
 
-## Signal conditions summary
+## Signaalvoorwaarden
 
 ### Long entry
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | BB width ≥ BBMinPercentage | Minimum volatility filter |
-| 2 | Previous close < cloud top | Price was inside or below the cloud |
-| 3 | Current close > cloud top | Bullish breakout through the cloud |
-| 4 | Current close > Kijun-Sen | Kijun-Sen momentum confirmation |
+| 1 | BB-breedte >= BBMinPercentage | Minimale volatiliteitsfilter |
+| 2 | Vorige close < cloud top | Prijs was in of onder de cloud |
+| 3 | Huidige close > cloud top | Bullish breakout door de cloud |
+| 4 | Huidige close > Kijun-Sen | Kijun-Sen momentumbevestiging |
 
 ### Short entry
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | BB width ≥ BBMinPercentage | Minimum volatility filter |
-| 2 | Previous close > cloud bottom | Price was inside or above the cloud |
-| 3 | Current close < cloud bottom | Bearish breakout through the cloud |
-| 4 | Current close < Kijun-Sen | Kijun-Sen momentum confirmation |
+| 1 | BB-breedte >= BBMinPercentage | Minimale volatiliteitsfilter |
+| 2 | Vorige close > cloud bottom | Prijs was in of boven de cloud |
+| 3 | Huidige close < cloud bottom | Bearish breakout door de cloud |
+| 4 | Huidige close < Kijun-Sen | Kijun-Sen momentumbevestiging |
 
-## Settings
+## Instellingen
 
-No strategy-specific settings beyond the base class. Uses `StobbPlugin.Settings.BBMinPercentage` for the BB width gate.
+Geen strategiespecifieke instellingen naast de basisklasse. Gebruikt `StobbPlugin.Settings.BBMinPercentage` voor de BB-breedtevoorwaarde.
 
-## Indicators used
+## Gebruikte indicatoren
 
-| Indicator | Purpose |
+| Indicator | Doel |
 |-----------|---------|
-| Ichimoku (9/26/52) | Cloud boundaries, Kijun-Sen confirmation |
-| Bollinger Bands | Width gate (minimum volatility filter) |
+| Ichimoku (9/26/52) | Cloud-grenzen, Kijun-Sen bevestiging |
+| Bollinger Bands | Breedtevoorwaarde (minimale volatiliteitsfilter) |
 
-## Strategy type
+## Strategietype
 
 - **Trend-following / momentum breakout**
-- Experimental (DEBUG-only)
+- Experimenteel (alleen DEBUG)
 
-## File structure
+## Bestandsstructuur
 
 ```
 CryptoScanner.Analyzers/IChimokuKumoBreakout/
@@ -81,8 +81,8 @@ CryptoScanner.Analyzers/IChimokuKumoBreakout/
     └── IchimokuKumoBreakoutShort.cs               # Short: bearish cloud breakout + Kijun-Sen below
 ```
 
-Enum value: `CryptoSignalStrategy.IchimokuKumoBreakout = 54`
+Enum-waarde: `CryptoSignalStrategy.IchimokuKumoBreakout = 54`
 
-## Registration
+## Registratie
 
-Registered as a DEBUG-only strategy in `AnalyzerRegistration.cs`. Strategy name in the UI: **ichimoku.kumo**.
+Geregistreerd als DEBUG-only strategie in `AnalyzerRegistration.cs`. Strategienaam in de UI: **ichimoku.kumo**.

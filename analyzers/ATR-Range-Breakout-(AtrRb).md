@@ -1,86 +1,86 @@
 # ATR Range Breakout (AtrRb)
 
-## Overview
+## Overzicht
 
-The **AtrRb** strategy detects mean-reversion setups by identifying candles that pierce ATR-based outer bands. It builds Keltner-style envelopes around an EMA basis and fires when price breaks beyond the outer band at a new local extreme. Currently **disabled** (registration is commented out) because it does not perform well enough in backtests.
+De **AtrRb**-strategie detecteert mean-reversion setups door candles te identificeren die ATR-gebaseerde buitenste banden doorbreken. Het bouwt Keltner-achtige enveloppen rond een EMA-basis en vuurt wanneer de prijs voorbij de buitenste band breekt op een nieuw lokaal uiterste. Momenteel **uitgeschakeld** (registratie is uitgecommentarieerd) omdat de strategie niet goed genoeg presteert in backtests.
 
-## How it works
+## Hoe het werkt
 
-### Phase 1: Band calculation
+### Fase 1: Bandberekening
 
-An EMA of configurable `Length` (default 20) forms the centre line. An ATR of the same length measures volatility. Outer bands are placed at `EMA ± ATR × OuterMult` (default 4.2).
+Een EMA met instelbare `Length` (standaard 20) vormt de middenlijn. Een ATR met dezelfde lengte meet de volatiliteit. Buitenste banden worden geplaatst op `EMA ± ATR × OuterMult` (standaard 4.2).
 
-### Phase 2: Bollinger Bands width gate
+### Fase 2: Bollinger Bands breedte-voorwaarde
 
-The strategy reuses the global BB width percentage to ensure minimum volatility. The BB width must be at least `BBMinPercentage` (default 1.50%). An optional `BBMaxPercentage` caps extreme volatility (0 = no cap).
+De strategie hergebruikt het globale BB-breedtepercentage om een minimale volatiliteit te garanderen. De BB-breedte moet minstens `BBMinPercentage` (standaard 1,50%) zijn. Een optioneel `BBMaxPercentage` begrenst extreme volatiliteit (0 = geen begrenzing).
 
-### Phase 3: Break detection
+### Fase 3: Break-detectie
 
-- **Long**: candle Low must break below the lower band **and** be the lowest Low within a trailing `BreakLookback` window (default 5 candles).
-- **Short**: candle High must break above the upper band **and** be the highest High within the same window.
+- **Long**: candle Low moet onder de onderste band breken **en** de laagste Low zijn binnen een trailing `BreakLookback`-venster (standaard 5 candles).
+- **Short**: candle High moet boven de bovenste band breken **en** de hoogste High zijn binnen hetzelfde venster.
 
-### Optional filters
+### Optionele filters
 
-- **RSI**: when `RequireRsiOsOb = true`, RSI must confirm oversold (long) or overbought (short).
-- **Stochastic**: when `RequireStochOsOb = true`, Stochastic must also be at an extreme.
-- **Multi-timeframe consensus**: if `TimeframeConsensusCount > 0`, higher timeframes must show the same band break.
+- **RSI**: wanneer `RequireRsiOsOb = true`, moet RSI oversold (long) of overbought (short) bevestigen.
+- **Stochastic**: wanneer `RequireStochOsOb = true`, moet Stochastic ook op een uiterste staan.
+- **Multi-timeframe consensus**: als `TimeframeConsensusCount > 0`, moeten hogere timeframes dezelfde bandbreuk tonen.
 
-### Entry price
+### Instapprijs
 
-Wick-only touches enter at the band price; full body breaks enter at the candle close. A stop-loss can optionally be set at `ATR × StopLossAtrFactor` distance.
+Wick-only touches stappen in op de bandprijs; volledige body breaks stappen in op de candle close. Een stop-loss kan optioneel worden ingesteld op `ATR × StopLossAtrFactor` afstand.
 
-## Signal conditions summary
+## Signaalvoorwaarden
 
 ### Long entry
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | BB width ≥ BBMinPercentage | Minimum volatility filter |
-| 2 | Low < lower band | Price pierces EMA − ATR × OuterMult |
-| 3 | Lowest Low in BreakLookback | Must be a new local low within the trailing window |
-| 4 | RSI oversold (optional) | Only when RequireRsiOsOb is enabled |
-| 5 | Stochastic oversold (optional) | Only when RequireStochOsOb is enabled |
+| 1 | BB breedte ≥ BBMinPercentage | Minimale volatiliteitsfilter |
+| 2 | Low < onderste band | Prijs doorbreekt EMA − ATR × OuterMult |
+| 3 | Laagste Low in BreakLookback | Moet een nieuw lokaal dieptepunt zijn binnen het trailing venster |
+| 4 | RSI oversold (optioneel) | Alleen wanneer RequireRsiOsOb is ingeschakeld |
+| 5 | Stochastic oversold (optioneel) | Alleen wanneer RequireStochOsOb is ingeschakeld |
 
 ### Short entry
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | BB width ≥ BBMinPercentage | Minimum volatility filter |
-| 2 | High > upper band | Price pierces EMA + ATR × OuterMult |
-| 3 | Highest High in BreakLookback | Must be a new local high within the trailing window |
-| 4 | RSI overbought (optional) | Only when RequireRsiOsOb is enabled |
-| 5 | Stochastic overbought (optional) | Only when RequireStochOsOb is enabled |
+| 1 | BB breedte ≥ BBMinPercentage | Minimale volatiliteitsfilter |
+| 2 | High > bovenste band | Prijs doorbreekt EMA + ATR × OuterMult |
+| 3 | Hoogste High in BreakLookback | Moet een nieuw lokaal hoogtepunt zijn binnen het trailing venster |
+| 4 | RSI overbought (optioneel) | Alleen wanneer RequireRsiOsOb is ingeschakeld |
+| 5 | Stochastic overbought (optioneel) | Alleen wanneer RequireStochOsOb is ingeschakeld |
 
-## Settings
+## Instellingen
 
-| Parameter | Default | Description |
+| Parameter | Standaard | Beschrijving |
 |-----------|---------|-------------|
-| `Length` | 20 | EMA and ATR calculation period |
-| `OuterMult` | 4.2 | Band distance multiplier (basis ± ATR × OuterMult) |
-| `BreakLookback` | 5 | The break must be the most extreme price in this many candles |
-| `BBMinPercentage` | 1.50 | Minimum Bollinger Bands width percentage |
-| `BBMaxPercentage` | 0.0 | Maximum BB width percentage (0 = disabled) |
-| `RequireRsiOsOb` | false | Require RSI oversold/overbought confirmation |
-| `RequireStochOsOb` | false | Require Stochastic oversold/overbought confirmation |
-| `UseStopLoss` | false | Enable ATR-based stop-loss |
-| `StopLossAtrFactor` | 2.0 | Stop-loss distance in ATR multiples |
+| `Length` | 20 | EMA- en ATR-berekeningsperiode |
+| `OuterMult` | 4.2 | Band-afstandsmultiplier (basis ± ATR × OuterMult) |
+| `BreakLookback` | 5 | De break moet de meest extreme prijs zijn in dit aantal candles |
+| `BBMinPercentage` | 1.50 | Minimaal Bollinger Bands breedtepercentage |
+| `BBMaxPercentage` | 0.0 | Maximaal BB-breedtepercentage (0 = uitgeschakeld) |
+| `RequireRsiOsOb` | false | RSI oversold/overbought-bevestiging vereisen |
+| `RequireStochOsOb` | false | Stochastic oversold/overbought-bevestiging vereisen |
+| `UseStopLoss` | false | ATR-gebaseerde stop-loss inschakelen |
+| `StopLossAtrFactor` | 2.0 | Stop-loss afstand in ATR-veelvouden |
 
-## Indicators used
+## Gebruikte indicatoren
 
-| Indicator | Purpose |
+| Indicator | Doel |
 |-----------|---------|
-| EMA(20) | Band centre line |
-| ATR(20) | Band width calculation |
-| Bollinger Bands | Width gate (min/max filter) |
-| RSI | Optional oversold/overbought confirmation |
-| Stochastic | Optional oversold/overbought confirmation |
+| EMA(20) | Middenlijn van de band |
+| ATR(20) | Bandbreedteberekening |
+| Bollinger Bands | Breedte-voorwaarde (min/max filter) |
+| RSI | Optionele oversold/overbought-bevestiging |
+| Stochastic | Optionele oversold/overbought-bevestiging |
 
-## Strategy type
+## Strategietype
 
 - **Mean-reversion / band-break**
-- Currently disabled — registration is commented out in `AnalyzerRegistration.cs`.
+- Momenteel uitgeschakeld — registratie is uitgecommentarieerd in `AnalyzerRegistration.cs`.
 
-## File structure
+## Bestandsstructuur
 
 ```
 CryptoScanner.Analyzers/AtrRb/
@@ -96,8 +96,8 @@ CryptoScanner.Analyzers/AtrRb/
     └── AtrRbSignalShort.cs           # Short signal: High pierces upper band at new local high
 ```
 
-Enum value: `CryptoSignalStrategy.AtrRb = 29`
+Enum-waarde: `CryptoSignalStrategy.AtrRb = 29`
 
-## Registration
+## Registratie
 
-Currently **disabled** (commented out in `AnalyzerRegistration.cs`). Strategy name in the UI: **atrrb**.
+Momenteel **uitgeschakeld** (uitgecommentarieerd in `AnalyzerRegistration.cs`). Strategienaam in de UI: **atrrb**.

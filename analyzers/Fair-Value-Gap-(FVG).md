@@ -1,69 +1,69 @@
 # Fair Value Gap (FVG)
 
-## Overview
+## Overzicht
 
-The **FVG** strategy detects price interaction with Fair Value Gaps — unfilled price gaps identified by the ICT (Inner Circle Trader) methodology. Zones are pre-calculated by `ZoneFvg` and the strategy fires alarm signals when price wicks into an open FVG zone. This is a **production** strategy.
+De **FVG**-strategie detecteert prijsinteractie met fair value gaps — ongevulde prijsgaten geidentificeerd via de ICT-methodologie (Inner Circle Trader). Zones worden vooraf berekend door `ZoneFvg` en de strategie genereert alarmsignalen wanneer de prijs in een open FVG-zone wikt. Dit is een **productie**strategie.
 
-## How it works
+## Hoe het werkt
 
-### Zone source
+### Zonebron
 
-FVG zones are identified by `ZoneFvg` using the classic three-candle gap pattern:
-- **Bullish FVG**: candle[2].High < candle[0].Low — a gap below current price (demand zone).
-- **Bearish FVG**: candle[2].Low > candle[0].High — a gap above current price (supply zone).
+FVG-zones worden geidentificeerd door `ZoneFvg` aan de hand van het klassieke drie-candle-gappatroon:
+- **Bullish FVG**: candle[2].High < candle[0].Low — een gap onder de huidige prijs (demand zone).
+- **Bearish FVG**: candle[2].Low > candle[0].High — een gap boven de huidige prijs (supply zone).
 
-Each zone has Top/Bottom boundaries, a Side (Long/Short), TouchCount, and is tracked in the open/closed zone lists.
+Elke zone heeft Top/Bottom-grenzen, een Side (Long/Short), TouchCount, en wordt bijgehouden in de open/gesloten-zonelijsten.
 
-### Signal: FVG touch
+### Signaal: FVG touch
 
-The strategy iterates over the configured `IntervalList` (default: `["1h", "4h", "1d"]`):
+De strategie itereert over de geconfigureerde `IntervalList` (standaard: `["1h", "4h", "1d"]`):
 
-- **Long**: for each open bullish FVG zone, if the candle wick intersects the zone (Low ≤ zone.Top AND High ≥ zone.Bottom), fire an alarm.
-- **Short**: for each open bearish FVG zone, if the candle wick intersects the zone (High ≥ zone.Bottom AND Low ≤ zone.Top), fire an alarm.
+- **Long**: voor elke open bullish FVG-zone: als de candle-wick de zone kruist (Low <= zone.Top AND High >= zone.Bottom), wordt een alarm afgegeven.
+- **Short**: voor elke open bearish FVG-zone: als de candle-wick de zone kruist (High >= zone.Bottom AND Low <= zone.Top), wordt een alarm afgegeven.
 
-This is an **alarm-only** strategy — zone closure is handled by `ZoneFvg` via `ZoneInvalidation`, not by the signal itself. At most one alarm per zone per hour.
+Dit is een **alarm-only** strategie — het sluiten van zones wordt afgehandeld door `ZoneFvg` via `ZoneInvalidation`, niet door het signaal zelf. Maximaal een alarm per zone per uur.
 
-## Signal conditions summary
+## Signaalvoorwaarden
 
 ### Long entry
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | Open bullish FVG zone exists | Zone with Side = Long in configured intervals |
-| 2 | Candle wick enters zone | Low ≤ zone.Top AND High ≥ zone.Bottom |
-| 3 | Not already alarmed this hour | Rate-limited to once per zone per hour |
+| 1 | Open bullish FVG-zone bestaat | Zone met Side = Long in geconfigureerde intervallen |
+| 2 | Candle-wick raakt de zone | Low <= zone.Top AND High >= zone.Bottom |
+| 3 | Niet al gealarmeerd dit uur | Beperkt tot eenmaal per zone per uur |
 
 ### Short entry
 
-| # | Condition | Description |
+| # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | Open bearish FVG zone exists | Zone with Side = Short in configured intervals |
-| 2 | Candle wick enters zone | High ≥ zone.Bottom AND Low ≤ zone.Top |
-| 3 | Not already alarmed this hour | Rate-limited to once per zone per hour |
+| 1 | Open bearish FVG-zone bestaat | Zone met Side = Short in geconfigureerde intervallen |
+| 2 | Candle-wick raakt de zone | High >= zone.Bottom AND Low <= zone.Top |
+| 3 | Niet al gealarmeerd dit uur | Beperkt tot eenmaal per zone per uur |
 
-## Settings
+## Instellingen
 
-| Parameter | Default | Description |
+| Parameter | Standaard | Beschrijving |
 |-----------|---------|-------------|
-| `IntervalList` | ["1h", "4h", "1d"] | Timeframe intervals to monitor |
-| `MinimumPercentage` | 0.25 | Minimum FVG zone width percentage |
-| `NearZonePercentage` | 0.25 | Proximity percentage for combined strategy checks |
-| `MaxTouches` | 2 | Max wick touches before zone exhaustion |
-| `RejectionLookback` | 2 | Candles to look back for zone rejection |
-| `DisqualifyOnMitigation` | false | Disqualify on 50% midpoint penetration |
+| `IntervalList` | ["1h", "4h", "1d"] | Timeframe-intervallen om te monitoren |
+| `MinimumPercentage` | 0.25 | Minimale FVG-zonebreedte in procenten |
+| `NearZonePercentage` | 0.25 | Nabijheidspercentage voor gecombineerde strategiechecks |
+| `MaxTouches` | 2 | Maximaal aantal wick-touches voordat de zone uitgeput is |
+| `RejectionLookback` | 2 | Candles om terug te kijken voor zone-afwijzing |
+| `DisqualifyOnMitigation` | false | Diskwalificeer bij 50% midpointpenetratie |
 
-## Indicators used
+## Gebruikte indicatoren
 
-| Indicator | Purpose |
+| Indicator | Doel |
 |-----------|---------|
-| FVG zones (pre-calculated) | Three-candle gap pattern detection |
+| FVG-zones (vooraf berekend) | Detectie van drie-candle-gappatroon |
 
-## Strategy type
+## Strategietype
 
-- **Zone-based (ICT Fair Value Gap)**
-- Production strategy
+- **Zone-gebaseerd (ICT Fair Value Gap)**
+- Productiestrategie
 
-## File structure
+## Bestandsstructuur
 
 ```
 CryptoScanner.Analyzers/Fvg/
@@ -77,9 +77,9 @@ CryptoScanner.Analyzers/Fvg/
     └── SignalFairValueGapShort.cs         # Short: alarm on bearish FVG zone touch
 ```
 
-Settings class: `CryptoScanner.Core/Settings/Strategy/SettingsSignalStrategyFvg.cs`
-Enum value: `CryptoSignalStrategy.FairValueGap = 1003`
+Settings-klasse: `CryptoScanner.Core/Settings/Strategy/SettingsSignalStrategyFvg.cs`
+Enum-waarde: `CryptoSignalStrategy.FairValueGap = 1003`
 
-## Registration
+## Registratie
 
-Registered as a **production** strategy in `AnalyzerRegistration.cs`. Strategy name in the UI: **fvg**.
+Geregistreerd als **productie**strategie in `AnalyzerRegistration.cs`. Strategienaam in de UI: **fvg**.
