@@ -28,12 +28,17 @@ Helemaal rechts een aantal technische zaken van de scanner. Met de veranderende 
 Links in het hoofdscherm zie je een lijst met munten (je kunt filteren via de textbox). De lijst is via de instellingen onzichtbaar te maken.
 
 Rechtermuisknopmenu op de munten:
-- Activeren trading app (Altrady, Hypertrader, etc.)
-- Activeren interne/externe TradingView browser
-- Informatie over de trend weergeven
-- Kopieer de informatie van het grid
-- Chart formulier (toont liquiditeits- en FVG zones en trendlijnen)
-- Candle dump (bewaar alle candles in een Excel bestand)
+- Open symbol chart (intern chart-venster)
+- Open trading app (Altrady, Hypertrader, etc.)
+- Open TradingView internal / external
+- Open the exchange (website van de beurs)
+- Copy symbol name
+- Copy all data cells (kopieer de hele regel)
+- Calculate liquidity zones (herbereken de zones voor deze munt)
+- Export trend information to log
+- Export symbol information to Excel (candle dump)
+- Export barometer information to Excel
+- Hide grid selection (verberg de geselecteerde munt)
 
 ![Muntenlijst contextmenu](scanner/images/image24.png)
 
@@ -69,6 +74,13 @@ Zie [[Tabblad Signalen|Tabblad-Signalen]] voor alle kolommen één voor één.
 ![Barcode indicator op symbool](scanner/images/image27.png)
 
 Via rechtermuisknopmenu op de signalen:
+- Open symbol chart / trading app / TradingView / exchange
+- Copy symbol name / all data cells
+- Calculate liquidity zones
+- Export trend / signal / symbol / barometer information to Excel
+- Export all signals to Excel
+- Delete all signals
+- Hide grid selection
 
 ![Signalen contextmenu](scanner/images/image29.png)
 
