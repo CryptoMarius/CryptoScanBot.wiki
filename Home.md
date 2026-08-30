@@ -6,6 +6,7 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
 
 - [[Inleiding]] — Wat is de CryptoScanBot en wat doet het
 - [[Installatie]] — Installatie, opstarten en virusscanners
+- [[Installatie macOS|Installatie-macOS]] — Het macOS-pakket installeren, opstarten en de verschillen met Windows
 - [[Instellingen - Algemeen|Instellingen---Algemeen]] — Algemene instellingen (exchange, trading app, lettertype, barometer)
 - [[Instellingen - Telegram|Instellingen---Telegram]] — Telegram bot configuratie
 - [[Instellingen - Basismunten|Instellingen---Basismunten]] — Volume, prijs en basismunt configuratie

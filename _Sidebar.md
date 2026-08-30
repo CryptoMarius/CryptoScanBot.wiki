@@ -2,6 +2,7 @@
 - [[Home]]
 - [[Inleiding]]
 - [[Installatie]]
+- [[Installatie macOS|Installatie-macOS]]
 - **Instellingen**
   - [[Algemeen|Instellingen---Algemeen]]
   - [[Telegram|Instellingen---Telegram]]
