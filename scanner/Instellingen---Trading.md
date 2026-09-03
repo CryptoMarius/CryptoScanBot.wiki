@@ -39,7 +39,20 @@ Het laatste niveau sluit altijd de rest van de positie, ongeacht de factor.
 |------------|-----------|-------------|
 | Stop loss percentage | 0 | Afstand (%) voor de stop loss. 0 = geen stop loss |
 | Move SL to break-even | Uit | Trek de stop loss naar break-even zodra de positie een bepaald winstpercentage bereikt |
-| Move SL to break-even % | 0.5 | Winstpercentage waarbij de SL naar break-even verplaatst wordt. De SL wordt nooit meer teruggezet (sticky). Alleen bij papertrading |
+| Move SL to break-even % | 0.5 | Winstpercentage waarbij de SL naar break-even verplaatst wordt |
+| Method | Fixed | Methode voor de stop-verplaatsing (zie hieronder) |
+| Trail percentage | 1.5 | Afstand (%) achter de beste prijs (alleen bij TrailingPercentage) |
+
+### Trailing stop methodes
+
+Er zijn twee methodes beschikbaar:
+
+| Methode | Werking |
+|---|---|
+| **Fixed** | De stop gaat naar break-even + het ingestelde SL-percentage en blijft daar staan. De stop wordt nooit meer teruggezet |
+| **TrailingPercentage** | De stop volgt de prijs op het ingestelde trail-percentage achter de beste prijs die de positie heeft gezien. De stop schuift alleen mee richting take profit — bij een pullback wordt hij nooit verruimd |
+
+Bij beide methodes geldt: de trailing stop vervangt de bestaande stop alleen als hij **strakker** is (dichter bij de prijs). Het risico wordt nooit vergroot.
 
 ## DCA (Dollar Cost Averaging)
 

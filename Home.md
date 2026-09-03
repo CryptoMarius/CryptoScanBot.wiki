@@ -50,6 +50,8 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
 | Fvg | [[Fair Value Gap|Fair-Value-Gap-(FVG)]] | ICT fair value gap zone detection |
 | Ichimoku | [[Ichimoku Kumo Breakout|Ichimoku-Kumo-Breakout-(IchimokuKumoBreakout)]] | Cloud breakout with Kijun-Sen confirmation |
 | Jump | [[Candle Jump|Candle-Jump-(Jump)]] | Sudden price jump detection |
+| CandlePatterns | [[Candle Patterns|Candle-Patterns-(CandlePatterns)]] | Candlestick-omkeerpatronen (experimenteel) |
+| FailedBreakout | [[Failed Breakout|Failed-Breakout-(FailedBreakout)]] | Vals uitbreken voorbij een high/low-niveau |
 | KumoSqueeze | [[Ichimoku Kumo + BB Squeeze|Ichimoku-Kumo-Bollinger-Squeeze-(KumoSqueeze)]] | Ichimoku Cloud + BB squeeze breakout (niet uitgeleverd) |
 | Nwe | [[Nadaraya-Watson Envelope|Nadaraya-Watson-Envelope-(NWE)]] | Counter-trend exhaustion signals at statistical extremes |
 | Sbm | [[SMA-Based Method|SMA-Based-Method-(SBM)]] | Combined SMA, BB, PSar and MACD signals (3 variants) |

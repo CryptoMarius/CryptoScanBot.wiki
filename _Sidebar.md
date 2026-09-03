@@ -32,6 +32,7 @@
 - [[Technische werking|Werking]]
 
 ### Strategieën
+- [[Zones (sluitregels)|Zones]]
 - [[STOBB|Stochastic-+-Bollinger-Bands-(STOBB)]]
 - [[SBM|SMA-Based-Method-(SBM)]]
 - [[Jump|Candle-Jump-(Jump)]]
@@ -51,4 +52,6 @@
 - [[Ichimoku|Ichimoku-Kumo-Breakout-(IchimokuKumoBreakout)]]
 - [[BbRsiEngulfing|BB-RSI-Engulfing-(BbRsiEngulfing)]]
 - [[DoubleTopBottom|Double-Top-Bottom-(DoubleTopBottom)]]
+- [[CandlePatterns|Candle-Patterns-(CandlePatterns)]]
+- [[FailedBreakout|Failed-Breakout-(FailedBreakout)]]
 - [[KumoSqueeze|Ichimoku-Kumo-Bollinger-Squeeze-(KumoSqueeze)]]

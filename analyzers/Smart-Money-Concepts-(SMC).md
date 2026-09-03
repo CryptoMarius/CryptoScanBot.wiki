@@ -9,6 +9,8 @@ De **SMC**-strategie identificeert supply en demand zones met behulp van de Smar
 
 Dit is een **productie**-strategie.
 
+De signalen sluiten zelf geen zones. Wanneer een zone dicht gaat wordt bepaald door de gedeelde sluitregels (doorbraak, aantal bezoeken, midden), zie [[Zones (sluitregels)|Zones]]. Voor SMC telt een bezoek pas als de wick het **midden** van de zone haalt (`TouchLevel = Midpoint`); bij DLZ en FVG is de rand al genoeg.
+
 ## Hoe het werkt
 
 ### Zone-detectie (ZoneSmc)
@@ -21,12 +23,16 @@ Order Block zones worden geïdentificeerd aan de hand van een basis + expansion 
 4. Zonesterkte: expansion ≥ `StrongExpansionFactor` (standaard 2,5×) = Strong; daaronder = Weak.
 5. Optioneel `RequireOppositeBaseColor`: vereist dat de laatste basis-candle de tegenovergestelde kleur heeft van de expansion (klassieke ICT-definitie).
 
+De basis-candles en de wick van de expansion-candle zelf tellen niet mee als bezoek: het tellen begint pas na de expansion (`TouchCountingFrom`).
+
 ### Signaal: SMC touch (smc)
 
 Itereert over `IntervalList` (standaard: `["1h"]`):
 
-- **Long (demand zone)**: candle-wick snijdt de zone (Low ≤ zone.Top AND High ≥ zone.Bottom). Zone mag niet gesloten zijn, TouchCount moet ≤ MaxTouches zijn. Indien `OnlyStrong`: zone moet Strong zijn.
+- **Long (demand zone)**: candle-wick snijdt de zone (Low ≤ zone.Top AND High ≥ zone.Bottom). Zone mag niet gesloten zijn. Indien `OnlyStrong`: zone moet Strong zijn.
 - **Short (supply zone)**: spiegellogica.
+
+Het signaal slaat daarnaast zones over waarvan `TouchCount` boven `MaxTouches` ligt. Met de standaardinstelling kan dat niet voorkomen, omdat de sluitregels de zone al bij `MaxTouches` bezoeken sluiten. Met `MaxTouches = 0` (nooit opgebruikt) betekent deze controle dat alleen nog onbezochte zones een signaal geven.
 
 Alarm is beperkt tot maximaal één keer per zone per uur.
 
@@ -47,6 +53,7 @@ Bevestigde bounce met lookback:
 | 2 | Zone niet uitgeput | TouchCount ≤ MaxTouches |
 | 3 | Wick snijdt zone | Low ≤ zone.Top AND High ≥ zone.Bottom |
 | 4 | Zone is Strong (optioneel) | Wanneer OnlyStrong is ingeschakeld |
+| 5 | Niet al gealarmeerd dit uur | Beperkt tot eenmaal per zone per uur |
 
 ### Long entry (smc.rejection — bounce)
 
@@ -70,8 +77,12 @@ Bevestigde bounce met lookback:
 | `MaxBlocksPerInterval` | 50 | Maximaal aantal zones bijgehouden per interval |
 | `RequireOppositeBaseColor` | false | Klassiek ICT: laatste basis-candle tegenovergestelde kleur |
 | `OnlyStrong` | false | Alleen vuren op Strong zones |
-| `MaxTouches` | 1 | Maximale touches voordat de zone is uitgeput |
+| `MaxTouches` | 2 | Aantal bezoeken dat een zone overleeft; daarna sluit hij. 0 = nooit opgebruikt, alleen een doorbraak sluit de zone. Zie [[Zones]] |
+| `TouchLevel` | Midpoint | Hoe diep de koers moet komen voor een bezoek telt: Edge (wick raakt de rand) of Midpoint (wick haalt het midden) |
+| `CloseZonesPastMidpoint` | false | Zone sluiten zodra de koers ooit het midden heeft gehaald. Met `TouchLevel = Midpoint` is dit hetzelfde als `MaxTouches = 1` |
 | `RejectionLookback` | 3 | Candles om terug te kijken voor zone test (rejection-variant) |
+
+De standaard van `MaxTouches` was 1 toen het signaal zelf telde (0 en 1 touches toegestaan, zone bleef open). Sinds de gedeelde sluitregels betekent 2 hetzelfde: de zone sluit bij het tweede bezoek.
 
 ## Gebruikte indicatoren
 
@@ -101,6 +112,7 @@ CryptoScanner.Analyzers/Smc/
     └── SignalOrderBlockRejectionShort.cs          # Short rejection: confirmed bounce below zone
 ```
 
+Sluitregels van de zones: `CryptoScanner.Core/Zones/ZoneInvalidation.cs` (zie [[Zones]])
 Settings class: `CryptoScanner.Core/Settings/Strategy/SettingsSignalStrategySmc.cs`
 Enum values: `CryptoSignalStrategy.OrderBlock = 1004`, `CryptoSignalStrategy.OrderBlockRejection = 1006`
 
