@@ -2,7 +2,13 @@
 
 ## Overzicht
 
-De **Trend**-strategie vuurt op primaire markt-trendwijzigingen gedetecteerd via ZigZag-analyse. Het signaleert het moment dat een downtrend overgaat in een uptrend (long) of omgekeerd (short). De step-in logica wacht vervolgens op een pullback pivot voordat de entry wordt bevestigd. Dit is een experimentele strategie (alleen DEBUG).
+De **Trend**-strategie vuurt op markt-trendwijzigingen gedetecteerd via ZigZag-analyse. Het signaleert het moment dat een downtrend overgaat in een uptrend (long) of omgekeerd (short). De step-in logica wacht vervolgens op een pullback pivot voordat de entry wordt bevestigd. Dit is een experimentele strategie (alleen DEBUG).
+
+Er zijn twee varianten:
+- **trend** — vuurt op de **primaire** markttrendwijziging
+- **trend.secondary** — vuurt op de **secundaire** markttrendwijziging
+
+Beide varianten werken identiek qua step-in logica en opgave-condities; het enige verschil is welke trend wordt bewaakt.
 
 ## Hoe het werkt
 
@@ -69,11 +75,15 @@ CryptoScanner.Analyzers/Trend/
 ├── TrendSettings.cs                      # Settings (base only)
 ├── Trend.md                              # This document
 └── Signal/
-    ├── SignalTrendLong.cs                 # Long: bearish→bullish trend flip + pullback step-in
-    └── SignalTrendShort.cs                # Short: bullish→bearish trend flip + pullback step-in
+    ├── SignalTrendLongBase.cs             # Shared long logic
+    ├── SignalTrendLong.cs                 # Long primary trend
+    ├── SignalTrendSecondaryLong.cs        # Long secondary trend
+    ├── SignalTrendShortBase.cs            # Shared short logic
+    ├── SignalTrendShort.cs               # Short primary trend
+    └── SignalTrendSecondaryShort.cs       # Short secondary trend
 ```
 
-Enum value: `CryptoSignalStrategy.Trend = 31`
+Enum values: `CryptoSignalStrategy.Trend = 31`, `CryptoSignalStrategy.TrendSecondary` voor de secondary variant.
 
 ## Registratie
 

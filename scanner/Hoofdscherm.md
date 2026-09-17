@@ -96,7 +96,7 @@ Hier zie je per munt en per interval de actuele indicatorwaarden, ongeacht of er
 
 De kolommen zijn grotendeels dezelfde als in het signalen-tabblad, met één belangrijk verschil: hier zijn het **live waarden** die bij elke nieuwe candle veranderen, terwijl ze in het signalen-tabblad vastliggen op het moment van het signaal.
 
-De kolom **Range** (met daarnaast **Range n**) staat hier standaard aan: die vertelt of er op deze munt genoeg beweging zit om op te handelen. Zie [[Bandbreedte-index]].
+~~De kolom **Range** (met daarnaast **Range n**) stond hier standaard aan.~~ Per 05-09-2026 is de bandbreedte-index verwijderd uit de scanner. Zie [[Bandbreedte-index]] voor de achtergrond.
 
 ## Tabblad TradingView
 

@@ -1,4 +1,4 @@
-# Installatie
+# Installatie Windows
 
 De scanner is geen web applicatie en heeft dus een plek nodig op jouw systeem. De installatie behelst enkel het downloaden van het CryptoScanBot zip-archief, het uitpakken naar een folder van jouw keuze en het opstarten van de CryptoScanBot.exe applicatie. In de help folder vind je een tekstbestand met punten die in de afgelopen versies zijn aangepast.
 

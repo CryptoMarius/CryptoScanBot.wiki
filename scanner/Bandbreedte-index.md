@@ -1,6 +1,8 @@
 # Bandbreedte-index
 
-De bandbreedte-index beantwoordt één vraag: **valt er op deze munt eigenlijk wel wat te verdienen?**
+> **Let op:** De bandbreedte-index (Range en Range n) is per 05-09-2026 **verwijderd** uit de scanner. De kolommen zijn uit alle grids gehaald en de berekening draait niet meer. Deze pagina blijft staan als achtergronduitleg over het idee en de meting — de conclusie was dat de index de slechtere trades koos, niet de betere.
+
+De bandbreedte-index beantwoordde één vraag: **valt er op deze munt eigenlijk wel wat te verdienen?**
 
 Niet of er nú een signaal is — dat doen de strategieën. Maar of de munt genoeg beweegt, en of die beweging bruikbaar is. In de grids heet hij **Range**, met daarnaast **Range n**.
 
