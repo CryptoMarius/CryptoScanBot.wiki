@@ -5,16 +5,18 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
 ## Scanner
 
 - [[Inleiding]] — Wat is de CryptoScanBot en wat doet het
-- [[Installatie Windows|Installatie-Windows]] — Installatie, opstarten en virusscanners
-- [[Installatie macOS|Installatie-macOS]] — Het macOS-pakket installeren, opstarten en de verschillen met Windows
-- [[Installatie Linux|Installatie-Linux]] — Het Linux-pakket installeren, systeembibliotheken en de verschillen met Windows
-- [[Instellingen - Algemeen|Instellingen---Algemeen]] — Algemene instellingen (exchange, trading app, lettertype, barometer)
-- [[Instellingen - Telegram|Instellingen---Telegram]] — Telegram bot configuratie
-- [[Instellingen - Basismunten|Instellingen---Basismunten]] — Volume, prijs en basismunt configuratie
-- [[Instellingen - Signalen|Instellingen---Signalen]] — Signaalfilters (24h change, volume, flat candles)
-- [[Instellingen - Signalen Long/Short|Instellingen---Signalen-Long-Short]] — Long/short configuratie, trend- en barometerfilters
-- [[Instellingen - Trading|Instellingen---Trading]] — Trading bot, take profit, DCA, stop loss, cooldowns, entry conditions
-- [[Entry Conditions|Entry-Conditions]] — Gedeelde instapvoorwaarden (MA200, RSI/Stochastic recovery, trend, multi-timeframe consensus)
+- **Installatie**
+  - [[Windows|Installatie-Windows]] — Installatie, opstarten en virusscanners
+  - [[macOS|Installatie-macOS]] — Het macOS-pakket installeren, opstarten en de verschillen met Windows
+  - [[Linux|Installatie-Linux]] — Het Linux-pakket installeren, systeembibliotheken en de verschillen met Windows
+- **Instellingen**
+  - [[Algemeen|Instellingen---Algemeen]] — Algemene instellingen (exchange, trading app, lettertype, barometer)
+  - [[Telegram|Instellingen---Telegram]] — Telegram bot configuratie
+  - [[Basismunten|Instellingen---Basismunten]] — Volume, prijs en basismunt configuratie
+  - [[Signalen|Instellingen---Signalen]] — Signaalfilters (24h change, volume, flat candles)
+  - [[Long / Short|Instellingen---Signalen-Long-Short]] — Long/short configuratie, trend- en barometerfilters
+  - [[Trading|Instellingen---Trading]] — Trading bot, take profit, DCA, stop loss, cooldowns, entry conditions
+  - [[Entry Conditions|Entry-Conditions]] — Gedeelde instapvoorwaarden (MA200, RSI/Stochastic recovery, trend, multi-timeframe consensus)
 - [[Hoofdscherm]] — Barometer, muntenlijst, menu, tabbladen
 - [[Tabblad Signalen|Tabblad-Signalen]] — Alle kolommen van het signalen-grid één voor één
 - [[Barometer]] — Marktbreedte: gemiddelde, mediaan, stijgers, spreiding en het aantal munten
@@ -38,6 +40,35 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
 
 ## Strategieën
 
-Alle strategieën staan op één pagina: [[Strategieën|Strategieen]]. Daar staan per strategie de werking, instellingen en gebruikte indicatoren, verdeeld in drie groepen (actief, experimenteel, niet beschikbaar).
+Alle strategieën staan ook samengevoegd op één pagina: [[Strategieën|Strategieen]].
 
 De gedeelde sluitregels voor zone-strategieën staan apart: [[Zones (sluitregels)|Zones]].
+
+- **Actief**
+  - [[CandlePatterns|Candle-Patterns-(CandlePatterns)]] — Candlestick-omkeerpatronen
+  - [[DBR|Donchian-Breakout-Reversion-(DBR)]] — Donchian band breakout met mean-reversion signaal
+  - [[DLZ|Dominant-Liquidity-Zones-(DLZ)]] — Signalen bij dominante support/resistance zones
+  - [[FailedBreakout|Failed-Breakout-(FailedBreakout)]] — Vals uitbreken voorbij een high/low-niveau
+  - [[FVG|Fair-Value-Gap-(FVG)]] — ICT fair value gap zone-detectie
+  - [[Jump|Candle-Jump-(Jump)]] — Plotselinge prijssprongdetectie
+  - [[SBM|SMA-Based-Method-(SBM)]] — SMA, BB, PSar en MACD signalen (3 varianten)
+  - [[SMC|Smart-Money-Concepts-(SMC)]] — Order block supply/demand zone signalen
+  - [[STOBB|Stochastic-+-Bollinger-Bands-(STOBB)]] — Stochastic oscillator met BB (single + multi-timeframe)
+  - [[StoRsi|Stochastic-+-RSI-(StoRsi)]] — Dual Stochastic + RSI momentum signalen (single + multi-timeframe)
+  - [[TBO|Trending-Breakout-(TBO)]] — Trend-cloud met pivot-breakout, EMA-crossover en pullback entry
+  - [[VBS|VWAP-Band-Strategy-(VBS)]] — Volume-gewogen VWAP band mean-reversion signalen
+- **Experimenteel**
+  - [[AtrRb|ATR-Range-Breakout-(AtrRb)]] — ATR-based mean-reversion band signalen
+  - [[BbRsiEngulfing|BB-RSI-Engulfing-(BbRsiEngulfing)]] — Engulfing pattern bij BB-extremen met RSI-bevestiging
+  - [[BbSqueeze|Bollinger-Bands-Squeeze---MACD-Breakout-(BbSqueeze)]] — BB squeeze gevolgd door MACD-confirmed breakout
+  - [[Choch|Change-of-Character-(Choch)]] — ZigZag-based marktstructuurwijziging
+  - [[DoubleTopBottom|Double-Top-Bottom-(DoubleTopBottom)]] — Klassiek omkeerpatroon (placeholder)
+  - [[Ichimoku|Ichimoku-Kumo-Breakout-(IchimokuKumoBreakout)]] — Cloud breakout met Kijun-Sen-bevestiging
+  - [[KumoSqueeze|Ichimoku-Kumo-Bollinger-Squeeze-(KumoSqueeze)]] — Ichimoku Cloud + BB squeeze breakout (niet uitgeleverd)
+  - [[MacdCross|MACD-Crossover-(MacdCross)]] — MACD-lijn kruist signaallijn, met eigen exit-signaal
+  - [[MacdCrossBand|MACD-Crossover-Band-(MacdCrossBand)]] — MACD crossover gefilterd op recente band break
+  - [[NWE|Nadaraya-Watson-Envelope-(NWE)]] — Counter-trend exhaustion signalen bij statistische extremen
+  - [[SuperTrend|SuperTrend---DLZ-Breakout-(SuperTrendBreakout)]] — SuperTrend direction flip bevestigd door DLZ zones
+  - [[Trend|Trend-Following-(Trend)]] — Primaire/secundaire trendwijziging met pullback step-in
+- **Niet beschikbaar**
+  - [[BBMA|BBMA-Omni-(Bbma)]] — Multi-timeframe BB + MA hybrid — uitgecommentarieerd, verliesgevend
