@@ -1,6 +1,6 @@
 # Installatie op macOS
 
-Van iedere release wordt naast het Windows-pakket ook een macOS-pakket uitgeleverd. Daar zitten dezelfde drie applicaties in: de scanner, de emulator en de Photino-versie. Voor de Windows-installatie zie [[Installatie]].
+Van iedere release wordt naast het Windows-pakket ook een macOS-pakket uitgeleverd. Daar zitten dezelfde drie applicaties in: de scanner, de emulator en de Photino-versie. Voor de Windows-installatie zie [[Installatie Windows|Installatie-Windows]].
 
 Het macOS-pakket vraagt twee handelingen extra ten opzichte van Windows. Die staan hieronder in stap 2 en zonder die stap start er niets, dus sla hem niet over.
 
@@ -135,7 +135,7 @@ Start het programma vanuit Terminal in plaats van met een dubbelklik. De foutmel
 
 **Virusscanners**
 
-De opmerkingen op de pagina [[Installatie]] gelden ook hier. Het macOS-pakket is niet ondertekend, dus een virusscanner heeft er eerder reden toe om te waarschuwen. De broncode is openbaar, je kunt alles zelf nakijken of zelf bouwen.
+De opmerkingen op de pagina [[Installatie Windows|Installatie-Windows]] gelden ook hier. Het macOS-pakket is niet ondertekend, dus een virusscanner heeft er eerder reden toe om te waarschuwen. De broncode is openbaar, je kunt alles zelf nakijken of zelf bouwen.
 
 ## Verschillen met de Windows-versie
 

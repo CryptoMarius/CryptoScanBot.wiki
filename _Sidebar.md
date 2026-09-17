@@ -3,6 +3,7 @@
 - [[Inleiding]]
 - [[Installatie Windows|Installatie-Windows]]
 - [[Installatie macOS|Installatie-macOS]]
+- [[Installatie Linux|Installatie-Linux]]
 - **Instellingen**
   - [[Algemeen|Instellingen---Algemeen]]
   - [[Telegram|Instellingen---Telegram]]
@@ -33,32 +34,5 @@
 - [[Technische werking|Werking]]
 
 ### Strategieën
+- [[Alle strategieën|Strategieen]]
 - [[Zones (sluitregels)|Zones]]
-- **Actief**
-  - [[CandlePatterns|Candle-Patterns-(CandlePatterns)]]
-  - [[DBR|Donchian-Breakout-Reversion-(DBR)]]
-  - [[DLZ|Dominant-Liquidity-Zones-(DLZ)]]
-  - [[FailedBreakout|Failed-Breakout-(FailedBreakout)]]
-  - [[FVG|Fair-Value-Gap-(FVG)]]
-  - [[Jump|Candle-Jump-(Jump)]]
-  - [[SBM|SMA-Based-Method-(SBM)]]
-  - [[SMC|Smart-Money-Concepts-(SMC)]]
-  - [[STOBB|Stochastic-+-Bollinger-Bands-(STOBB)]]
-  - [[StoRsi|Stochastic-+-RSI-(StoRsi)]]
-  - [[TBO|Trending-Breakout-(TBO)]]
-  - [[VBS|VWAP-Band-Strategy-(VBS)]]
-- **Experimenteel**
-  - [[AtrRb|ATR-Range-Breakout-(AtrRb)]]
-  - [[BbRsiEngulfing|BB-RSI-Engulfing-(BbRsiEngulfing)]]
-  - [[BbSqueeze|Bollinger-Bands-Squeeze---MACD-Breakout-(BbSqueeze)]]
-  - [[Choch|Change-of-Character-(Choch)]]
-  - [[DoubleTopBottom|Double-Top-Bottom-(DoubleTopBottom)]]
-  - [[Ichimoku|Ichimoku-Kumo-Breakout-(IchimokuKumoBreakout)]]
-  - [[KumoSqueeze|Ichimoku-Kumo-Bollinger-Squeeze-(KumoSqueeze)]]
-  - [[MacdCross|MACD-Crossover-(MacdCross)]]
-  - [[MacdCrossBand|MACD-Crossover-Band-(MacdCrossBand)]]
-  - [[NWE|Nadaraya-Watson-Envelope-(NWE)]]
-  - [[SuperTrend|SuperTrend---DLZ-Breakout-(SuperTrendBreakout)]]
-  - [[Trend|Trend-Following-(Trend)]]
-- **Niet beschikbaar**
-  - [[BBMA|BBMA-Omni-(Bbma)]]
