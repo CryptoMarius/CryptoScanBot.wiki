@@ -5,6 +5,7 @@
   - [[Windows|Installatie-Windows]]
   - [[macOS|Installatie-macOS]]
   - [[Linux|Installatie-Linux]]
+  - [[Virusscanners|Installatie-Virusscanners]]
 - **Instellingen**
   - [[Algemeen|Instellingen---Algemeen]]
   - [[Telegram|Instellingen---Telegram]]
@@ -13,18 +14,18 @@
   - [[Long / Short|Instellingen---Signalen-Long-Short]]
   - [[Trading|Instellingen---Trading]]
   - [[Entry Conditions|Entry-Conditions]]
+- [[Opstartparameters|Opstartparameters]]
 - [[Hoofdscherm]]
 - [[Tabblad Signalen|Tabblad-Signalen]]
 - [[Legenda kolom Text|Signaal-tekst-legenda]]
 - [[Barometer]]
-- [[Bandbreedte-index]]
 - [[Black/Whitelist|Black-en-Whitelist]]
 - [[Chart & dump|Chart-en-candle-dump]]
 - [[API Keys|API-Keys]]
 - [[Veelgestelde vragen|Veelgestelde-vragen]]
-- [[Support]]
 - [[SignalR]]
 - [[Photino]]
+- [[Support]]
 
 ### Emulator
 - [[Overzicht]]

@@ -42,8 +42,6 @@ De meeste kolommen zijn indicatorwaarden **zoals ze waren op het moment van het 
 | **BB%** | Hoe ver de banden op dat moment uit elkaar stonden, in procenten. |
 | **BbLower** en **BbUpper** | De prijs van de onderste en de bovenste band. |
 | **Avg BB%** | Het gemiddelde van BB% over de zestig candles vóór het signaal. Zegt of de banden op dat moment ongewoon breed of smal stonden ten opzichte van de recente historie. |
-| ~~**Range**~~ | *(Verwijderd per 05-09-2026.)* De bandbreedte-index. Zie [[Bandbreedte-index]] voor de achtergrond. |
-| ~~**Range n**~~ | *(Verwijderd per 05-09-2026.)* Aantal metingen van de index. |
 
 ## Indicatoren
 
@@ -68,7 +66,6 @@ Op de kolomtitels: kolommen aan- en uitzetten.
 
 ## Verwante pagina's
 
-- [[Bandbreedte-index]] — wat Range en Range n betekenen
 - [[Barometer]] — de marktbrede getallen achter de Bm-kolommen
 - [[Instellingen - Signalen|Instellingen---Signalen]] — welke signalen er überhaupt gemaakt worden
 - [[Hoofdscherm]] — de overige tabbladen

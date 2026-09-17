@@ -142,7 +142,7 @@ Dit is vooral nuttig als je de scanner als achtergrondproces wil draaien. De Pho
 
 **Virusscanners**
 
-De opmerkingen op de pagina [[Installatie Windows|Installatie-Windows]] gelden ook hier. De broncode is openbaar, je kunt alles zelf nakijken of zelf bouwen.
+De opmerkingen op de pagina [[Virusscanners|Installatie-Virusscanners]] gelden ook hier. De broncode is openbaar, je kunt alles zelf nakijken of zelf bouwen.
 
 ## Verschillen met de Windows-versie
 

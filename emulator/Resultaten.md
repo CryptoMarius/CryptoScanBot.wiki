@@ -4,12 +4,14 @@ Het tabblad "Results" toont alle uitgevoerde emulator-runs in een sorteerbaar gr
 
 ## Kolommen
 
+Standaard zichtbare kolommen:
+
 | Kolom | Beschrijving |
 |-------|-------------|
 | Id | Automatisch run-nummer |
+| Started | Starttijd (lokale tijd) |
 | Label | De naam van de run (algoritme + eventueel queue-label) |
 | Period | Replay-periode als "van -> tot (Nd)" |
-| Started | Starttijd (lokale tijd) |
 | Duration | Totale looptijd |
 | Result | "completed", "cancelled" of "failed: ..." |
 | Signals | Totaal aantal gegenereerde signalen |
@@ -21,10 +23,26 @@ Het tabblad "Results" toont alle uitgevoerde emulator-runs in een sorteerbaar gr
 | Win % | 100 x Won / (Won + Lost) |
 | Profit | Totale gerealiseerde winst (in quote currency) |
 | Profit % | 100 x Profit / Invested |
-| Invested | Totaal geinvesteerd kapitaal van gesloten posities |
+| Invested | Totaal geïnvesteerd kapitaal van gesloten posities |
+| Peak cap. | Piekkapitaal: het hoogste bedrag dat tegelijkertijd vastzat in open posities |
+| Peak pos | Piek aantal gelijktijdige posities |
+| Peak % | Winst als percentage van het piekkapitaal (de "eerlijke" meting) |
+| Return % | Winst als percentage van het startkapitaal |
 | Avg dur. | Gemiddelde positie-duur |
 | Min dur. | Kortste positie-duur |
 | Max dur. | Langste positie-duur |
+
+Verborgen kolommen (aan te zetten via "Adjust columns..." in het rechtermuisknopmenu):
+
+| Kolom | Beschrijving |
+|-------|-------------|
+| Finished | Eindtijd van de run |
+| Start cap. | Startkapitaal (alleen gevuld als asset management aanstond) |
+| End cap. | Eindkapitaal |
+| Profit long | Winst uit alleen de long posities |
+| Profit short | Winst uit alleen de short posities |
+| Best case | Best mogelijke uitkomst voor nog openstaande posities |
+| Worst case | Slechtst mogelijke uitkomst voor nog openstaande posities |
 
 De sorteervoorkeur wordt onthouden tussen sessies.
 

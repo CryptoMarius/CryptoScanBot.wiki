@@ -135,7 +135,7 @@ Start het programma vanuit Terminal in plaats van met een dubbelklik. De foutmel
 
 **Virusscanners**
 
-De opmerkingen op de pagina [[Installatie Windows|Installatie-Windows]] gelden ook hier. Het macOS-pakket is niet ondertekend, dus een virusscanner heeft er eerder reden toe om te waarschuwen. De broncode is openbaar, je kunt alles zelf nakijken of zelf bouwen.
+De opmerkingen op de pagina [[Virusscanners|Installatie-Virusscanners]] gelden ook hier. Het macOS-pakket is niet ondertekend, dus een virusscanner heeft er eerder reden toe om te waarschuwen. De broncode is openbaar, je kunt alles zelf nakijken of zelf bouwen.
 
 ## Verschillen met de Windows-versie
 

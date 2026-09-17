@@ -3,7 +3,7 @@
 ## Open source
 
 De tool is open source en te vinden op GitHub:
-https://github.com/Trinity12nl/CryptoScanBot
+https://github.com/CryptoMarius/CryptoScanBot
 
 Mocht je belangstelling hebben om mee te programmeren (ook al is het maar een klein stukje), laat het dan weten! De gebruikte taal is C#.
 

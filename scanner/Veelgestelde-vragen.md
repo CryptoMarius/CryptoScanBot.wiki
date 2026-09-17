@@ -20,26 +20,7 @@ Bij het afsluiten worden de ingelezen candles bewaard (duurt 5-15 seconden). De 
 
 ## Opstart parameters
 
-De scanner heeft optionele opstart parameters waardoor je meerdere scanners kunt starten:
-
-**Exchange selectie** (`-e`):
-```
-CryptoScanBot.exe -e "Binance Spot"
-CryptoScanBot.exe -e "Bybit Spot"
-CryptoScanBot.exe -e "Bybit Perpetual"
-```
-
-**Data folder** (`-f`):
-```
-CryptoScanBot.exe -f FolderNaam
-```
-Hiermee blijven data en instellingen gescheiden van elkaar.
-
-> NB: Bij meerdere sessies met Telegram meldingen is per sessie een aparte Telegram groep nodig.
-
-Je kunt dit configureren door een snelkoppeling naar CryptoScanBot.exe te maken en de parameters toe te voegen.
-
-![Snelkoppeling met opstart parameters](scanner/images/image37.png)
+Zie [[Opstartparameters en exchanges|Opstartparameters]] voor de volledige lijst van parameters (`-e`, `-f`, `-t`), voorbeelden, snelkoppelingen en alle ondersteunde exchanges.
 
 ## Waar staat de data
 

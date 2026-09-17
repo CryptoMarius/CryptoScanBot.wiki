@@ -6,9 +6,10 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
 
 - [[Inleiding]] — Wat is de CryptoScanBot en wat doet het
 - **Installatie**
-  - [[Windows|Installatie-Windows]] — Installatie, opstarten en virusscanners
+  - [[Windows|Installatie-Windows]] — Installatie en opstarten
   - [[macOS|Installatie-macOS]] — Het macOS-pakket installeren, opstarten en de verschillen met Windows
   - [[Linux|Installatie-Linux]] — Het Linux-pakket installeren, systeembibliotheken en de verschillen met Windows
+  - [[Virusscanners|Installatie-Virusscanners]] — Waarschuwingen van virusscanners, Windows Defender SmartScreen, ESET en quarantaine
 - **Instellingen**
   - [[Algemeen|Instellingen---Algemeen]] — Algemene instellingen (exchange, trading app, lettertype, barometer)
   - [[Telegram|Instellingen---Telegram]] — Telegram bot configuratie
@@ -17,17 +18,17 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
   - [[Long / Short|Instellingen---Signalen-Long-Short]] — Long/short configuratie, trend- en barometerfilters
   - [[Trading|Instellingen---Trading]] — Trading bot, take profit, DCA, stop loss, cooldowns, entry conditions
   - [[Entry Conditions|Entry-Conditions]] — Gedeelde instapvoorwaarden (MA200, RSI/Stochastic recovery, trend, multi-timeframe consensus)
+- [[Opstartparameters en exchanges|Opstartparameters]] — Parameters (-e, -f, -t), snelkoppelingen en ondersteunde exchanges
 - [[Hoofdscherm]] — Barometer, muntenlijst, menu, tabbladen
 - [[Tabblad Signalen|Tabblad-Signalen]] — Alle kolommen van het signalen-grid één voor één
 - [[Barometer]] — Marktbreedte: gemiddelde, mediaan, stijgers, spreiding en het aantal munten
-- [[Bandbreedte-index]] — Range en Range n: heeft deze munt genoeg beweging om op te handelen
 - [[Black- en whitelist|Black-en-Whitelist]] — Munten uitsluiten of beperken tot een selectie
 - [[Chart en candle dump|Chart-en-candle-dump]] — Intern chart-venster en Excel-export van candles
 - [[API Keys|API-Keys]] — Exchange-, Altrady- en Telegram-sleutels configureren
-- [[Veelgestelde vragen|Veelgestelde-vragen]] — Werking, opstart parameters, data locatie, troubleshooting
-- [[Support]] — Open source, Telegram groep, donaties
+- [[Veelgestelde vragen|Veelgestelde-vragen]] — Werking, data locatie, troubleshooting
 - [[SignalR]] — Externe signaalverbinding voor andere applicaties
 - [[Photino]] — Blazor-versie van de scanner (cross-platform)
+- [[Support]] — Open source, Telegram groep, donaties
 
 ## Emulator
 
