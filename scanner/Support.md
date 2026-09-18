@@ -2,8 +2,10 @@
 
 ## Open source
 
-De tool is open source en te vinden op GitHub:
+De tool is vanaf versie 2.6.5 open source onder de **GNU General Public License v3.0** (GPL-3.0) en te vinden op GitHub:
 https://github.com/CryptoMarius/CryptoScanBot
+
+Dat betekent dat je de broncode vrij mag gebruiken, aanpassen en verspreiden, zolang afgeleide werken ook onder GPL-3.0 worden uitgebracht. De volledige licentietekst staat in het bestand `LICENSE` in de repository.
 
 Mocht je belangstelling hebben om mee te programmeren (ook al is het maar een klein stukje), laat het dan weten! De gebruikte taal is C#.
 

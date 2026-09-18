@@ -1,8 +1,14 @@
-# Instellingen - Signalen
+# Instellingen - Analyzer
 
-![Signalen instellingen](scanner/images/image7.png)
+![Analyzer instellingen](scanner/images/image7.png)
 
-Op dit tabblad zijn een aantal filters beschikbaar om munten te filteren.
+Op dit tabblad zijn een aantal filters beschikbaar om munten en signalen te filteren.
+
+## Remove signals after x candles
+Hoe lang een signaal blijft staan in het scherm. Dit wordt via het aantal candles berekend: met een instelling van 15 verdwijnt een 1m signaal na 15 minuten en een 5m signaal na 75 minuten.
+
+## Show invalid signals
+Hiermee heb je inzage in de afgekeurde signalen en de reden van afkeuring. Handig bij het uitzoeken waarom bepaalde signalen niet doorkomen. De afkeuringstekst is terug te vinden in de kolom "Text".
 
 ## 24h Change
 Het 24 uur volume filter percentage. De voorkeur is om sterk gedaalde of gestegen munten te negeren (bijvoorbeeld -15% tot 15%). Munten die in 1 dag sterk bewegen maar uiteindelijk terugkomen op circa hetzelfde prijsniveau vallen hierdoor niet op.

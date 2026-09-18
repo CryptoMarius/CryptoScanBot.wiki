@@ -10,7 +10,7 @@
   - [[Algemeen|Instellingen---Algemeen]]
   - [[Telegram|Instellingen---Telegram]]
   - [[Basismunten|Instellingen---Basismunten]]
-  - [[Signalen|Instellingen---Signalen]]
+  - [[Analyzer|Instellingen---Analyzer]]
   - [[Long / Short|Instellingen---Signalen-Long-Short]]
   - [[Trading|Instellingen---Trading]]
   - [[Entry Conditions|Entry-Conditions]]

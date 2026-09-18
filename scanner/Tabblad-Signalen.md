@@ -67,5 +67,5 @@ Op de kolomtitels: kolommen aan- en uitzetten.
 ## Verwante pagina's
 
 - [[Barometer]] — de marktbrede getallen achter de Bm-kolommen
-- [[Instellingen - Signalen|Instellingen---Signalen]] — welke signalen er überhaupt gemaakt worden
+- [[Instellingen - Analyzer|Instellingen---Analyzer]] — signaalfilters en analyzer-instellingen
 - [[Hoofdscherm]] — de overige tabbladen

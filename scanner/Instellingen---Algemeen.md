@@ -25,17 +25,8 @@ Hiermee geef je aan welke actie je wilt bij een dubbelklik op een melding, posit
 ## Play heartbeat sound every x minutes
 Om de zoveel minuten wordt een geluid afgespeeld om aan te geven dat de tool draait. Handig als attentie of om bluetooth devices actief te houden. Standaard staat deze op 0 minuten (uit).
 
-## Remove signals after x candles
-Hiermee geef je aan hoe lang een signaal blijft staan in het scherm. Dit wordt via het aantal candles berekend: met een instelling van 15 verdwijnt een 1m signaal na 15 minuten en een 5m signaal na 75 minuten.
-
 ## Check every x minutes for new symbols
 Het interval waarop de scanner de munten ververst. 1x per uur is over het algemeen genoeg. De scanner heeft de status van een munt nodig om te bepalen of deze actief is (delisted) en of we meldingen willen hebben.
-
-## Show invalid signals
-Hiermee heb je inzage in de afgekeurde signalen en de reden van afkeuring. Handig bij het uitzoeken waarom bepaalde signalen niet doorkomen. De afkeuringstekst is terug te vinden in de kolom "Text".
-
-## Hide the symbol list
-Verberg de lijst met munten aan de linkerkant. Er is ook een splitter waarmee je de lijst groter of kleiner kan maken.
 
 ## Font type button
 Het lettertype en grootte naar wens instellen. Bij een (veel) groter lettertype kunnen labels en controls over elkaar heen gaan lopen.

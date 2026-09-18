@@ -9,10 +9,10 @@ De map waar de emulator zijn instellingen, database en resultaten opslaat. Dit i
 
 > Tip: Gebruik de browse-knop om een map te kiezen. De emulator onthoudt de laatst gebruikte map.
 
-### Candle data folder (optioneel)
+### Candle folder (optioneel)
 Een optionele aparte map voor de candle-databases. Handig als je candle-data wilt delen tussen meerdere emulator-configuraties, of als de candle-bestanden op een andere schijf staan.
 
-Als je dit leeg laat, worden de candles opgeslagen in de data folder.
+Als je dit leeg laat (het watermerktekst zegt "same as data folder"), worden de candles opgeslagen in de data folder.
 
 ### Exchange
 Kies de exchange waarvoor je wilt backtesten. Iedere exchange heeft zijn eigen symbolen, prijzen en candle-data.

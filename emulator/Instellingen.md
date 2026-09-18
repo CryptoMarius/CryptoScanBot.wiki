@@ -17,11 +17,17 @@ Het basisinterval waarop de replay-loop draait. Standaard is dit 1m (iedere minu
 
 > NB: Bij het afhandelen van orders daalt de engine altijd terug naar 1-minuut resolutie, ook als het basisinterval groter is.
 
+### Start capital
+Het startkapitaal voor de papertrading-simulatie. Dit bedrag bepaalt hoeveel "geld" de emulator te besteden heeft.
+
+### Asset management
+Als deze checkbox aanstaat, begrenst het papiersaldo het aantal posities dat de emulator tegelijkertijd kan openen — net als bij echt handelen. Staat hij uit, dan kan de emulator onbeperkt posities openen.
+
 ### Symboolselectie
-Een lijst met alle beschikbare symbolen, elk met een checkbox en het 24-uurs volume. Je kunt:
+Een lijst met alle beschikbare symbolen, elk met een checkbox en het volume. Je kunt:
 - Filteren op naam via het tekstveld
 - "Show only selected" gebruiken om je selectie te controleren
-- "Select all" / "Deselect all" gebruiken (werkt op de gefilterde lijst)
+- "All" / "None" gebruiken (werkt op de gefilterde lijst)
 
 Er moet minimaal 1 symbool geselecteerd zijn.
 

@@ -14,7 +14,7 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
   - [[Algemeen|Instellingen---Algemeen]] — Algemene instellingen (exchange, trading app, lettertype, barometer)
   - [[Telegram|Instellingen---Telegram]] — Telegram bot configuratie
   - [[Basismunten|Instellingen---Basismunten]] — Volume, prijs en basismunt configuratie
-  - [[Signalen|Instellingen---Signalen]] — Signaalfilters (24h change, volume, flat candles)
+  - [[Analyzer|Instellingen---Analyzer]] — Signaalfilters (24h change, volume, flat candles)
   - [[Long / Short|Instellingen---Signalen-Long-Short]] — Long/short configuratie, trend- en barometerfilters
   - [[Trading|Instellingen---Trading]] — Trading bot, take profit, DCA, stop loss, cooldowns, entry conditions
   - [[Entry Conditions|Entry-Conditions]] — Gedeelde instapvoorwaarden (MA200, RSI/Stochastic recovery, trend, multi-timeframe consensus)

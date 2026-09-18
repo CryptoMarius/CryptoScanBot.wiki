@@ -23,6 +23,10 @@ De applicatie ondersteunt momenteel de volgende exchanges:
 
 De markten die tot 27 augustus 2026 "Futures" heetten, heten nu "Perpetual". Dat is geen andere markt maar een juistere naam: een future loopt af op een vaste dag, en deze contracten doen dat nooit. Een snelkoppeling met de oude naam blijft werken, de scanner vertaalt hem.
 
+## Licentie
+
+CryptoScanBot is vanaf versie 2.6.5 open source onder de **GNU General Public License v3.0** (GPL-3.0). De broncode staat op [GitHub](https://github.com/CryptoMarius/CryptoScanBot). Zie de pagina [[Support]] voor contactgegevens en bijdragen.
+
 ## Disclaimer
 
 Let op: Ik/wij (of leden van de telegram groep) zijn geen financieel adviseur(s) en we zullen nooit zeggen wat jij moet doen met jouw geld. Als iemand dat wel doet doe dan niets, laat het ons dan AUB weten en dan nemen wij maatregelen.
