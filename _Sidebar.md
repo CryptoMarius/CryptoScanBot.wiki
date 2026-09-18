@@ -1,6 +1,7 @@
 ### Scanner
 - [[Home]]
 - [[Inleiding]]
+- [[Exchanges en markttypes|Exchanges-en-markttypes]]
 - **Installatie**
   - [[Windows|Installatie-Windows]]
   - [[macOS|Installatie-macOS]]
@@ -10,6 +11,7 @@
   - [[Exchange|Instellingen---Algemeen]]
   - [[Indicators|Instellingen---Indicators]]
   - [[Basismunten|Instellingen---Basismunten]]
+  - [[Strategies - Gedeeld|Instellingen---Strategies-gedeeld]]
   - [[Strategies|Instellingen---Strategies]]
   - [[Analyzer|Instellingen---Analyzer]]
   - [[Long / Short|Instellingen---Signalen-Long-Short]]

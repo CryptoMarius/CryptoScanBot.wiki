@@ -5,6 +5,7 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
 ## Scanner
 
 - [[Inleiding]] — Wat is de CryptoScanBot en wat doet het
+- [[Exchanges en markttypes|Exchanges-en-markttypes]] — CEX vs DEX, spot, perpetual, leverage en margin
 - **Installatie**
   - [[Windows|Installatie-Windows]] — Installatie en opstarten
   - [[macOS|Installatie-macOS]] — Het macOS-pakket installeren, opstarten en de verschillen met Windows
@@ -14,7 +15,8 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
   - [[Exchange|Instellingen---Algemeen]] — Exchange, trading app, heartbeat, theme en SignalR
   - [[Indicators|Instellingen---Indicators]] — Stochastic, RSI en Bollinger Bands parameters
   - [[Basismunten|Instellingen---Basismunten]] — Volume, prijs en basismunt configuratie
-  - [[Strategies|Instellingen---Strategies]] — Intervallen, kleuren, geluiden en strategie-specifieke parameters
+  - [[Strategies - Gedeelde instellingen|Instellingen---Strategies-gedeeld]] — Sound and colors, intervallen en entry conditions per strategie
+  - [[Strategies|Instellingen---Strategies]] — Strategie-specifieke parameters (voorbeeld: CandlePatterns)
   - [[Analyzer|Instellingen---Analyzer]] — Signaalfilters (24h change, volume, flat candles)
   - [[Long / Short|Instellingen---Signalen-Long-Short]] — Long/short configuratie, trend- en barometerfilters
   - [[Trading|Instellingen---Trading]] — Trading bot, take profit, DCA, stop loss, cooldowns, entry conditions
