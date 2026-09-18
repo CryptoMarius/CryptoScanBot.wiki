@@ -5,7 +5,11 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
 ## Scanner
 
 - [[Inleiding]] — Wat is de CryptoScanBot en wat doet het
-- [[Exchanges en markttypes|Exchanges-en-markttypes]] — CEX vs DEX, spot, perpetual, leverage en margin
+- [[Exchanges en markttypes|Exchanges-en-markttypes]]
+  - [[Soorten exchanges|Exchanges---Soorten]] — CEX vs DEX: verschil, voor- en nadelen
+  - [[Markttypes|Exchanges---Markttypes]] — Spot, Perpetual, Futures en XPerp
+  - [[Ondersteunde exchanges|Exchanges---Ondersteund]] — Welke exchanges en markttypes de scanner ondersteunt
+  - [[Waar begin je?|Exchanges---Waar-begin-je]] — Advies voor beginners en gevorderden
 - **Installatie**
   - [[Windows|Installatie-Windows]] — Installatie en opstarten
   - [[macOS|Installatie-macOS]] — Het macOS-pakket installeren, opstarten en de verschillen met Windows
@@ -15,7 +19,10 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
   - [[Exchange|Instellingen---Algemeen]] — Exchange, trading app, heartbeat, theme en SignalR
   - [[Indicators|Instellingen---Indicators]] — Stochastic, RSI en Bollinger Bands parameters
   - [[Basismunten|Instellingen---Basismunten]] — Volume, prijs en basismunt configuratie
-  - [[Strategies - Gedeelde instellingen|Instellingen---Strategies-gedeeld]] — Sound and colors, intervallen en entry conditions per strategie
+  - [[Strategies - Gedeelde instellingen|Instellingen---Strategies-gedeeld]] — Overzicht van de gedeelde blokken per strategie
+    - [[Sound and colors|Instellingen---Sound-and-colors]] — Geluid aan/uit, kleur en geluidsbestand per zijde
+    - [[Intervals|Instellingen---Intervals]] — Op welke timeframes de strategie signalen genereert
+    - [[Entry conditions|Instellingen---Strategy-entry-conditions]] — Globale instapvoorwaarden overschrijven per strategie
   - [[Strategies|Instellingen---Strategies]] — Strategie-specifieke parameters (voorbeeld: CandlePatterns)
   - [[Analyzer|Instellingen---Analyzer]] — Signaalfilters (24h change, volume, flat candles)
   - [[Long / Short|Instellingen---Signalen-Long-Short]] — Long/short configuratie, trend- en barometerfilters
@@ -26,10 +33,21 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
   - [[Black- en whitelist|Black-en-Whitelist]] — Munten uitsluiten of beperken tot een selectie
   - [[Chart styles|Instellingen---Chart-styles]] — Kleuren en lijnstijlen van de chart-overlays
   - [[Debug|Instellingen---Debug]] — Debug-logging opties
-- [[Hoofdscherm]] — Barometer, muntenlijst, menu, tabbladen
-- [[Tabblad Signalen|Tabblad-Signalen]] — Alle kolommen van het signalen-grid één voor één
-- [[Barometer]] — Marktbreedte: gemiddelde, mediaan, stijgers, spreiding en het aantal munten
-- [[Chart en candle dump|Chart-en-candle-dump]] — Intern chart-venster en Excel-export van candles
+- **Hoofdscherm**
+  - [[Hoofdscherm]] — Overzicht van het hoofdscherm, menu en navigatie
+  - [[Status|Hoofdscherm---Status]] — Statusindicatoren (scanner, trader, rulez, sounds)
+  - [[Barometer]] — Marktbreedte: gemiddelde, mediaan, stijgers, spreiding en het aantal munten
+  - [[Market Indicators|Hoofdscherm---Market-indicators]] — Market Cap, Dollar Index, BTC Dominance, Fear & Greed en crypto-prijzen
+  - [[Tickers|Hoofdscherm---Tickers]] — Technische tellers: candle-updates, analyses, signalen, posities
+  - [[Symbol grid|Hoofdscherm---Symbol-grid]] — Muntenlijst met filter en contextmenu
+  - [[Signalen|Tabblad-Signalen]] — Alle kolommen van het signalen-grid een voor een
+  - [[TradingView|Hoofdscherm---TradingView]] — Interne TradingView browser
+  - [[Live Data|Hoofdscherm---Live-Data]] — Actuele indicatorwaarden per munt en interval
+  - [[Dashboard|Hoofdscherm---Dashboard]] — Statistieken van de trading bot
+  - [[Open posities|Hoofdscherm---Open-posities]] — Lopende posities
+  - [[Gesloten posities|Hoofdscherm---Gesloten-posities]] — Afgesloten posities met resultaat
+  - [[Log|Hoofdscherm---Log]] — Achtergrondprocessen, logging en fouten
+  - [[Chart en candle dump|Chart-en-candle-dump]] — Intern chart-venster en Excel-export van candles
 - [[Kleurkiezer]] — Uitleg van het kleurkiezer-dialoog (ARGB, transparantie, hex-code)
 - [[Opstartparameters en exchanges|Opstartparameters]] — Parameters (-e, -f, -t), snelkoppelingen en ondersteunde exchanges
 - [[Veelgestelde vragen|Veelgestelde-vragen]] — Werking, data locatie, troubleshooting
