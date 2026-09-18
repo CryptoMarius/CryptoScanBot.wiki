@@ -21,7 +21,7 @@ De balk bovenaan het scherm bevat vier onderdelen (van links naar rechts):
 
 ### Hoofdmenu
 
-![Hoofdmenu](scanner/images/image25.png)
+![Hoofdmenu](scanner/images/image-mainscreen-menu.png)
 
 Linksboven is "Menu" zichtbaar met daarin:
 - **Geluiden afspelen** — alle geluiden aan/uit
@@ -43,4 +43,4 @@ Linksboven is "Menu" zichtbaar met daarin:
 - [[Open posities|Hoofdscherm---Open-posities]] — Lopende posities
 - [[Gesloten posities|Hoofdscherm---Gesloten-posities]] — Afgesloten posities met resultaat
 - [[Log|Hoofdscherm---Log]] — Achtergrondprocessen, logging en fouten
-- [[Chart en candle dump|Chart-en-candle-dump]] — Intern chart-venster en Excel-export
+- [[Chart en candle dump|Hoofdscherm---Chart-en-candle-dump]] — Intern chart-venster en Excel-export (subpagina van TradingView)

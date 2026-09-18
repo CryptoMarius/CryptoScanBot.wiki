@@ -23,7 +23,19 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
     - [[Sound and colors|Instellingen---Sound-and-colors]] — Geluid aan/uit, kleur en geluidsbestand per zijde
     - [[Intervals|Instellingen---Intervals]] — Op welke timeframes de strategie signalen genereert
     - [[Entry conditions|Instellingen---Strategy-entry-conditions]] — Globale instapvoorwaarden overschrijven per strategie
-  - [[Strategies|Instellingen---Strategies]] — Strategie-specifieke parameters (voorbeeld: CandlePatterns)
+  - [[Strategies|Instellingen---Strategies]] — Strategie-specifieke parameters
+    - [[CandlePatterns|Instellingen---Strategy-CandlePatterns]] — Patronen, preceding move, zone en pattern shape
+    - [[DBR|Instellingen---Strategy-DBR]] — Band length/multiplier, BB% filter, candle limits
+    - [[DLZ|Instellingen---Strategy-DLZ]] — Dominant zones, zone strength, zone filter, unzoomed/zoomed box
+    - [[FailedBreakout|Instellingen---Strategy-FailedBreakout]] — Break-instellingen, BB% filter, zone
+    - [[FVG|Instellingen---Strategy-FVG]] — Minimum percentage, zone strength filter
+    - [[Jump|Instellingen---Strategy-Jump]] — Jump percentage, lookback, high/low modus
+    - [[SBM|Instellingen---Strategy-SBM]] — Drie varianten (SBM1/2/3), MA-crossings en percentages
+    - [[SMC|Instellingen---Strategy-SMC]] — Order block detector en signaal-instellingen
+    - [[STOBB|Instellingen---Strategy-STOBB]] — BB% filter, RSI/SBM voorwaarden (single + multi)
+    - [[StoRsi|Instellingen---Strategy-StoRsi]] — BB% filter, RSI correctie, MACD recovery (single + multi)
+    - [[TBO|Instellingen---Strategy-TBO]] — Cloud, pivot-breakout, RSI/volume filter, eigen exit-signaal
+    - [[VBS|Instellingen---Strategy-VBS]] — VWAP bands, eigen stop-loss (ACS) en take-profit (RRR)
   - [[Analyzer|Instellingen---Analyzer]] — Signaalfilters (24h change, volume, flat candles)
   - [[Long / Short|Instellingen---Signalen-Long-Short]] — Long/short configuratie, trend- en barometerfilters
   - [[Trading|Instellingen---Trading]] — Trading bot, take profit, DCA, stop loss, cooldowns, entry conditions
@@ -47,7 +59,7 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
   - [[Open posities|Hoofdscherm---Open-posities]] — Lopende posities
   - [[Gesloten posities|Hoofdscherm---Gesloten-posities]] — Afgesloten posities met resultaat
   - [[Log|Hoofdscherm---Log]] — Achtergrondprocessen, logging en fouten
-  - [[Chart en candle dump|Chart-en-candle-dump]] — Intern chart-venster en Excel-export van candles
+  - [[Chart en candle dump|Hoofdscherm---Chart-en-candle-dump]] — Intern chart-venster en Excel-export van candles (subpagina van TradingView)
 - [[Kleurkiezer]] — Uitleg van het kleurkiezer-dialoog (ARGB, transparantie, hex-code)
 - [[Opstartparameters en exchanges|Opstartparameters]] — Parameters (-e, -f, -t), snelkoppelingen en ondersteunde exchanges
 - [[Veelgestelde vragen|Veelgestelde-vragen]] — Werking, data locatie, troubleshooting

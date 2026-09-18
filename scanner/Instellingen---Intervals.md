@@ -1,5 +1,7 @@
 # Strategies - Intervals
 
+![Intervals](scanner/images/image-strategy-intervals.png)
+
 Het blok rechtsboven op elke strategie-tab bepaalt op welke timeframes deze strategie signalen mag genereren. Alleen aangevinkte intervallen worden geanalyseerd.
 
 De beschikbare intervallen zijn:

@@ -1,5 +1,7 @@
 # Strategies - Sound and colors
 
+![Sound and colors](scanner/images/image-strategy-soundandcolors.png)
+
 Het blok linksboven op elke strategie-tab regelt of en hoe de scanner geluid maakt bij een signaal, en welke kleur het signaal krijgt in het grid.
 
 | Instelling | Betekenis |

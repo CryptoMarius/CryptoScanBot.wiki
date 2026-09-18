@@ -2,29 +2,25 @@
 
 ![Strategies instellingen](scanner/images/image-strategies.png)
 
-Op het Strategies-tabblad staat bovenaan een rij sub-tabbladen — een per actieve strategie. Elke strategie deelt drie instellingenblokken (geluid, intervallen en entry conditions) die beschreven staan op de pagina [[Strategies - Gedeelde instellingen|Instellingen---Strategies-gedeeld]].
+Op het Strategies-tabblad staat bovenaan een rij sub-tabbladen — een per actieve strategie. Elke strategie deelt drie instellingenblokken die beschreven staan op de pagina [[Strategies - Gedeelde instellingen|Instellingen---Strategies-gedeeld]]:
 
-Hieronder staan de strategie-specifieke instellingen. Als voorbeeld wordt de CandlePatterns-strategie gebruikt (het screenshot hierboven).
+- [[Sound and colors|Instellingen---Sound-and-colors]] — geluid en kleur
+- [[Intervals|Instellingen---Intervals]] — actieve timeframes
+- [[Entry conditions|Instellingen---Strategy-entry-conditions]] — instapvoorwaarden per strategie
 
-## CandlePatterns - Settings
+Hieronder staan de strategie-specifieke instellingen per strategie:
 
-### Patterns
-Welke candlestick-patronen actief zijn: Hammer, InvertedHammer, Engulfing, Harami, PiercingLine, MorningStar en Tweezer.
+### Actieve strategieën
 
-### Preceding move
-- **Preceding candles** — over hoeveel candles de voorafgaande beweging wordt gemeten
-- **Preceding move %** — het minimale percentage dat de voorafgaande beweging moet bedragen (0 = uit)
-
-### Zone
-- **Require zone** — optioneel: het patroon is alleen geldig als het binnen een DLZ, FVG of SMC zone valt
-- **Zone tolerance %** — hoeveel procent de prijs buiten de zone mag liggen en nog als "binnen de zone" telt
-
-## CandlePatterns - Pattern shape
-
-De verhoudingen die een candle moet hebben om als patroon te tellen.
-
-- **Small body max %** — maximale body-grootte als percentage van de candle-range (standaard 30%)
-- **Decisive body min %** — minimale body-grootte voor een decisive candle (standaard 40%)
-- **Dominant wick min %** — minimale wick-lengte als percentage van de range (standaard 60%)
-- **Opposite wick max %** — maximale lengte van de tegenovergestelde wick (standaard 10%)
-- **Tweezer tolerance %** — de maximale afwijking tussen twee high/low-niveaus om als Tweezer te tellen (standaard 5%)
+- [[CandlePatterns|Instellingen---Strategy-CandlePatterns]] — Patronen, preceding move, zone en pattern shape
+- [[DBR|Instellingen---Strategy-DBR]] — Band length/multiplier, BB% filter, candle limits
+- [[DLZ|Instellingen---Strategy-DLZ]] — Dominant zones, zone strength, zone filter, unzoomed/zoomed box
+- [[FailedBreakout|Instellingen---Strategy-FailedBreakout]] — Break-instellingen, BB% filter, zone
+- [[FVG|Instellingen---Strategy-FVG]] — Minimum percentage, zone strength filter
+- [[Jump|Instellingen---Strategy-Jump]] — Jump percentage, lookback, high/low modus
+- [[SBM|Instellingen---Strategy-SBM]] — Drie varianten (SBM1/2/3) plus MA-crossings en percentages
+- [[SMC|Instellingen---Strategy-SMC]] — Order block detector en signaal-instellingen
+- [[STOBB|Instellingen---Strategy-STOBB]] — BB% filter, RSI/SBM voorwaarden (single + multi)
+- [[StoRsi|Instellingen---Strategy-StoRsi]] — BB% filter, RSI correctie, MACD recovery (single + multi)
+- [[TBO|Instellingen---Strategy-TBO]] — Cloud, pivot-breakout, RSI/volume filter, eigen exit-signaal
+- [[VBS|Instellingen---Strategy-VBS]] — VWAP bands, eigen stop-loss (ACS) en take-profit (RRR)
