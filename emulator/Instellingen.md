@@ -1,4 +1,4 @@
-# Emulator - Instellingen
+﻿# Emulator - Instellingen
 
 De emulator gebruikt twee soorten instellingen: de **run configuratie** (welke symbolen, welke periode) en de **scanner instellingen** (strategieën, filters, trading regels).
 
@@ -18,7 +18,9 @@ Het basisinterval waarop de replay-loop draait. Standaard is dit 1m (iedere minu
 > NB: Bij het afhandelen van orders daalt de engine altijd terug naar 1-minuut resolutie, ook als het basisinterval groter is.
 
 ### Start capital
-Het startkapitaal voor de papertrading-simulatie. Dit bedrag bepaalt hoeveel "geld" de emulator te besteden heeft.
+Het startkapitaal voor de papertrading-simulatie. Dit bedrag bepaalt hoeveel "geld" de emulator te besteden heeft. Het wordt uitgedeeld aan elke verhandelde basismunt, en de saldi worden aan het begin van elke run weggegooid en opnieuw uitgedeeld — zo starten twee runs over dezelfde periode met precies hetzelfde geld en blijven ze vergelijkbaar.
+
+> Staat er iets in **Default paper assets** (trader-instellingen), dan is die lijst het startpunt van de run en wordt dit bedrag helemaal niet gebruikt. Houd die lijst dus leeg in een datamap waarmee je runs met verschillend startkapitaal draait.
 
 ### Asset management
 Als deze checkbox aanstaat, begrenst het papiersaldo het aantal posities dat de emulator tegelijkertijd kan openen — net als bij echt handelen. Staat hij uit, dan kan de emulator onbeperkt posities openen.

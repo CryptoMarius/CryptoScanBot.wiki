@@ -1,4 +1,4 @@
-# Instellingen - Basismunten
+﻿# Instellingen - Basismunten
 
 ![Basismunten instellingen](scanner/images/image-basecoins.png)
 
@@ -15,7 +15,6 @@ Elke rij is één basismunt. De checkbox links bepaalt of de scanner informatie 
 | **Min. price** | Minimale prijs. Munten onder deze prijs worden genegeerd (0 = uit). |
 | **Amount** | Het bedrag waarmee de trader per trade instapt, in de eenheid van de basismunt. |
 | **Percentage** | Alternatief voor Amount: het percentage van de totale portfolio van die basismunt. |
-| **Start capital** | Het startkapitaal voor papertrading en de emulator voor deze basismunt. 0 = gebruik het bedrag uit de trader-instellingen. |
 | **Color** | Kleur waarmee signalen en posities van deze basismunt geaccentueerd worden in het grid. |
 | **Symbols** | Het aantal beschikbare handelsparen binnen deze basismunt (alleen-lezen). |
 

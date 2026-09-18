@@ -1,4 +1,4 @@
-# Instellingen - Trading
+﻿# Instellingen - Trading
 
 De trading bot neemt de gemaakte signalen van de scanner en opent op basis daarvan posities. Dit is op dit moment een DCA bot.
 
@@ -11,6 +11,28 @@ Er zijn drie opties:
 - **Papertrading**: De trader gaat traden met nep geld. Op basis van de signalen worden posities geopend en via de 1m candles worden de openstaande (nep) orders afgehandeld.
 - **Trading exchange**: Er wordt live op de exchange gehandeld. Hiervoor is een API key en API secret noodzakelijk. (Deze optie is komen te vervallen omdat iedere exchange maatwerk vereist.)
 - **Altrady webhook**: Een positie wordt gedelegeerd naar de Altrady webhook. Aan de in Altrady geconfigureerde webhook kun je een papertrade- of echt account koppelen. Hiervoor is een API key en API secret noodzakelijk.
+
+## Asset management
+
+Papertrading en de emulator houden een papieren saldo per munt bij. Deze groep bepaalt of dat saldo de trader ook echt begrenst, en waarmee een papieren account begint.
+
+- **Asset management** (standaard aan): een instap wordt betaald uit het vrije saldo, en een positie gaat alleen open als de instap en alle DCA-niveaus erachter passen. Een run kan dus zonder geld komen te zitten, net als een echt account.
+- **Asset management uit**: de saldi worden nog steeds geboekt (het assets-scherm blijft werken en mag negatief worden), maar er wordt niets geweigerd wegens geldgebrek. De instap is dan altijd het vaste instapbedrag van de basismunt; er is geen saldo meer om een percentage van te nemen, dus een basismunt met alleen een percentage kan in deze stand niet handelen.
+
+### Default paper assets
+
+De saldi waarmee een papieren account begint, een regel per munt, in de munt zelf. Dit is de enige plek waar dat wordt ingesteld.
+
+| Veld | Betekenis |
+|---|---|
+| **Asset** | De naam van de munt (USDT, BTC, etc.). Elke munt mag hier in, ook een die nooit als basismunt wordt verhandeld. |
+| **Amount** | Het bedrag waarmee die munt begint, uitgedrukt in de munt zelf. |
+
+Het staat per munt omdat een bedrag voor alle munten tegelijk niet kan kloppen: 10.000 is een normaal bedrag USDT en een absurd bedrag BTC, terwijl de kapitaallijn alle munten in USDT bij elkaar optelt.
+
+De lijst wordt uitgedeeld bij een lege database (een nieuwe datamap) en bij elke reset: Tools - Paper assets, en aan het begin van elke emulator-run. Een bestaand saldo wordt nooit aangevuld, want dat is het resultaat van eerder handelen; opnieuw beginnen gaat via de reset.
+
+Is de lijst leeg, dan deelt de scanner niets uit en begint het papieren account op nul — het logtabblad meldt dat. De emulator valt in dat geval terug op het startkapitaal van de run zelf. Is de lijst wel gevuld, dan overrulet die ook dat startkapitaal.
 
 ## Take profit (TpList)
 
