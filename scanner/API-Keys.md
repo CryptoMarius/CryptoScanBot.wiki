@@ -1,5 +1,7 @@
 # API Keys
 
+![API Keys instellingen](scanner/images/image-apikeys.png)
+
 Om te kunnen handelen via de scanner moet je API-sleutels configureren. De scanner gebruikt deze sleutels om orders te plaatsen en positie-informatie op te halen.
 
 ## Exchange API

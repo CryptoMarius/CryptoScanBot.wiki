@@ -1,5 +1,7 @@
 # Black- en whitelist
 
+![Black/White list instellingen](scanner/images/image-blackwhitelist.png)
+
 De scanner heeft vier lijsten waarmee je per munt kunt bepalen of er signalen aangemaakt worden. De lijsten zijn gescheiden voor long en short, zodat je een munt kunt blokkeren voor long maar niet voor short (of omgekeerd).
 
 ## De vier lijsten

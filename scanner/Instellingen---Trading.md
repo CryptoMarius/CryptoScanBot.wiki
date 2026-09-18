@@ -1,5 +1,7 @@
 ﻿# Instellingen - Trading
 
+![Trading instellingen](scanner/images/image-trader.png)
+
 De trading bot neemt de gemaakte signalen van de scanner en opent op basis daarvan posities. Dit is op dit moment een DCA bot.
 
 > Onthoud dat dit "work in progress" is en dat trade resultaten kunnen tegenvallen. Ik ben geen crypto goeroe en wil niemand gouden bergen beloven. Een bot heeft aandacht nodig, en het is altijd mogelijk dat je geld verliest.
