@@ -32,20 +32,4 @@ Op macOS maak je per exchange een `.command`-bestand, op Linux een `.sh`-bestand
 
 ## Ondersteunde exchanges
 
-Gebruik de naam uit de kolom Spot of Perpetual bij de `-e` parameter. Een liggend streepje (—) betekent dat die variant niet beschikbaar is.
-
-| Exchange | Spot | Perpetual | Opmerkingen |
-|---|---|---|---|
-| **Alpaca** | Alpaca | — | Alleen aandelen/ETFs; vereist API key; IEX-feed op het gratis plan |
-| **Binance** | Binance Spot | Binance Perpetual | |
-| **BitMart** | — | BitMart Perpetual | Spot is geregistreerd maar niet ondersteund (te weinig paren) |
-| **Bitvavo** | Bitvavo Spot | — | Nederlandse exchange; alleen spot |
-| **BloFin** | — | BloFin Perpetual | Spot is geregistreerd maar niet ondersteund |
-| **Bybit** | Bybit Spot | Bybit Perpetual | Bybit global |
-| **Bybit EU** | Bybit EU Spot | — | MiCA-gereguleerde Europese entiteit (api.bybit.eu); perpetual levert een lege lijst |
-| **Coinbase** | Coinbase Spot | — | 1m candles worden opgebouwd uit de trade feed |
-| **HyperLiquid** | HyperLiquid Spot | HyperLiquid Perpetual | Websocket-verbindingen worden regelmatig verbroken (vooral 's nachts). De scanner herstelt automatisch, maar er kunnen kortstondig candles gemist worden. |
-| **Kraken** | Kraken Spot | Kraken Perpetual | Perpetual: 1m candles opgebouwd uit trades |
-| **Kucoin** | Kucoin Spot | Kucoin Perpetual | |
-| **Mexc** | Mexc Spot | Mexc Perpetual | Perpetual: alleen marktdata, order-API staat uit sinds 2022 |
-| **Okx** | Okx Spot | Okx Perpetual | |
+Zie [[Exchanges en markttypes|Exchanges-en-markttypes]] voor de volledige tabel met alle ondersteunde exchanges, of het een CEX of DEX is, en welke markttypes (Spot/Perpetual) beschikbaar zijn. De naam uit die tabel is de waarde die je bij de `-e` parameter gebruikt.

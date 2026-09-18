@@ -12,16 +12,58 @@ Op elke barometerregel staan twee getallen: links de barometer zelf (groen of ro
 
 ![Barometer en informatiebalk](scanner/images/image23.png)
 
-Naast de barometergrafiek worden de prijzen en het 24h volume van een aantal munten getoond. Daarnaast:
-- US Dollar index
-- BTC dominantie
+### Status
+
+![Status indicatoren](scanner/images/image-mainscreen-status.png)
+
+Links van de barometer staan vier statusindicatoren:
+
+| Indicator | Betekenis |
+|---|---|
+| **Scanner** | De scanner is actief en verwerkt candles |
+| **Trader** | De trading bot is actief |
+| **Rulez** | De trading rules worden gecontroleerd |
+| **Sounds** | Geluiden staan aan of uit |
+
+Een groen bolletje betekent actief, rood betekent inactief of gestopt.
+
+### Barometer
+
+![Barometer met grafiek](scanner/images/image-mainscreen-barometer.png)
+
+De barometer toont de marktbreedte per interval. Je kunt een basismunt selecteren (USDT, BTC, etc.), het interval en welke grootheid de grafiek tekent (Average, Median, etc.). De grafiek laat het verloop zien van de laatste zeven uur (iedere verticale lijn is een uur). Op elke barometerregel staan twee getallen: links de barometer zelf (groen of rood) en daarnaast in het grijs het percentage munten dat gestegen is. Zie [[Barometer]] voor de volledige uitleg.
+
+### Market Indicators en Crypto Prices
+
+![Market Indicators en Crypto Prices](scanner/images/image-mainscreen-market.png)
+
+Naast de barometergrafiek worden twee panelen getoond:
+
+**Market Indicators** — brede marktgegevens:
+- Market Cap Total
+- US Dollar Index
 - S&P 500
-- Market cap
-- Fear en Greed index
+- BTC Dominance
+- Fear and Greed index
+
+**Crypto Prices** — actuele prijzen en 24h volume van de belangrijkste munten (BTC, PAXG, ETH, XRP, SOL, etc.).
 
 Je kunt dubbelklikken op de munten (naar de trading app) of op de aanvullende informatie (start de interne TradingView browser).
 
-Helemaal rechts een aantal technische zaken van de scanner. Met de veranderende tellertjes kun je afleiden of de scanner zijn werk nog doet.
+### Tickers
+
+![Scanner tickers](scanner/images/image-mainscreen-tickers.png)
+
+Helemaal rechts staan technische tellergegevens van de scanner:
+
+| Teller | Betekenis |
+|---|---|
+| **Kline Ticker Count** | Het aantal binnenkomende candle-updates |
+| **Scanner analyze Count** | Het aantal analyses dat de scanner heeft uitgevoerd |
+| **Scanner signal Count** | Het aantal gegenereerde signalen |
+| **Open positions** | Het aantal openstaande posities (met slot limits) |
+
+Met de veranderende tellertjes kun je afleiden of de scanner zijn werk nog doet.
 
 ## Lijst met munten
 
