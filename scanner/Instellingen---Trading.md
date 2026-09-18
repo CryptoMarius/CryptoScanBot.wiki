@@ -6,6 +6,10 @@ De trading bot neemt de gemaakte signalen van de scanner en opent op basis daarv
 
 > Onthoud dat dit "work in progress" is en dat trade resultaten kunnen tegenvallen. Ik ben geen crypto goeroe en wil niemand gouden bergen beloven. Een bot heeft aandacht nodig, en het is altijd mogelijk dat je geld verliest.
 
+## Common
+
+![Common instellingen](scanner/images/image-trader-common.png)
+
 ## Trading modus
 
 Er zijn drie opties:
@@ -15,6 +19,8 @@ Er zijn drie opties:
 - **Altrady webhook**: Een positie wordt gedelegeerd naar de Altrady webhook. Aan de in Altrady geconfigureerde webhook kun je een papertrade- of echt account koppelen. Hiervoor is een API key en API secret noodzakelijk.
 
 ## Asset management
+
+![Asset management](scanner/images/image-trader-asset.png)
 
 Papertrading en de emulator houden een papieren saldo per munt bij. Deze groep bepaalt of dat saldo de trader ook echt begrenst, en waarmee een papieren account begint.
 
@@ -36,7 +42,18 @@ De lijst wordt uitgedeeld bij een lege database (een nieuwe datamap) en bij elke
 
 Is de lijst leeg, dan deelt de scanner niets uit en begint het papieren account op nul — het logtabblad meldt dat. De emulator valt in dat geval terug op het startkapitaal van de run zelf. Is de lijst wel gevuld, dan overrulet die ook dat startkapitaal.
 
+## Entry
+
+![Entry instellingen](scanner/images/image-trader-entry.png)
+
+| Instelling | Beschrijving |
+|---|---|
+| **Order Type** | Market order (direct uitvoeren) of Limit order (op een bepaalde prijs) |
+| **Remove time** | Na hoeveel candles een onvervulde entry-order wordt geannuleerd |
+
 ## Take profit (TpList)
+
+![Take profit instellingen](scanner/images/image-trader-takeprofit.png)
 
 De take profit is configureerbaar met meerdere niveaus. Ieder niveau heeft:
 
@@ -59,26 +76,29 @@ Het laatste niveau sluit altijd de rest van de positie, ongeacht de factor.
 
 ## Stop loss
 
+![Stop loss instellingen](scanner/images/image-trader-stoploss.png)
+
 | Instelling | Standaard | Beschrijving |
 |------------|-----------|-------------|
-| Stop loss percentage | 0 | Afstand (%) voor de stop loss. 0 = geen stop loss |
-| Move SL to break-even | Uit | Trek de stop loss naar break-even zodra de positie een bepaald winstpercentage bereikt |
-| Move SL to break-even % | 0.5 | Winstpercentage waarbij de SL naar break-even verplaatst wordt |
-| Method | Fixed | Methode voor de stop-verplaatsing (zie hieronder) |
-| Trail percentage | 1.5 | Afstand (%) achter de beste prijs (alleen bij TrailingPercentage) |
+| **Stop loss trigger %** | 4 | Afstand (%) voor de stop loss trigger. 0 = geen stop loss |
+| **Stop loss worst fill %** | 5 | Maximale vulafstand (%) als de markt door de trigger schiet |
+| **Profit lock** | Uit | Vergrendel de winst zodra de positie een bepaald winstpercentage bereikt |
+| **Profit lock trigger %** | 4.5 | Winstpercentage waarbij de profit lock activeert |
+| **Profit lock method** | Trailing behind the price | Methode voor de stop-verplaatsing (zie hieronder) |
+| **Profit lock trailing %** | 1.5 | Afstand (%) achter de beste prijs |
 
-### Trailing stop methodes
-
-Er zijn twee methodes beschikbaar:
+### Profit lock methodes
 
 | Methode | Werking |
 |---|---|
-| **Fixed** | De stop gaat naar break-even + het ingestelde SL-percentage en blijft daar staan. De stop wordt nooit meer teruggezet |
-| **TrailingPercentage** | De stop volgt de prijs op het ingestelde trail-percentage achter de beste prijs die de positie heeft gezien. De stop schuift alleen mee richting take profit — bij een pullback wordt hij nooit verruimd |
+| **Fixed** | De stop gaat naar break-even + het ingestelde percentage en blijft daar staan. De stop wordt nooit meer teruggezet |
+| **Trailing behind the price** | De stop volgt de prijs op het ingestelde trailing percentage achter de beste prijs die de positie heeft gezien. De stop schuift alleen mee richting take profit — bij een pullback wordt hij nooit verruimd |
 
-Bij beide methodes geldt: de trailing stop vervangt de bestaande stop alleen als hij **strakker** is (dichter bij de prijs). Het risico wordt nooit vergroot.
+Bij beide methodes geldt: de profit lock vervangt de bestaande stop alleen als hij **strakker** is (dichter bij de prijs). Het risico wordt nooit vergroot.
 
 ## DCA (Dollar Cost Averaging)
+
+![DCA instellingen](scanner/images/image-trader-dca.png)
 
 DCA-bijkopen worden geplaatst onder (long) of boven (short) de vorige entry. Ieder niveau heeft:
 
@@ -119,9 +139,15 @@ Naast het primaire markttrendfilter (op het signalen-tabblad) is er een secundai
 
 ## Entry conditions
 
+![Entry conditions](scanner/images/image-trader-entryconditions.png)
+
 Aanvullende instapvoorwaarden die bepalen of een signaal een positie mag worden. Zie de aparte pagina: [[Entry Conditions|Entry-Conditions]]
 
-Deze voorwaarden kunnen zowel globaal als per strategie worden ingesteld.
+Deze voorwaarden kunnen zowel globaal als per strategie worden ingesteld (zie [[Strategies - Gedeelde instellingen|Instellingen---Strategies-gedeeld]]).
+
+## Long en Short configuratie
+
+Het Trader-tabblad heeft ook Long en Short sub-tabbladen met dezelfde opbouw als de Analyzer Long/Short: strategieen, intervallen, trendfilters en barometerfilters. Zie [[Long / Short|Instellingen---Signalen-Long-Short]] voor een uitgebreide beschrijving van die instellingen.
 
 ## Werking
 
