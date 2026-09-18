@@ -29,7 +29,7 @@ Links in het hoofdscherm zie je een lijst met munten (je kunt filteren via de te
 
 Rechtermuisknopmenu op de munten:
 - Open symbol chart (intern chart-venster)
-- Open trading app (Altrady, Hypertrader, etc.)
+- Open trading app (Altrady, etc.)
 - Open TradingView internal / external
 - Open the exchange (website van de beurs)
 - Copy symbol name

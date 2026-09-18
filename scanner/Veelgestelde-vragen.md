@@ -87,7 +87,7 @@ De applicatie maakt de volgende verbindingen:
 - Fear and Greed index (ieder uur)
 - TradingView (Dollar index, S&P, etc.)
 - Optioneel: Telegram kanaal
-- Bij activeren van een symbol: Altrady, Hypertrader of exchange
+- Bij activeren van een symbol: Altrady of exchange
 
 ## Connection lost / connection restored
 

@@ -1,21 +1,31 @@
 # Instellingen - Basismunten
 
-![Basismunten instellingen](scanner/images/image6.png)
+![Basismunten instellingen](scanner/images/image-basecoins.png)
 
-Per basismunt kun je de volgende zaken instellen:
+Op dit tabblad configureer je per basismunt (quote coin) de filters en trading-parameters. Onderaan staat een overzicht van de beschikbare producten op de gekozen exchange.
 
-## Active
-Per basismunt kun je aangeven of je de informatie van de exchange wilt ophalen en of je signalen wilt laten genereren. Voorbeeld: je haalt informatie op voor BTC, EUR, USDC en USDT maar laat alleen signalen maken voor USDT.
+## Basismunten
 
-## Min. volume / Min. prijs
-Een van de criteria voor de signalen is het volume van de munt. Munten moeten voldoen aan een minimaal volume (in de eenheid van de basismunt) en een minimale prijs.
+Elke rij is één basismunt. De checkbox links bepaalt of de scanner informatie ophaalt en signalen genereert voor die basismunt. Voorbeeld: je haalt informatie op voor BTC, USDC en USDT maar laat alleen signalen maken voor USDT.
 
-> Tip: Werk met munten met hogere volumes zodat een trade niet te lang duurt. Op Binance is het gebruikelijk om tenminste 7.500.000 dollar aan volume te gebruiken.
+| Kolom | Betekenis |
+|---|---|
+| **Symbol** | De naam van de basismunt (BTC, USDT, USDC, etc.) |
+| **Min. volume** | Minimaal 24-uurs volume. Munten onder dit volume worden genegeerd. Op Binance Perpetual is 15.000.000 een gebruikelijke waarde. |
+| **Min. price** | Minimale prijs. Munten onder deze prijs worden genegeerd (0 = uit). |
+| **Amount** | Het bedrag waarmee de trader per trade instapt, in de eenheid van de basismunt. |
+| **Percentage** | Alternatief voor Amount: het percentage van de totale portfolio van die basismunt. |
+| **Start capital** | Het startkapitaal voor papertrading en de emulator voor deze basismunt. 0 = gebruik het bedrag uit de trader-instellingen. |
+| **Color** | Kleur waarmee signalen en posities van deze basismunt geaccentueerd worden in het grid. |
+| **Symbols** | Het aantal beschikbare handelsparen binnen deze basismunt (alleen-lezen). |
 
-## Amount / Percentage
-Dit zijn instellingen voor de trader. Amount is het bedrag waarmee je instapt. Indien een percentage is opgegeven, is dit het percentage van de totale portfolio van die basismunt.
+> Tip: Werk met munten met hogere volumes zodat een trade niet te lang duurt.
 
-## Color / Background button
-Hiermee kun je in het overzicht signalen en posities de kolom "Symbol" laten accentueren. Met name handig als je vaak in verschillende basismunten handelt.
+## Products
 
-Achteraan wordt het aantal beschikbare munten getoond binnen die basismunt.
+Onderaan het tabblad staan de producten (markttypes) die de exchange aanbiedt, bijvoorbeeld PERP (perpetual) of SPOT. Per product kun je met de checkbox bepalen of de scanner de symbolen van dat product ophaalt. Een product dat uitstaat verdwijnt bij de eerstvolgende symbolenverversing uit het grid.
+
+| Kolom | Betekenis |
+|---|---|
+| **Product** | Het markttype (SPOT, PERP, XPERP, etc.) |
+| **Symbols** | Het aantal symbolen binnen dat product (alleen-lezen). |

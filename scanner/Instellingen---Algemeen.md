@@ -24,7 +24,7 @@ HyperLiquid telt requests per IP-adres. Elke scanner op dezelfde machine die met
 ## Common parameters
 
 ### Trading app
-Hiermee wordt bepaald welke externe applicatie je opstart als je een melding of positie dubbelklikt. De keuze is momenteel tussen Altrady, Hypertrader, Tradingview of direct op de exchange. De gebruikte links staan in het `*Weblinks.json` bestand in de data folder.
+Hiermee wordt bepaald welke externe applicatie je opstart als je een melding of positie dubbelklikt. De keuze is momenteel tussen Altrady, Tradingview of direct op de exchange. De gebruikte links zitten in de scanner zelf, per exchange en per product, en zijn niet instelbaar. Een `*Weblinks.json` uit een oudere versie wordt bij het opstarten verwijderd.
 
 ### Double click action
 Hiermee geef je aan welke actie je wilt bij een dubbelklik op een melding, positie of munt. Er is een chart formulier dat de trendlijnen, de dominante (liquiditeit) zones en optionele FIB laat zien.
@@ -35,9 +35,9 @@ Om de zoveel minuten wordt een geluid afgespeeld om aan te geven dat de tool dra
 ### Theme
 Het kleurenthema van de applicatie: Dark mode, Light mode of System (volgt de systeeminstelling).
 
-## SignalR (alleen Photino/Blazor)
+## SignalR
 
-In de Photino/Blazor-versie van de scanner zit op dit tabblad ook een SignalR-groep. Hiermee kan een externe applicatie signalen ontvangen via een SignalR-verbinding. Zie de pagina [[SignalR]] voor meer informatie.
+Hiermee kan een externe applicatie signalen ontvangen via een SignalR-verbinding. Zie de pagina [[SignalR]] voor meer informatie.
 
 - **Enabled** — zet de SignalR-hub aan of uit
 - **Port** — het poortnummer waarop de hub luistert (standaard 5200)

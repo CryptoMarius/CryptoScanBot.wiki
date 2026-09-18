@@ -12,11 +12,13 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
   - [[Virusscanners|Installatie-Virusscanners]] — Waarschuwingen van virusscanners, Windows Defender SmartScreen, ESET en quarantaine
 - **Instellingen**
   - [[Exchange|Instellingen---Algemeen]] — Exchange, trading app, heartbeat, theme en SignalR
-  - [[Telegram|Instellingen---Telegram]] — Telegram bot configuratie
+  - [[Indicators|Instellingen---Indicators]] — Stochastic, RSI en Bollinger Bands parameters
   - [[Basismunten|Instellingen---Basismunten]] — Volume, prijs en basismunt configuratie
+  - [[Strategies|Instellingen---Strategies]] — Intervallen, kleuren, geluiden en strategie-specifieke parameters
   - [[Analyzer|Instellingen---Analyzer]] — Signaalfilters (24h change, volume, flat candles)
   - [[Long / Short|Instellingen---Signalen-Long-Short]] — Long/short configuratie, trend- en barometerfilters
   - [[Trading|Instellingen---Trading]] — Trading bot, take profit, DCA, stop loss, cooldowns, entry conditions
+  - [[Telegram|Instellingen---Telegram]] — Telegram bot configuratie
   - [[Entry Conditions|Entry-Conditions]] — Gedeelde instapvoorwaarden (MA200, RSI/Stochastic recovery, trend, multi-timeframe consensus)
 - [[Opstartparameters en exchanges|Opstartparameters]] — Parameters (-e, -f, -t), snelkoppelingen en ondersteunde exchanges
 - [[Hoofdscherm]] — Barometer, muntenlijst, menu, tabbladen

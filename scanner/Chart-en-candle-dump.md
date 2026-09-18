@@ -40,7 +40,7 @@ Onder de chart worden aparte panelen getoond voor:
 
 In de instellingen kun je kiezen wat er gebeurt als je dubbelklikt op een munt in de lijst:
 - **Chart openen** — opent het interne chart-venster
-- **Trading app openen** — opent de munt in Altrady, Hypertrader of de exchange
+- **Trading app openen** — opent de munt in Altrady of de exchange
 
 ## Candle dump
 

@@ -1,6 +1,6 @@
 # Instellingen - Analyzer
 
-![Analyzer instellingen](scanner/images/image7.png)
+![Analyzer instellingen](scanner/images/image-analyzer.png)
 
 Op dit tabblad zijn een aantal filters beschikbaar om munten en signalen te filteren.
 
