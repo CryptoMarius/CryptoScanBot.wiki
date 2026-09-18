@@ -15,7 +15,7 @@ Het blok linksboven regelt of en hoe de scanner geluid maakt bij een signaal, en
 | **Short** | Kleur (hex) en optioneel geluidsbestand voor short signalen |
 
 Per zijde (Long / Short) kun je instellen:
-- **Kleurblokje + hex-code** — de achtergrondkleur waarmee het signaal in het grid verschijnt. Klik op het kleurblokje om de kleurenkiezer te openen.
+- **Kleurblokje + hex-code** — de achtergrondkleur waarmee het signaal in het grid verschijnt. Klik op het kleurblokje om de [[kleurkiezer|Kleurkiezer]] te openen.
 - **Sound file** — een geluidsbestand (.wav) dat wordt afgespeeld bij een nieuw signaal. Kies een bestand via de **...** knop, of test het met de **play** knop.
 
 ## Intervals
@@ -36,6 +36,8 @@ Via het dropdown-menu (de knop linksboven in het Intervals-blok) zijn er snelkeu
 Een strategie die geen enkel interval aangevinkt heeft, gebruikt de intervallen uit de long/short-instellingen.
 
 ## Entry conditions (per strategie)
+
+![Entry conditions per strategie](scanner/images/image-strategy-entryconditions.png)
 
 Onderaan elke strategie staat een blok waarmee je de instapvoorwaarden specifiek voor deze strategie kunt overschrijven.
 

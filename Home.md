@@ -21,7 +21,7 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
   - [[Long / Short|Instellingen---Signalen-Long-Short]] — Long/short configuratie, trend- en barometerfilters
   - [[Trading|Instellingen---Trading]] — Trading bot, take profit, DCA, stop loss, cooldowns, entry conditions
   - [[Rulez|Instellingen---Rulez]] — Trading rules per symbool (prijsbeweging, interval, cooldown)
-  - [[Telegram|Instellingen---Telegram]] — Telegram bot configuratie
+  - [[API Keys & Telegram|API-Keys]] — Telegram-bot opzetten (@BotFather), Altrady API-sleutels
   - [[Entry Conditions|Entry-Conditions]] — Gedeelde instapvoorwaarden (MA200, RSI/Stochastic recovery, trend, multi-timeframe consensus)
   - [[Chart styles|Instellingen---Chart-styles]] — Kleuren en lijnstijlen van de chart-overlays
   - [[Debug|Instellingen---Debug]] — Debug-logging opties
@@ -31,7 +31,7 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
 - [[Barometer]] — Marktbreedte: gemiddelde, mediaan, stijgers, spreiding en het aantal munten
 - [[Black- en whitelist|Black-en-Whitelist]] — Munten uitsluiten of beperken tot een selectie
 - [[Chart en candle dump|Chart-en-candle-dump]] — Intern chart-venster en Excel-export van candles
-- [[API Keys|API-Keys]] — Exchange-, Altrady- en Telegram-sleutels configureren
+- [[Kleurkiezer]] — Uitleg van het kleurkiezer-dialoog (ARGB, transparantie, hex-code)
 - [[Veelgestelde vragen|Veelgestelde-vragen]] — Werking, data locatie, troubleshooting
 - [[SignalR]] — Externe signaalverbinding voor andere applicaties
 - [[Photino]] — Blazor-versie van de scanner (cross-platform)

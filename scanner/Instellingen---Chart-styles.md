@@ -24,7 +24,7 @@ Kleur en lijnbreedte van de PSar-stippen.
 
 | Veld | Betekenis |
 |---|---|
-| **Kleurblokje** | Klik om de kleur te wijzigen |
+| **Kleurblokje** | Klik om de [[kleurkiezer|Kleurkiezer]] te openen |
 | **Hex-code** | De kleur als hexadecimale waarde (bijvoorbeeld #FF2196F3) |
 | **Lijnbreedte** | De dikte van de lijn in pixels |
 | **Stijl** | Solid (doorgetrokken) of Dashed (streepjeslijn) |
