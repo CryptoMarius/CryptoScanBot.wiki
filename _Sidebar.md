@@ -33,7 +33,7 @@
     - [[TBO|Instellingen---Strategy-TBO]]
     - [[VBS|Instellingen---Strategy-VBS]]
   - [[Analyzer|Instellingen---Analyzer]]
-  - [[Long / Short|Instellingen---Signalen-Long-Short]]
+    - [[Long / Short|Instellingen---Signalen-Long-Short]]
   - [[Trading|Instellingen---Trading]]
   - [[Rulez|Instellingen---Rulez]]
   - [[API Keys & Telegram|API-Keys]]

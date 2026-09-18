@@ -70,3 +70,7 @@ Met de BB SMA wordt gecontroleerd of de munt af en toe over bepaalde grenzen van
 Met de BB upper wordt gecontroleerd of de munt af en toe over de bovenste BB gaat. Een kleinere waarde is een nogo (te weinig extreme uitschieters).
 
 > NB: Voor de short controle wordt het aantal onder de BB lower geteld.
+
+## Subpagina's
+
+- [[Long / Short|Instellingen---Signalen-Long-Short]] — Long/short configuratie, trend- en barometerfilters
