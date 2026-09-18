@@ -11,7 +11,7 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
   - [[Linux|Installatie-Linux]] — Het Linux-pakket installeren, systeembibliotheken en de verschillen met Windows
   - [[Virusscanners|Installatie-Virusscanners]] — Waarschuwingen van virusscanners, Windows Defender SmartScreen, ESET en quarantaine
 - **Instellingen**
-  - [[Algemeen|Instellingen---Algemeen]] — Algemene instellingen (exchange, trading app, lettertype, barometer)
+  - [[Exchange|Instellingen---Algemeen]] — Exchange, trading app, heartbeat, theme en SignalR
   - [[Telegram|Instellingen---Telegram]] — Telegram bot configuratie
   - [[Basismunten|Instellingen---Basismunten]] — Volume, prijs en basismunt configuratie
   - [[Analyzer|Instellingen---Analyzer]] — Signaalfilters (24h change, volume, flat candles)

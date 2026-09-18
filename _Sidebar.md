@@ -7,7 +7,7 @@
   - [[Linux|Installatie-Linux]]
   - [[Virusscanners|Installatie-Virusscanners]]
 - **Instellingen**
-  - [[Algemeen|Instellingen---Algemeen]]
+  - [[Exchange|Instellingen---Algemeen]]
   - [[Telegram|Instellingen---Telegram]]
   - [[Basismunten|Instellingen---Basismunten]]
   - [[Analyzer|Instellingen---Analyzer]]
