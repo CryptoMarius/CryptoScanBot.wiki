@@ -12,11 +12,25 @@ De trading bot neemt de gemaakte signalen van de scanner en opent op basis daarv
 
 ## Trading modus
 
-Er zijn drie opties:
+| Optie | Beschrijving |
+|---|---|
+| **Papertrading** | De trader handelt met papieren geld. Op basis van de signalen worden posities geopend en via de 1m candles worden de openstaande (nep) orders afgehandeld |
+| **Papertrading + Altrady** | Dezelfde papertrading, maar posities worden ook naar de Altrady webhook gestuurd. Aan de in Altrady geconfigureerde webhook kun je een papertrade- of echt account koppelen. Hiervoor is een API key en API secret noodzakelijk (zie [[API Keys & Telegram|API-Keys]]) |
 
-- **Papertrading**: De trader gaat traden met nep geld. Op basis van de signalen worden posities geopend en via de 1m candles worden de openstaande (nep) orders afgehandeld.
-- **Trading exchange**: Er wordt live op de exchange gehandeld. Hiervoor is een API key en API secret noodzakelijk. (Deze optie is komen te vervallen omdat iedere exchange maatwerk vereist.)
-- **Altrady webhook**: Een positie wordt gedelegeerd naar de Altrady webhook. Aan de in Altrady geconfigureerde webhook kun je een papertrade- of echt account koppelen. Hiervoor is een API key en API secret noodzakelijk.
+### Overige Common-instellingen
+
+| Instelling | Beschrijving |
+|---|---|
+| **Sound trade notification** | Speel een geluid af bij het vullen van een order |
+| **Disable new positions** | Geen nieuwe posities meer openen; openstaande posities worden nog wel afgesloten |
+| **Log cancelled orders** | Het annuleren van orders wordt gelogd en naar Telegram gestuurd |
+| **Cool down time (m)** | Minuten wachten na een instap voordat een nieuw signaal voor hetzelfde symbool wordt geaccepteerd |
+| **Signal cool down after trade (m)** | Minuten na een fill (entry, DCA, take profit of stop loss) waarin geen nieuw signaal wordt gemaakt voor dat symbool |
+| **Cool down after loss (m)** | Minuten wachten na een verlies voordat opnieuw wordt ingestapt op dat symbool. 0 = uit. Alleen echte verliezen tellen |
+| **Wait after signal (candles)** | Aantal candles wachten na een signaal voordat de entry wordt geplaatst. 0 = direct instappen |
+| **Max move against the signal (%)** | Maximale beweging tegen de signaalrichting in voordat het signaal vervalt. 0 = uit |
+| **Close position after (days)** | Sluit een positie automatisch na dit aantal dagen. 0 = uit |
+| **Slot limits Long / Short** | Maximaal aantal gelijktijdig openstaande posities per zijde |
 
 ## Asset management
 
@@ -24,7 +38,7 @@ Er zijn drie opties:
 
 Papertrading en de emulator houden een papieren saldo per munt bij. Deze groep bepaalt of dat saldo de trader ook echt begrenst, en waarmee een papieren account begint.
 
-- **Asset management** (standaard aan): een instap wordt betaald uit het vrije saldo, en een positie gaat alleen open als de instap en alle DCA-niveaus erachter passen. Een run kan dus zonder geld komen te zitten, net als een echt account.
+- **Asset management** (standaard aan): een instap wordt betaald uit het vrije saldo, en een positie gaat alleen open als de instap en alle DCA-niveaus erachter passen. De trader kan dus zonder geld komen te zitten, net als een echt account.
 - **Asset management uit**: de saldi worden nog steeds geboekt (het assets-scherm blijft werken en mag negatief worden), maar er wordt niets geweigerd wegens geldgebrek. De instap is dan altijd het vaste instapbedrag van de basismunt; er is geen saldo meer om een percentage van te nemen, dus een basismunt met alleen een percentage kan in deze stand niet handelen.
 
 ### Default paper assets
@@ -49,7 +63,7 @@ Is de lijst leeg, dan deelt de scanner niets uit en begint het papieren account 
 | Instelling | Beschrijving |
 |---|---|
 | **Order Type** | Market order (direct uitvoeren) of Limit order (op een bepaalde prijs) |
-| **Remove time** | Na hoeveel candles een onvervulde entry-order wordt geannuleerd |
+| **Remove time** | Na hoeveel candles een niet gevulde entry-order wordt geannuleerd |
 
 ## Take profit (TpList)
 
@@ -72,7 +86,7 @@ Het laatste niveau sluit altijd de rest van de positie, ongeacht de factor.
 |--------|-----------|--------|-----------|
 | 1 | 1.0% | 33 | Sluit 33% van de positie bij 1% winst |
 | 2 | 2.0% | 33 | Sluit 33% bij 2% winst |
-| 3 | 3.0% | 100 | Sluit de rest bij 3% winst |
+| 3 | 3.0% | 34 | Sluit de rest bij 3% winst (het laatste niveau sluit altijd alles wat er nog over is) |
 
 ## Stop loss
 
@@ -109,34 +123,6 @@ DCA-bijkopen worden geplaatst onder (long) of boven (short) de vorige entry. Ied
 
 > Let op: als je bij iedere DCA 2x de inleg doet gaan de bedragen vlot omhoog.
 
-## Cooldowns
-
-| Instelling | Standaard | Beschrijving |
-|------------|-----------|-------------|
-| Global buy cooldown time | 30 | Minuten wachten na een instap voordat een nieuw signaal voor hetzelfde symbool wordt geaccepteerd |
-| Loss cooldown time | 0 | Minuten wachten na een verlies voordat opnieuw wordt ingestapt op dat symbool. 0 = uit. Alleen echte verliezen tellen (niet time-outs) |
-| Signal cooldown after trade time | 15 | Minuten na een fill (entry, DCA, take profit of stop loss) waarin geen nieuw signaal wordt gemaakt voor dat symbool |
-
-## Entry en DCA pullback
-
-| Instelling | Standaard | Beschrijving |
-|------------|-----------|-------------|
-| Entry pullback % | 0.5 | Bij zone-strategieën (smc.rejection, dlz.near): de limit entry wordt dit percentage binnen de zone geplaatst |
-| DCA pullback % | 0.5 | Hetzelfde als entry pullback, maar voor DCA-orders |
-
-## Barometer consensus
-
-| Instelling | Standaard | Beschrijving |
-|------------|-----------|-------------|
-| Consensus active | Uit | Activeer de barometer consensus check |
-| Min consensus | 0 | Minimum aantal hogere-timeframe barometers dat in de signaalrichting moet wijzen |
-
-> Voorbeeld: bij een waarde van 3 moeten minstens 3 van de 5 barometer-intervallen (15m, 30m, 1h, 4h, 1d) positief zijn voor een long signaal.
-
-## Secundair markttrendfilter
-
-Naast het primaire markttrendfilter (op het signalen-tabblad) is er een secundair filter beschikbaar. Dit werkt als een extra kruisfilter: zowel het primaire als het secundaire bereik moet de huidige trendwaarde bevatten.
-
 ## Entry conditions
 
 ![Entry conditions](scanner/images/image-trader-entryconditions.png)
@@ -149,20 +135,9 @@ Deze voorwaarden kunnen zowel globaal als per strategie worden ingesteld (zie [[
 
 Het Trader-tabblad heeft ook Long en Short sub-tabbladen met dezelfde opbouw als de Analyzer Long/Short: strategieen, intervallen, trendfilters en barometerfilters. Zie [[Long / Short|Instellingen---Signalen-Long-Short]] voor een uitgebreide beschrijving van die instellingen.
 
-## Werking
+## Futures
 
-De bot krijgt de signalen van de scanner en opent een positie (via een limit of market order). Indien dat lukt:
-1. Er wordt een verkoop order geplaatst op het geconfigureerde take profit niveau
-2. Na een instelbare cooldown tijd wordt een bijkoop (DCA) order geplaatst onder de vorige
-3. De DCA bijkopen kun je zelf inregelen inclusief het aantal
-
-## Opties
-
-- **Geen nieuwe posities innemen**: Indien aangevinkt worden geen extra posities gemaakt en worden langzamerhand de openstaande posities afgesloten.
-- **Geluid voor een trade afspelen**: Een geluidje bij het vullen van een order.
-- **Log geannuleerde orders**: Het annuleren van orders wordt gelogd en naar Telegram gestuurd.
-- **Futures Margin / Futures Leverage**: Voor Futures kun je hier het gewenste margin en leverage invullen. Standaard: isolated en 1x (meest veilig).
-
-## API keys
-
-De key/secret combinatie van het exchange account waarop je wilt traden. Bij Altrady moet hier de webhook key/secret worden ingevuld. Voor Kraken moet het wachtwoord tevens ingevuld worden.
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| **Futures Margin** | Isolated | Het margin-type voor Futures-posities. Isolated is het veiligst |
+| **Futures Leverage** | 1x | De hefboom voor Futures-posities. 1x is het veiligst |
