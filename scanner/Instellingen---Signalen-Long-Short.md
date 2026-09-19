@@ -55,50 +55,15 @@ Dezelfde werking als de primary filter, maar dan voor de secundaire trend. Hierm
 
 ## Strategie-specifieke instellingen
 
-Zie de aparte wiki-pagina's per strategie voor de specifieke instellingen:
+De instellingen per strategie staan op aparte pagina's. Zie [[Strategies|Instellingen---Strategies]] voor het overzicht, of ga direct naar een strategie:
 
-- [[Stochastic + Bollinger Bands (STOBB)|Stochastic-+-Bollinger-Bands-(STOBB)]]
-- [[SMA-Based Method (SBM)|SMA-Based-Method-(SBM)]]
-- [[Candle Jump|Candle-Jump-(Jump)]]
-- [[Stochastic + RSI (StoRsi)|Stochastic-+-RSI-(StoRsi)]]
-- [[Dominant Liquidity Zones (DLZ)|Dominant-Liquidity-Zones-(DLZ)]]
-- [[Fair Value Gap (FVG)|Fair-Value-Gap-(FVG)]]
+- [[STOBB|Instellingen---Strategy-STOBB]]
+- [[SBM|Instellingen---Strategy-SBM]]
+- [[Jump|Instellingen---Strategy-Jump]]
+- [[StoRsi|Instellingen---Strategy-StoRsi]]
+- [[DLZ|Instellingen---Strategy-DLZ]]
+- [[FVG|Instellingen---Strategy-FVG]]
 
-### STOBB instellingen
+## White- en blacklist
 
-![STOBB instellingen](scanner/images/image14.png)
-
-### SBM instellingen
-
-![SBM instellingen](scanner/images/image15.png)
-
-![SBM extra instellingen](scanner/images/image16.png)
-
-### JUMP instellingen
-
-![JUMP instellingen](scanner/images/image17.png)
-
-### STORSI instellingen
-
-![STORSI instellingen](scanner/images/image18.png)
-
-### Zones instellingen (DLZ)
-
-![Zones instellingen](scanner/images/image19.png)
-
-![Zones filter instellingen](scanner/images/image20.png)
-
-### FVG instellingen
-
-![FVG instellingen](scanner/images/image21.png)
-
-## White- en Black list (long/short)
-
-De lijsten zijn opgesplitst voor oversold en overbought meldingen:
-
-- **White list**: Munten waarvoor je signalen wilt zien. Zodra je hier iets invoert ontvang je geen signalen meer voor munten die niet in de lijst voorkomen.
-- **Black list**: Munten waar je geen signalen van wilt zien (uitsluiten).
-
-Notatie: de volledige naam van de munt moet worden ingevoerd zonder leestekens. Daarachter kun je optioneel een tekstuele aanvulling zetten. Munten die niet (meer) bestaan of verkeerd geschreven zijn worden genegeerd.
-
-![White- en blacklist voorbeeld](scanner/images/image22.png)
+De long/short-tabbladen hebben elk hun eigen white- en blacklist. Zie [[Black- en whitelist|Black-en-Whitelist]] voor een uitgebreide uitleg over de werking en configuratie.

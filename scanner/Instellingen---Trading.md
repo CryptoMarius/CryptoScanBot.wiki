@@ -15,7 +15,8 @@ De trading bot neemt de gemaakte signalen van de scanner en opent op basis daarv
 | Optie | Beschrijving |
 |---|---|
 | **Papertrading** | De trader handelt met papieren geld. Op basis van de signalen worden posities geopend en via de 1m candles worden de openstaande (nep) orders afgehandeld |
-| **Papertrading + Altrady** | Dezelfde papertrading, maar posities worden ook naar de Altrady webhook gestuurd. Aan de in Altrady geconfigureerde webhook kun je een papertrade- of echt account koppelen. Hiervoor is een API key en API secret noodzakelijk (zie [[API Keys & Telegram|API-Keys]]) |
+| **Altrady** | Posities worden gedelegeerd naar de Altrady webhook. Aan de in Altrady geconfigureerde webhook koppel je een echt account. Hiervoor is een API key en API secret noodzakelijk (zie [[API Keys & Telegram|API-Keys]]) |
+| **Papertrading + Altrady** | Dezelfde papertrading, maar posities worden ook naar de Altrady webhook gestuurd. Handig om de webhook-koppeling te testen zonder echt geld. Hiervoor is een API key en API secret noodzakelijk (zie [[API Keys & Telegram|API-Keys]]) |
 
 ### Overige Common-instellingen
 

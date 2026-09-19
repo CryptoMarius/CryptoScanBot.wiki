@@ -8,6 +8,8 @@ De STOBB-strategie heeft twee varianten: **stobb** (single timeframe) en **stobb
 
 ## Settings
 
+![STOBB instellingen](scanner/images/image-strategy-stobb-settings.png)
+
 | Instelling | Beschrijving |
 |---|---|
 | **Filter on BB% (min / max)** | Alleen signalen genereren als de Bollinger Band breedte binnen dit bereik valt |

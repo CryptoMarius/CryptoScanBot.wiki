@@ -6,6 +6,8 @@ Meer informatie over de strategie zelf staat op de [[SBM|SMA-Based-Method-(SBM)]
 
 De SBM-strategie bestaat uit drie varianten (SBM1, SBM2, SBM3) die elk apart in- en uitgeschakeld kunnen worden. Daarnaast zijn er gedeelde method-instellingen.
 
+![SBM instellingen](scanner/images/image-strategy-sbm-settings.png)
+
 ## SBM1
 
 | Instelling | Beschrijving |
@@ -29,6 +31,8 @@ De SBM-strategie bestaat uit drie varianten (SBM1, SBM2, SBM3) die elk apart in-
 | **Candle lookback** | Het aantal candles dat wordt bekeken |
 
 ## Methods
+
+De method-instellingen staan rechts in het scherm (zie screenshot hierboven).
 
 ### Band width
 

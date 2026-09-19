@@ -6,6 +6,8 @@ Meer informatie over de strategie zelf staat op de [[SMC|Smart-Money-Concepts-(S
 
 ## Settings
 
+![SMC instellingen](scanner/images/image-strategy-smc-settings.png)
+
 ### Detector (base + expansion)
 
 De detector zoekt naar order blocks: een rustige zone (base) gevolgd door een krachtige uitbraak (expansion).

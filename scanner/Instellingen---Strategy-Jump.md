@@ -6,6 +6,8 @@ Meer informatie over de strategie zelf staat op de [[Jump|Candle-Jump-(Jump)]] p
 
 ## Settings
 
+![Jump instellingen](scanner/images/image-strategy-jump-settings.png)
+
 | Instelling | Beschrijving |
 |---|---|
 | **Jump percentage** | Het minimale percentage dat de prijs in een enkele candle moet springen (standaard 3%) |

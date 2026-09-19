@@ -8,6 +8,8 @@ Meer informatie over de strategie zelf staat op de [[VBS|VWAP-Band-Strategy-(VBS
 
 ### Mean Reversion Bands
 
+![VBS band-instellingen](scanner/images/image-strategy-vbs-settings.png)
+
 | Instelling | Beschrijving |
 |---|---|
 | **Length (VWAP/vw-stdev)** | Het aantal candles waarover de VWAP en volume-gewogen standaarddeviatie worden berekend |
@@ -19,6 +21,8 @@ Meer informatie over de strategie zelf staat op de [[VBS|VWAP-Band-Strategy-(VBS
 
 ### Stop-loss
 
+![VBS stop-loss](scanner/images/image-strategy-vbs-stoploss.png)
+
 | Instelling | Beschrijving |
 |---|---|
 | **Use stop-loss** | Gebruik een strategie-specifieke stop-loss gebaseerd op de Average Candle Size |
@@ -26,6 +30,8 @@ Meer informatie over de strategie zelf staat op de [[VBS|VWAP-Band-Strategy-(VBS
 | **ACS length (candles)** | Het aantal candles waarover de gemiddelde candle-grootte wordt berekend |
 
 ### Take-profit
+
+![VBS take-profit](scanner/images/image-strategy-vbs-takeprofit.png)
 
 | Instelling | Beschrijving |
 |---|---|

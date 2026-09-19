@@ -6,6 +6,8 @@ Meer informatie over de strategie zelf staat op de [[FailedBreakout|Failed-Break
 
 ## Settings
 
+![FailedBreakout instellingen](scanner/images/image-strategy-failedbreakout-settings.png)
+
 ### Break
 
 | Instelling | Beschrijving |

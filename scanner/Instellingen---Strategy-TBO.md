@@ -6,6 +6,8 @@ Meer informatie over de strategie zelf staat op de [[TBO|Trending-Breakout-(TBO)
 
 ## Settings
 
+![TBO instellingen](scanner/images/image-strategy-tbo-settings.png)
+
 ### Entry trigger
 
 Welke signaaltypen actief zijn:

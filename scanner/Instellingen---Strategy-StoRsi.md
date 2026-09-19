@@ -8,6 +8,8 @@ De StoRsi-strategie heeft twee varianten: **storsi** (single timeframe) en **sto
 
 ## Settings
 
+![StoRsi instellingen](scanner/images/image-strategy-storsi-settings.png)
+
 | Instelling | Beschrijving |
 |---|---|
 | **Filter on BB% (min / max)** | Alleen signalen genereren als de Bollinger Band breedte binnen dit bereik valt |

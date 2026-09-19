@@ -6,6 +6,8 @@ Meer informatie over de strategie zelf staat op de [[FVG|Fair-Value-Gap-(FVG)]] 
 
 ## Settings
 
+![FVG instellingen](scanner/images/image-strategy-fvg-settings.png)
+
 | Instelling | Beschrijving |
 |---|---|
 | **Minimum percentage** | De minimale grootte van de gap als percentage van de prijs |
