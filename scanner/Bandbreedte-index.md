@@ -1,14 +1,14 @@
-# Bandbreedte-index
+# Bandbreedte-index (afgeschreven)
 
-> **Let op:** De bandbreedte-index (Range en Range n) is per 05-09-2026 **verwijderd** uit de scanner. De kolommen zijn uit alle grids gehaald en de berekening draait niet meer. Deze pagina blijft staan als achtergronduitleg over het idee en de meting — de conclusie was dat de index de slechtere trades koos, niet de betere.
+> **Deze functie bestaat niet meer.** De bandbreedte-index heeft van 16-08-2026 tot 05-09-2026 in de scanner gezeten als de kolommen **Range** en **Range n**. Hij is er weer uit gehaald omdat hij de slechtere trades uitkoos in plaats van de betere. Deze pagina blijft staan omdat de meting eronder nog steeds klopt en de les breder geldt dan dit ene getal.
 
-De bandbreedte-index beantwoordde één vraag: **valt er op deze munt eigenlijk wel wat te verdienen?**
+## Wat de vraag was
 
-Niet of er nú een signaal is — dat doen de strategieën. Maar of de munt genoeg beweegt, en of die beweging bruikbaar is. In de grids heet hij **Range**, met daarnaast **Range n**.
+Valt er op deze munt eigenlijk wel wat te verdienen? Niet of er nú een signaal is — dat doen de strategieën. Maar of de munt genoeg beweegt, en of die beweging bruikbaar is.
 
-## Waarom niet gewoon de bandaanrakingen tellen
+## Waarom je bandaanrakingen niet moet tellen
 
-De voor de hand liggende gedachte is: een munt die netjes heen en weer pendelt tussen de bovenste en de onderste Bollinger Band is een goede munt om op te handelen. Tel hoe vaak hij die banden raakt en je hebt je maat.
+De voor de hand liggende gedachte: een munt die netjes heen en weer pendelt tussen de bovenste en de onderste Bollinger Band is een goede munt om op te handelen. Tel hoe vaak hij die banden raakt en je hebt je maat.
 
 Dat werkt niet, en de reden is leerzaam.
 
@@ -24,22 +24,20 @@ Ook de terugkeer zelf zegt niets: na een aanraking van de onderste band haalt de
 
 ### 1. Hoe breed staan de banden
 
-Per candle: hoe ver staan de bovenband en de onderband uit elkaar, in procenten. Daarvan neemt de scanner de mediaan over de laatste 500 candles.
-
-Dit is dezelfde berekening als de kolom **BB%**, alleen dan het typische niveau over een paar honderd candles in plaats van de waarde van dit moment.
+Per candle: hoe ver staan de bovenband en de onderband uit elkaar, in procenten — dezelfde berekening als de kolom **BB%**. Daarvan de mediaan over de laatste 500 candles, dus het typische niveau in plaats van de waarde van dit moment.
 
 Hier zit wél verschil tussen munten: van 1,2 procent tot 13,9 procent, een factor twaalf. Dit getal zegt hoeveel er in theorie te halen valt tussen onder en boven.
 
 ### 2. Hoeveel van die ruimte je kunt pakken
 
-Elke keer dat de koers op of buiten een band sluit, start een meting. Die volgt de koers maximaal 48 candles en noteert twee dingen:
+Elke keer dat de koers op of buiten een band sluit, begint een meting die de koers maximaal 48 candles volgt en twee dingen noteert:
 
-- **de meebeweging** — hoe ver de koers in jouw richting gaat
-- **de tegenbeweging** — hoe ver hij eerst tegen je in gaat
+1. **de meebeweging** — hoe ver de koers in jouw richting gaat
+2. **de tegenbeweging** — hoe ver hij eerst tegen je in gaat
 
-Van de laatste 25 afgeronde metingen deelt de scanner het gemiddelde van de eerste door het gemiddelde van de tweede.
+Het gemiddelde van de eerste gedeeld door het gemiddelde van de tweede, over de laatste 25 afgeronde metingen.
 
-Een voorbeeld met AAVEUSDT op het uurinterval. Je koopt op de onderste band voor 100 euro. Over de volgende twee dagen gebeurt gemiddeld dit:
+Een voorbeeld met AAVEUSDT op het uurinterval. Je koopt op de onderste band voor 100 euro. Over de volgende twee dagen gebeurde gemiddeld dit:
 
 | | |
 |---|---|
@@ -47,80 +45,43 @@ Een voorbeeld met AAVEUSDT op het uurinterval. Je koopt op de onderste band voor
 | Maar zakt eerst tot | **95,27** |
 | Verhouding | **0,57** |
 
-Je moet dus bijna 5 euro pijn uitzitten om 2,80 euro te kunnen verdienen. Onder de 1 draag je meer risico dan er opbrengst tegenover staat. In de praktijk lopen de waarden van ongeveer 0,4 tot 0,7.
+Je moest dus bijna 5 euro pijn uitzitten om 2,80 euro te kunnen verdienen. Onder de 1 draag je meer risico dan er opbrengst tegenover staat. In de praktijk liepen de waarden van ongeveer 0,4 tot 0,7.
 
 ### De index
 
-De twee getallen worden vermenigvuldigd:
+De twee werden vermenigvuldigd:
 
 ```
 Range = mediane bandbreedte x (meebeweging / tegenbeweging)
 ```
 
-Waarom vermenigvuldigen: brede banden zonder nette terugkeer zijn waardeloos, want je krijgt die ruimte niet. Een nette terugkeer binnen piepkleine banden ook, want er valt niets te verdienen. Alleen als allebei goed zijn wordt het getal hoog.
+Waarom vermenigvuldigen: brede banden zonder nette terugkeer zijn waardeloos, want je krijgt die ruimte niet. Een nette terugkeer binnen piepkleine banden ook, want er valt niets te verdienen.
 
-## Hoe je hem leest
+**Range n** was het aantal metingen waar de verhouding op rustte, maximaal 25. Onder de tien bleef de index leeg. Dat getal zei niets over de kwaliteit van de munt, alleen hoe serieus je het getal ernaast moest nemen.
 
-Drie bakken, meer draagt de meting niet. Het verschil tussen 2,6 en 2,9 betekent niets.
+## Waarom hij weer weg is
 
-| Range | Kleur | Betekenis |
-|---|---|---|
-| 3 en hoger | groen | ruimte genoeg en de koers keert redelijk netjes terug |
-| tussen 2 en 3 | geen | twijfelgeval |
-| onder 2 | rood | niet de moeite waard |
+De belofte was gemeten met de simpelst denkbare handel: kopen op de onderste band, verkopen op de middenlijn, en omgekeerd voor short. Daarop leek het te werken.
 
-Dit komt uit een meting over 48 munten en negen maanden, met de simpelst denkbare handel: kopen op de onderste band, verkopen op de middenlijn, en omgekeerd voor short, kosten inbegrepen.
+Op de dbr-opzet die in de emulator daadwerkelijk geld verdient — stop-loss 3 procent, take-profit 7,5 procent — gebeurde dit:
 
-| Range | Aantal munten | Winst per trade | Winstgevende munten |
+| | posities | winst | per positie |
 |---|---|---|---|
-| 3,5 en hoger | 10 | **+0,55%** | **100%** |
-| 3,0 tot 3,5 | 7 | +0,10% | 57% |
-| 2,5 tot 3,0 | 11 | +0,04% | 45% |
-| onder 2,5 | 20 | −0,16% | 10% |
+| zonder filter | 2.294 | **+547,86 USDT** | +0,2388 |
+| index minimaal 2,0 | 1.404 | −239,04 USDT | −0,1703 |
+| index minimaal 3,5 | 528 | −103,56 USDT | −0,1961 |
 
-Let op de laatste regel: van de munten onder de 2,5 was negen van de tien verliesgevend.
+Niet alleen minder trades, maar ook **slechtere** trades: de winst per positie klapte om van plus naar min. De index selecteerde dus tegen ons. Daarbij kostte de berekening ongeveer een kwart van de warm-uptijd van alle indicatoren samen.
 
-## Range n
+## De les die breder geldt
 
-Daarnaast staat het aantal metingen waar de verhouding op gebaseerd is. Meer is het niet — het zegt **niets over de kwaliteit van de munt**, alleen hoe serieus je het getal ernaast moet nemen.
+In 102 eerdere vergelijkingen leek de filter juist prachtig te werken: in 100 van de 102 gevallen werd het resultaat beter. Maar die vergelijkingen hadden allemaal een **verliesgevende** referentie, en op een opzet die per trade verliest is elke trade die je overslaat winst.
 
-De scanner bewaart maximaal 25 metingen; oudere vallen eruit. **25 is dus normaal en betekent "vol".** Alles daaronder betekent dat er niet genoeg candles waren.
+**Toets een filter altijd op een opzet die geld verdient.** Een filter die het aantal trades sterk terugbrengt ziet er goed uit zolang de opzet eronder verliest, en dat zegt niets over de filter.
 
-- Onder de 10 laat de scanner de index helemaal leeg. Liever niets dan een gok.
-- Tussen 10 en 25 klopt het getal wel, maar twee ongelukkige metingen erbij en er staat iets heel anders.
-- Blijft het aantal laag bij een munt die al dagen meedraait, dan is er iets mis met zijn candlehistorie.
+Tweede les, uit de meting zelf: **beschrijvend is niet voorspellend.** Over dezelfde periode gemeten correleerde de index +0,69 met het resultaat. Vooruit gemeten — index over het verleden, resultaat over de periode erna — bleef er +0,19 van over. En met een langer terugkijkvenster werd het juist slechter: 1000 candles gaf +0,14, 2000 candles +0,06.
 
-## Waarom een kort geheugen
+## Verwant
 
-Waarom maar 500 candles en 25 metingen, en niet gewoon alles wat er is? Omdat een langer geheugen **slechter** voorspelt, niet beter:
-
-| Terugkijkvenster | Voorspelt de volgende 500 candles |
-|---|---|
-| 500 candles | +0,19 |
-| 1000 candles | +0,14 |
-| 2000 candles | +0,06 |
-
-De markt verandert. De laatste paar honderd candles beschrijven de munt van vandaag; een gemiddelde over drie maanden beschrijft een munt die er niet meer is. Ruis van een korte meting is een kleiner probleem dan een keurig getal over de verkeerde periode.
-
-## Drie dingen om te weten
-
-**1. Het is geen instapsignaal.** Een meting is pas af als de koers de middenlijn weer heeft gehaald, en dat duurt gemiddeld een uur of vijftien op het uurinterval. De index loopt dus achter, en de aanraking waar je nú op zou willen instappen zit er per definitie nog niet in. Gebruik hem om je muntenlijst te sorteren, niet om een moment te kiezen.
-
-**2. De scanner doet er niets mee.** Er wordt geen enkel signaal op afgekeurd. De index wordt alleen getoond en bij elk signaal en elke positie vastgelegd, zodat later te meten valt of hij in de praktijk klopt.
-
-**3. Een hoge winrate is geen bewijs.** In de meting hierboven wint AAVEUSDT 63,4 procent van de trades en levert het toch verlies op: je wint vaak een beetje en verliest af en toe veel. Dat is precies wat een verhouding van 0,57 voorspelt, en precies wat een winrate verbergt.
-
-## Waar je hem ziet
-
-| Tabblad | Standaard zichtbaar | Wat je ziet |
-|---|---|---|
-| Live Data | ja | wat de munt **nu** doet |
-| Signals | nee | wat de munt deed **op het moment van het signaal** |
-| Open posities | nee | idem, overgenomen van het signaal |
-| Gesloten posities | nee | idem |
-
-In de drie laatste tabbladen zet je de kolom aan via het rechtermuisknopmenu op de kolomtitels.
-
-Dat onderscheid is belangrijk: een index van vandaag zegt niets over een positie van drie weken geleden. Daarom wordt de waarde bij het signaal bewaard.
-
-Zie ook [[Tabblad Signalen|Tabblad-Signalen]] voor de andere kolommen en [[Barometer]] voor de marktbrede tegenhanger.
+- [[Barometer]] — de marktbrede tegenhanger, die wél in gebruik is
+- [[Signalen|Tabblad-Signalen]] — de kolommen die het signalen-grid nu wel heeft

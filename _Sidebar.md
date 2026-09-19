@@ -60,6 +60,7 @@
 - [[Kleurkiezer]]
 - [[Opstartparameters|Opstartparameters]]
 - [[Veelgestelde vragen|Veelgestelde-vragen]]
+- [[Bandbreedte-index (afgeschreven)|Bandbreedte-index]]
 - [[SignalR]]
 - [[Photino]]
 - [[Webversie|Web]]

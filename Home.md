@@ -63,6 +63,7 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
 - [[Kleurkiezer]] — Uitleg van het kleurkiezer-dialoog (ARGB, transparantie, hex-code)
 - [[Opstartparameters en exchanges|Opstartparameters]] — Parameters (-e, -f, -t, -p), snelkoppelingen en ondersteunde exchanges
 - [[Veelgestelde vragen|Veelgestelde-vragen]] — Werking, data locatie, troubleshooting
+- [[Bandbreedte-index|Bandbreedte-index]] — Afgeschreven: waarom bandaanrakingen tellen niets zegt, en waarom deze filter juist de slechtere trades uitkoos
 - [[SignalR]] — Externe signaalverbinding voor andere applicaties
 - [[Photino]] — Blazor-versie van de scanner (cross-platform)
 - [[Webversie|Web]] — Dezelfde schermen in je browser, ook vanaf een ander apparaat op je netwerk
