@@ -9,6 +9,9 @@ De scanner accepteert opstart parameters waarmee je meerdere instanties naast el
 | `-e "naam"` | Exchange selectie. De naam moet exact overeenkomen met een ondersteunde exchange (zie de tabel hieronder). Een onbekende naam stopt de scanner bij het opstarten. |
 | `-f "naam"` | Data folder. Hiermee blijven data en instellingen gescheiden van elkaar. Zonder pad wordt de map aangemaakt in de standaard data-locatie (zie [[Veelgestelde vragen|Veelgestelde-vragen]]). |
 | `-t aantal` | Beperk het aantal symbolen dat wordt geladen (voor testen en ontwikkeling). |
+| `-p poort` | Alleen voor de [[webversie|Web]]: de poort waarop hij luistert, standaard 5000. Draaien er meerdere naast elkaar, dan heeft iedere instantie zijn eigen poort nodig. De andere versies negeren deze parameter. |
+
+> Let op bij `-f`: de naam die je meegeeft komt **in plaats van** de naam van de applicatie, niet eronder. `-f "Bybit Perpetual"` levert dus een map `Bybit Perpetual` náást de standaardmap, niet erin. Wil je hem er wel onder, geef dan het volledige pad op.
 
 ### Voorbeelden
 
@@ -16,6 +19,7 @@ De scanner accepteert opstart parameters waarmee je meerdere instanties naast el
 CryptoScanBot.exe -e "Binance Spot"
 CryptoScanBot.exe -e "Bybit Perpetual" -f "Bybit Perpetual"
 CryptoScanBot.exe -e "Bybit Spot" -t 10
+CryptoScanBot.Web.exe -e "Bybit Spot" -f "Bybit Spot" -p 5001
 ```
 
 ### Snelkoppeling op Windows

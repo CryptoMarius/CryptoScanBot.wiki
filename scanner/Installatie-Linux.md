@@ -1,6 +1,6 @@
 # Installatie op Linux
 
-Van iedere release wordt naast het Windows- en macOS-pakket ook een Linux-pakket uitgeleverd. Daar zitten dezelfde drie applicaties in: de scanner, de emulator en de Photino-versie. Voor de Windows-installatie zie [[Installatie Windows|Installatie-Windows]], voor macOS zie [[Installatie macOS|Installatie-macOS]].
+Van iedere release wordt naast het Windows- en macOS-pakket ook een Linux-pakket uitgeleverd. Daar zitten dezelfde vier applicaties in: de scanner, de emulator, de Photino-versie en de webversie. Voor de Windows-installatie zie [[Installatie Windows|Installatie-Windows]], voor macOS zie [[Installatie macOS|Installatie-macOS]].
 
 ## Wat je nodig hebt
 
@@ -22,17 +22,20 @@ unzip CryptoScanBot-2.6.2-linux-x64.zip
 
 Er ontstaat een map `CryptoScanBot-2.6.2-linux-x64`. Verplaats die naar de plek waar je hem wil hebben, bijvoorbeeld je thuismap of `/opt`.
 
-In die map staan drie programma's naast elkaar:
+In die map staan vier programma's naast elkaar:
 
 | Bestand | Wat het is |
 |---|---|
 | `CryptoScanBot` | de scanner |
 | `CryptoScanBot.Emulator` | de emulator, waarmee je op opgeslagen candles terugtest |
 | `CryptoScanBot.Photino` | de Blazor-versie van de scanner, zie [[Photino]] |
+| `CryptoScanBot.Web` | dezelfde schermen in je browser, ook vanaf een ander apparaat op je netwerk, zie [[Webversie|Web]] |
 
 ## Stap 2 — systeembibliotheken installeren
 
-De scanner en de emulator gebruiken Avalonia (Skia + X11), de Photino-versie gebruikt GTK en WebKitGTK. Alle drie hebben fontconfig nodig. Installeer de vereiste pakketten:
+De scanner en de emulator gebruiken Avalonia (Skia + X11), de Photino-versie gebruikt GTK en WebKitGTK. Die drie hebben fontconfig nodig. Installeer de vereiste pakketten:
+
+De webversie heeft hier niets van nodig: die tekent geen venster maar serveert zijn schermen aan een browser. Op een machine zonder grafische omgeving — een thuisserver bijvoorbeeld — is dat de enige versie die draait.
 
 **Ubuntu / Debian:**
 
@@ -56,11 +59,11 @@ Dit hoef je maar één keer te doen. Bij een update van de scanner veranderen de
 
 ## Stap 3 — uitvoerbaar maken
 
-Het zip-bestand wordt op Windows gemaakt. Windows kent het "uitvoerbaar"-kenmerk van Linux niet, dus dat gaat bij het inpakken verloren. Markeer de drie programma's als uitvoerbaar:
+Het zip-bestand wordt op Windows gemaakt. Windows kent het "uitvoerbaar"-kenmerk van Linux niet, dus dat gaat bij het inpakken verloren. Markeer de vier programma's als uitvoerbaar:
 
 ```bash
 cd ~/CryptoScanBot-2.6.2-linux-x64
-chmod +x CryptoScanBot CryptoScanBot.Emulator CryptoScanBot.Photino
+chmod +x CryptoScanBot CryptoScanBot.Emulator CryptoScanBot.Photino CryptoScanBot.Web
 ```
 
 Bij iedere nieuwe versie die je downloadt moet je deze stap opnieuw doen.
@@ -127,7 +130,7 @@ De systeembibliotheken uit stap 2 zijn niet geïnstalleerd. De foutmelding noemt
 
 **"error while loading shared libraries: libwebkit2gtk-4.1.so.0"**
 
-Op oudere distributies heet het pakket `libwebkit2gtk-4.0-37` in plaats van `libwebkit2gtk-4.1-0`. De Photino-versie heeft specifiek versie 4.1 nodig. Gebruik een recentere distributie, of draai alleen de scanner en de emulator (die hebben WebKitGTK niet nodig).
+Op oudere distributies heet het pakket `libwebkit2gtk-4.0-37` in plaats van `libwebkit2gtk-4.1-0`. De Photino-versie heeft specifiek versie 4.1 nodig. Gebruik een recentere distributie, of draai de scanner, de emulator of de [[webversie|Web]] (die hebben WebKitGTK niet nodig).
 
 **Het venster verschijnt niet (headless server)**
 
@@ -139,6 +142,12 @@ xvfb-run ./CryptoScanBot -e "Bybit Perpetual" -f "Bybit Perpetual"
 ```
 
 Dit is vooral nuttig als je de scanner als achtergrondproces wil draaien. De Photino-versie werkt niet onder Xvfb omdat WebKitGTK een echt display verwacht.
+
+Op zo'n machine is de [[webversie|Web]] het eenvoudigere antwoord: die heeft helemaal geen display nodig en je bekijkt hem vanaf een ander apparaat in je browser.
+
+```bash
+./CryptoScanBot.Web -e "Bybit Perpetual" -f "Bybit Perpetual" -p 5001
+```
 
 **Virusscanners**
 

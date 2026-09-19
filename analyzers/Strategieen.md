@@ -201,7 +201,7 @@ Vereist dat zowel de Stochastic als RSI zich gelijktijdig in hun extreme zones b
 
 ---
 
-## Trending Breakout (TBO)
+## Moving Average Cloud (MAC)
 
 Trend-following breakout-strategie gebouwd op een cloud van vier moving averages (EMA 20, EMA 40, SMA 50, SMA 150). De cloud geeft richting en sterkte; de entry is een van drie gebeurtenissen.
 

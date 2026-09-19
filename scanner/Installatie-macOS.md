@@ -1,6 +1,6 @@
 # Installatie op macOS
 
-Van iedere release wordt naast het Windows-pakket ook een macOS-pakket uitgeleverd. Daar zitten dezelfde drie applicaties in: de scanner, de emulator en de Photino-versie. Voor de Windows-installatie zie [[Installatie Windows|Installatie-Windows]].
+Van iedere release wordt naast het Windows-pakket ook een macOS-pakket uitgeleverd. Daar zitten dezelfde vier applicaties in: de scanner, de emulator, de Photino-versie en de webversie. Voor de Windows-installatie zie [[Installatie Windows|Installatie-Windows]].
 
 Het macOS-pakket vraagt twee handelingen extra ten opzichte van Windows. Die staan hieronder in stap 2 en zonder die stap start er niets, dus sla hem niet over.
 
@@ -28,8 +28,9 @@ In die map staan drie programma's naast elkaar:
 | `CryptoScanBot` | de scanner |
 | `CryptoScanBot.Emulator` | de emulator, waarmee je op opgeslagen candles terugtest |
 | `CryptoScanBot.Photino` | de Blazor-versie van de scanner, zie [[Photino]] |
+| `CryptoScanBot.Web` | dezelfde schermen in je browser, ook vanaf een ander apparaat op je netwerk, zie [[Webversie|Web]] |
 
-De drie delen de runtime en alle bibliotheken, daarom zitten ze in één map. Verder vind je er de map `Help` (met de handleiding en het bestand met de wijzigingen per versie), de map `Sounds` met de signaalgeluiden en de map `wwwroot` die bij de Photino-versie hoort.
+De vier delen de runtime en alle bibliotheken, daarom zitten ze in één map. Verder vind je er de map `Help` (met de handleiding en het bestand met de wijzigingen per versie), de map `Sounds` met de signaalgeluiden en de map `wwwroot` die bij de Photino-versie en de webversie hoort.
 
 ## Stap 2 — twee eenmalige commando's in Terminal
 
@@ -42,7 +43,7 @@ Open Terminal (Programma's → Hulpprogramma's → Terminal), ga naar de map van
 
 ```bash
 cd ~/CryptoScanBot-2.6.2-osx-arm64
-chmod +x CryptoScanBot CryptoScanBot.Emulator CryptoScanBot.Photino
+chmod +x CryptoScanBot CryptoScanBot.Emulator CryptoScanBot.Photino CryptoScanBot.Web
 xattr -dr com.apple.quarantine .
 ```
 
@@ -147,13 +148,14 @@ De opmerkingen op de pagina [[Virusscanners|Installatie-Virusscanners]] gelden o
 
 ## Zelf bouwen (Intel-Mac of een andere runtime)
 
-Het script `publish-release.cmd` in de repository maakt beide pakketten. Voor een Intel-Mac vervang je in het macOS-blok `osx-arm64` door `osx-x64`; de projecten kennen die runtime al. Kort samengevat komt het neer op twee publish-opdrachten:
+Het script `publish-release.cmd` in de repository maakt beide pakketten. Voor een Intel-Mac vervang je in het macOS-blok `osx-arm64` door `osx-x64`; de projecten kennen die runtime al. Kort samengevat komt het neer op drie publish-opdrachten:
 
 ```bash
 dotnet publish CryptoScanner/CryptoScanner.csproj -c Release -r osx-x64 --self-contained true -o <doelmap>
+dotnet publish CryptoScanner.Web/CryptoScanner.Web.csproj -c Release -r osx-x64 --self-contained true -o <tijdelijke map voor de webversie>
 dotnet publish CryptoScanner.Photino/CryptoScanner.Photino.csproj -c Release -r osx-x64 --self-contained true -o <tijdelijke map>
 ```
 
-Daarna kopieer je de tijdelijke Photino-map over de doelmap heen. Photino moet er als laatste overheen, omdat twee bestanden in beide pakketten voorkomen en de versies van Photino degene zijn die alle drie de applicaties opvragen. De emulator hoeft niet apart gepubliceerd te worden: die wordt door de publish van de scanner automatisch in dezelfde map gezet.
+Daarna kopieer je eerst de tijdelijke webmap en dan de tijdelijke Photino-map over de doelmap heen. Photino moet er als laatste overheen, omdat twee bestanden in meerdere pakketten voorkomen en de versies van Photino degene zijn die alle applicaties opvragen; de webversie mag dus niet na hem komen. De emulator hoeft niet apart gepubliceerd te worden: die wordt door de publish van de scanner automatisch in dezelfde map gezet.
 
 Bouw je op de Mac zelf, dan zijn `chmod +x` en het quarantaine-commando uit stap 2 niet nodig. Die twee problemen ontstaan alleen door het inpakken op Windows en het downloaden van internet.

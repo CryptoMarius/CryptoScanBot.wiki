@@ -22,5 +22,5 @@ Hieronder staan de strategie-specifieke instellingen per strategie:
 - [[SMC|Instellingen---Strategy-SMC]] — Order block detector en signaal-instellingen
 - [[STOBB|Instellingen---Strategy-STOBB]] — BB% filter, RSI/SBM voorwaarden (single + multi)
 - [[StoRsi|Instellingen---Strategy-StoRsi]] — BB% filter, RSI correctie, MACD recovery (single + multi)
-- [[TBO|Instellingen---Strategy-TBO]] — Cloud, pivot-breakout, RSI/volume filter, eigen exit-signaal
+- [[MAC|Instellingen---Strategy-MAC]] — Cloud, pivot-breakout, RSI/volume filter, eigen exit-signaal
 - [[VBS|Instellingen---Strategy-VBS]] — VWAP bands, eigen stop-loss (ACS) en take-profit (RRR)

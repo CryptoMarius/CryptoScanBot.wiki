@@ -30,7 +30,7 @@
     - [[SMC|Instellingen---Strategy-SMC]]
     - [[STOBB|Instellingen---Strategy-STOBB]]
     - [[StoRsi|Instellingen---Strategy-StoRsi]]
-    - [[TBO|Instellingen---Strategy-TBO]]
+    - [[MAC|Instellingen---Strategy-MAC]]
     - [[VBS|Instellingen---Strategy-VBS]]
   - [[Analyzer|Instellingen---Analyzer]]
     - [[Long / Short|Instellingen---Signalen-Long-Short]]
@@ -62,6 +62,7 @@
 - [[Veelgestelde vragen|Veelgestelde-vragen]]
 - [[SignalR]]
 - [[Photino]]
+- [[Webversie|Web]]
 - [[Support]]
 
 ### Emulator
@@ -86,7 +87,7 @@
   - [[SMC|Smart-Money-Concepts-(SMC)]]
   - [[STOBB|Stochastic-+-Bollinger-Bands-(STOBB)]]
   - [[StoRsi|Stochastic-+-RSI-(StoRsi)]]
-  - [[TBO|Trending-Breakout-(TBO)]]
+  - [[MAC|Moving-Average-Cloud-(MAC)]]
   - [[VBS|VWAP-Band-Strategy-(VBS)]]
 - **Experimenteel**
   - [[AtrRb|ATR-Range-Breakout-(AtrRb)]]

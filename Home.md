@@ -34,7 +34,7 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
     - [[SMC|Instellingen---Strategy-SMC]] — Order block detector en signaal-instellingen
     - [[STOBB|Instellingen---Strategy-STOBB]] — BB% filter, RSI/SBM voorwaarden (single + multi)
     - [[StoRsi|Instellingen---Strategy-StoRsi]] — BB% filter, RSI correctie, MACD recovery (single + multi)
-    - [[TBO|Instellingen---Strategy-TBO]] — Cloud, pivot-breakout, RSI/volume filter, eigen exit-signaal
+    - [[MAC|Instellingen---Strategy-MAC]] — Cloud, pivot-breakout, RSI/volume filter, eigen exit-signaal
     - [[VBS|Instellingen---Strategy-VBS]] — VWAP bands, eigen stop-loss (ACS) en take-profit (RRR)
   - [[Analyzer|Instellingen---Analyzer]] — Signaalfilters (24h change, volume, flat candles)
     - [[Long / Short|Instellingen---Signalen-Long-Short]] — Long/short configuratie, trend- en barometerfilters
@@ -61,10 +61,11 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
   - [[Log|Hoofdscherm---Log]] — Achtergrondprocessen, logging en fouten
   - [[Chart en candle dump|Hoofdscherm---Chart-en-candle-dump]] — Intern chart-venster en Excel-export van candles (subpagina van TradingView)
 - [[Kleurkiezer]] — Uitleg van het kleurkiezer-dialoog (ARGB, transparantie, hex-code)
-- [[Opstartparameters en exchanges|Opstartparameters]] — Parameters (-e, -f, -t), snelkoppelingen en ondersteunde exchanges
+- [[Opstartparameters en exchanges|Opstartparameters]] — Parameters (-e, -f, -t, -p), snelkoppelingen en ondersteunde exchanges
 - [[Veelgestelde vragen|Veelgestelde-vragen]] — Werking, data locatie, troubleshooting
 - [[SignalR]] — Externe signaalverbinding voor andere applicaties
 - [[Photino]] — Blazor-versie van de scanner (cross-platform)
+- [[Webversie|Web]] — Dezelfde schermen in je browser, ook vanaf een ander apparaat op je netwerk
 - [[Support]] — Open source, Telegram groep, donaties
 
 ## Emulator
@@ -93,7 +94,7 @@ De gedeelde sluitregels voor zone-strategieën staan apart: [[Zones (sluitregels
   - [[SMC|Smart-Money-Concepts-(SMC)]] — Order block supply/demand zone signalen
   - [[STOBB|Stochastic-+-Bollinger-Bands-(STOBB)]] — Stochastic oscillator met BB (single + multi-timeframe)
   - [[StoRsi|Stochastic-+-RSI-(StoRsi)]] — Dual Stochastic + RSI momentum signalen (single + multi-timeframe)
-  - [[TBO|Trending-Breakout-(TBO)]] — Trend-cloud met pivot-breakout, EMA-crossover en pullback entry
+  - [[MAC|Moving-Average-Cloud-(MAC)]] — Trend-cloud met pivot-breakout, EMA-crossover en pullback entry
   - [[VBS|VWAP-Band-Strategy-(VBS)]] — Volume-gewogen VWAP band mean-reversion signalen
 - **Experimenteel**
   - [[AtrRb|ATR-Range-Breakout-(AtrRb)]] — ATR-based mean-reversion band signalen

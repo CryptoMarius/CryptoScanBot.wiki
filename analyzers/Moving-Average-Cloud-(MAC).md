@@ -1,4 +1,4 @@
-# Trending Breakout (TBO)
+# Moving Average Cloud (MAC)
 
 ## Overzicht
 
@@ -12,7 +12,7 @@ Elke trigger heeft een eigen schakelaar, zodat een run ze apart of samen kan met
 
 Een optioneel RSI-filter, een optioneel volume-filter en een optioneel slow-line-filter vragen elk om meer bevestiging, en een optionele exit sluit de positie zodra de cloud tegen haar keert.
 
-> **Productiestrategie** — TBO staat niet achter `#if DEBUG` en draait mee in de live scanner.
+> **Productiestrategie** — MAC staat niet achter `#if DEBUG` en draait mee in de live scanner.
 >
 > **Nog niet gemeten in de emulator.** De strategie moet haar plaats nog verdienen op eigen metingen.
 
@@ -33,7 +33,7 @@ De hoogste en de laagste van die vier vormen de randen van de cloud. Prijs voorb
 
 ### Indicatoren
 
-De waarden komen uit `TboIndicatorExtension`, die eenmaal per symbool en interval draait en ze in het plugin-slot van de candle schrijft (`TboCandleData`). Een candle met beide zijden actief betaalt er maar een keer voor:
+De waarden komen uit `MacIndicatorExtension`, die eenmaal per symbool en interval draait en ze in het plugin-slot van de candle schrijft (`MacCandleData`). Een candle met beide zijden actief betaalt er maar een keer voor:
 
 - **De cloud** — de vier moving averages, gelezen uit de gedeelde indicator-registry, zodat een lengte die een andere plugin al heeft aangevraagd niet dubbel wordt berekend.
 - **De helling** — hoe ver de trage lijn is verschoven over `SlowLineLookbackCandles` candles, als percentage van haar eigen waarde. Rechtstreeks uit de hub-resultaten gelezen.
@@ -41,7 +41,7 @@ De waarden komen uit `TboIndicatorExtension`, die eenmaal per symbool en interva
 
 ### Signaallogica
 
-`TboBase.IsSignal` toetst, goedkoopste test eerst (de meeste candles komen niet voorbij de eerste):
+`MacBase.IsSignal` toetst, goedkoopste test eerst (de meeste candles komen niet voorbij de eerste):
 
 1. De cloud wijst in de richting van de trade (snelle EMA boven de tweede EMA voor long).
 2. De cloud is minstens `MinimumCloudWidthPercentage` breed, gemeten van boven naar onder als percentage van de prijs.
@@ -174,27 +174,27 @@ De waarden komen uit `TboIndicatorExtension`, die eenmaal per symbool en interva
 ## Bestandsstructuur
 
 ```
-CryptoScanner.Analyzers/Tbo/
-├── TboPlugin.cs                                # Plugin registration
-├── TboSettings.cs                              # Strategy-specific settings
-├── Tbo.md                                      # Source documentation
-├── TboCandleData.cs                            # Per-candle plugin data slot
-├── TboLinesHelper.cs                           # Shared pivot/line logic
+CryptoScanner.Analyzers/Mac/
+├── MacPlugin.cs                                # Plugin registration
+├── MacSettings.cs                              # Strategy-specific settings
+├── Mac.md                                      # Source documentation
+├── MacCandleData.cs                            # Per-candle plugin data slot
+├── MacLinesHelper.cs                           # Shared pivot/line logic
 ├── Chart/
-│   └── TboChartOverlay.cs                      # Four lines, levels, and markers on the chart
+│   └── MacChartOverlay.cs                      # Four lines, levels, and markers on the chart
 ├── Config/
-│   ├── TboConfigView.cs                        # Config view composition
-│   ├── StrategyTboSettingsView.axaml            # Settings panel UI
-│   ├── StrategyTboSettingsView.axaml.cs         # Settings panel code-behind
-│   ├── StrategyTboSettingsViewModel.cs          # Settings viewmodel
-│   ├── StrategyTboTabView.axaml                 # Tab UI
-│   └── StrategyTboTabViewModel.cs               # Tab viewmodel
+│   ├── MacConfigView.cs                        # Config view composition
+│   ├── StrategyMacSettingsView.axaml            # Settings panel UI
+│   ├── StrategyMacSettingsView.axaml.cs         # Settings panel code-behind
+│   ├── StrategyMacSettingsViewModel.cs          # Settings viewmodel
+│   ├── StrategyMacTabView.axaml                 # Tab UI
+│   └── StrategyMacTabViewModel.cs               # Tab viewmodel
 ├── Indicators/
-│   └── TboIndicatorExtension.cs                # Cloud, slope, and pivot computation
+│   └── MacIndicatorExtension.cs                # Cloud, slope, and pivot computation
 └── Signal/
-    └── TboBase.cs                              # Signal logic (TboLong, TboShort)
+    └── MacBase.cs                              # Signal logic (MacLong, MacShort)
 ```
 
 ## Registratie
 
-Geregistreerd in `AnalyzerRegistration.cs`. Strategienaam intern: **Tbo**, in de emulator-queue: **tbo**.
+Geregistreerd in `AnalyzerRegistration.cs`. Strategienaam intern: **Mac**, in de emulator-queue: **mac** (tot 19-09-2026 **tbo**; oude wachtrijbestanden en runs blijven werken via de terugvalnaam in de plugin).

@@ -1,12 +1,12 @@
-# Strategy - TBO (Trending Breakout)
+# Strategy - MAC (Moving Average Cloud)
 
 Elke strategie-tab bevat drie gedeelde blokken ([[Sound and colors|Instellingen---Sound-and-colors]], [[Intervals|Instellingen---Intervals]], [[Entry conditions|Instellingen---Strategy-entry-conditions]]) plus de strategie-specifieke instellingen hieronder.
 
-Meer informatie over de strategie zelf staat op de [[TBO|Trending-Breakout-(TBO)]] pagina.
+Meer informatie over de strategie zelf staat op de [[MAC|Moving-Average-Cloud-(MAC)]] pagina.
 
 ## Settings
 
-![TBO instellingen](scanner/images/image-strategy-tbo-settings.png)
+![MAC instellingen](scanner/images/image-strategy-mac-settings.png)
 
 ### Entry trigger
 
@@ -66,7 +66,7 @@ De "cloud" is het gebied tussen de snelle EMA en de tweede EMA.
 
 ### Exit
 
-TBO is een van de weinige strategieën met een eigen exit-signaal (naast de globale stop-loss/take-profit).
+MAC is een van de weinige strategieën met een eigen exit-signaal (naast de globale stop-loss/take-profit).
 
 | Instelling | Beschrijving |
 |---|---|
