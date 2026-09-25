@@ -9,6 +9,7 @@ Elke trigger heeft een eigen schakelaar, zodat een run ze apart of samen kan met
 - **Breakout** — de candle sluit door het laatst bevestigde pivot-niveau, met de cloud in de richting van de trade. Standaard aan.
 - **Cloud cross** — EMA(20) sluit aan de andere kant van EMA(40). Standaard uit.
 - **Springboard bounce** — binnen een lopende trend zakt de prijs naar de snelle lijn en sluit terug erboven (of eronder voor short). Standaard uit.
+- **Line cross** — EMA(40) sluit aan de andere kant van SMA(50). Deze loopt VOOR de cloud cross uit, en is daarmee de enige trigger die vuurt terwijl de cloud nog de andere kant op wijst. Standaard uit.
 
 Een optioneel RSI-filter, een optioneel volume-filter en een optioneel slow-line-filter vragen elk om meer bevestiging, en een optionele exit sluit de positie zodra de cloud tegen haar keert.
 
@@ -51,6 +52,7 @@ De waarden komen uit `MacIndicatorExtension`, die eenmaal per symbool en interva
 6. **De trigger** — een van de drie is genoeg:
    - *Cloud cross*: de cloud stond op de vorige candle nog **niet** aan onze kant.
    - *Springboard*: de candle raakte de snelle lijn en sloot terug aan onze kant, terwijl de vorige candle al aan die kant stond.
+   - *Line cross*: de tweede lijn sloot aan onze kant van de derde en stond daar op de vorige candle nog niet. Deze trigger wordt vóór voorwaarde 1 afgehandeld, want hij vuurt juist voordat de cloud draait.
    - *Breakout*: de close ligt buiten de cloud (wanneer `RequirePriceOutsideCloud` aanstaat), er is een niveau niet ouder dan `PivotMaximumAgeCandles`, de close ligt minstens `BreakoutBufferPercentage` voorbij het niveau, en de vorige close deed dat **niet**.
 7. De cloud is breder dan op de vorige candle, wanneer `RequireCloudWidening` aanstaat.
 8. Het volume is minstens `VolumeMultiplier` keer het gemiddelde van de `VolumeAverageCandles` candles ervoor, wanneer `UseVolumeFilter` aanstaat. Laatst, want dit is de enige test die een reeks candles doorloopt.
@@ -69,7 +71,7 @@ De waarden komen uit `MacIndicatorExtension`, die eenmaal per symbool en interva
 | 2 | Cloudbreedte | Cloud minstens `MinimumCloudWidthPercentage` breed |
 | 3 | Helling trage lijn | Minstens `MinimumSlowLineSlopePercentage` omhoog |
 | 4 | RSI-filter (optioneel) | RSI >= `RsiLongMinimum` |
-| 5 | Trigger (een van drie) | Breakout door pivot-niveau, cloud cross, of springboard bounce |
+| 5 | Trigger (een van vier) | Breakout door pivot-niveau, cloud cross, springboard bounce, of line cross |
 | 6 | Cloud verbreedt (optioneel) | Breder dan op de vorige candle (`RequireCloudWidening`) |
 | 7 | Volume-filter (optioneel) | Volume >= `VolumeMultiplier` x gemiddeld volume |
 
@@ -81,7 +83,7 @@ De waarden komen uit `MacIndicatorExtension`, die eenmaal per symbool en interva
 | 2 | Cloudbreedte | Cloud minstens `MinimumCloudWidthPercentage` breed |
 | 3 | Helling trage lijn | Minstens `MinimumSlowLineSlopePercentage` omlaag |
 | 4 | RSI-filter (optioneel) | RSI <= `RsiShortMaximum` |
-| 5 | Trigger (een van drie) | Breakout door pivot-niveau, cloud cross, of springboard bounce |
+| 5 | Trigger (een van vier) | Breakout door pivot-niveau, cloud cross, springboard bounce, of line cross |
 | 6 | Cloud verbreedt (optioneel) | Breder dan op de vorige candle (`RequireCloudWidening`) |
 | 7 | Volume-filter (optioneel) | Volume >= `VolumeMultiplier` x gemiddeld volume |
 
@@ -101,6 +103,7 @@ De waarden komen uit `MacIndicatorExtension`, die eenmaal per symbool en interva
 | `EntryOnBreakout` | aan | Signaal bij de break door het laatst bevestigde pivot-niveau |
 | `EntryOnCloudCross` | uit | Signaal wanneer EMA(20) EMA(40) kruist |
 | `EntryOnSpringboard` | uit | Signaal bij een pullback naar de snelle lijn binnen een lopende trend |
+| `EntryOnLineCross` | uit | Signaal bij EMA(40) die SMA(50) kruist, nog voordat de cloud draait |
 
 ### Cloud
 

@@ -27,8 +27,8 @@ De meeste kolommen zijn indicatorwaarden **zoals ze waren op het moment van het 
 | Kolom | Betekenis |
 |---|---|
 | **TF trend** | De trend van het interval waarop het signaal is gemaakt. |
-| **Marketprimtrend** | De markttrend van deze munt over alle intervallen samen, als gewogen percentage van −100 tot +100. Dit is de primaire trendinstelling. |
-| **Marketsectrend** | Hetzelfde, maar met de secundaire trendinstelling. Staat er alleen ter vergelijking. |
+| **Symbolprimtrend** | De trend van deze munt zelf over alle intervallen samen, als gewogen percentage van −100 tot +100. Dit is de primaire trendinstelling. Niet te verwarren met de markttrend op het dashboard: die middelt precies dit getal over alle munten van de basismunt, zie [[Barometer]]. De kolom heette tot 19-09-2026 Marketprimtrend. |
+| **Symbolsectrend** | Hetzelfde, maar met de secundaire trendinstelling. Staat er alleen ter vergelijking. Heette tot 19-09-2026 Marketsectrend. |
 | **Trend 15m** t/m **Trend 1d** | De trend per afzonderlijk interval. |
 | **Bm 15m** t/m **Bm 1d** | De stand van de barometer per interval op het moment van het signaal. Zie [[Barometer]]. |
 | **Change** | Hoe ver de koers is weggelopen sinds het signaal, in procenten ten opzichte van de signaalprijs. Dit is een **live** waarde: hij blijft meebewegen zolang het signaal in de lijst staat. Groen betekent dat de koers de kant op ging die het signaal hoopte — bij een short dus omlaag. |

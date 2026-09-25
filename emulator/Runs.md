@@ -91,8 +91,8 @@ Elk veld is optioneel. Wat je niet opgeeft, blijft op de waarde uit de scanner-i
 | `Barometer` | Barometerdrempels |
 | `BarometerConsensusActive` | Barometerconsensus aan/uit |
 | `BarometerMinConsensus` | Minimale consensus |
-| `MarketTrend` | Markttrendfilter |
-| `MarketTrendSecondary` | Secundaire markttrendfilter |
+| `SymbolTrend` | Filter op de trend van de munt zelf |
+| `SymbolTrendSecondary` | Hetzelfde met de secundaire trendinstelling |
 
 ### Voorbeeld
 

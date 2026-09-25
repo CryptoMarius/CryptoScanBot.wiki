@@ -96,6 +96,35 @@ De vergelijking gaat tegen de mediaan en niet tegen het gemiddelde. Dat is met o
 
 Op een basismunt zonder Bitcoin-paar blijft dit getal leeg.
 
+### Markttrend
+
+De trend van de markt als geheel, van −100 tot +100.
+
+Elke munt krijgt van de scanner een trendcijfer: een weging over alle intervallen van een minuut tot
+een dag, waarbij een stijgende structuur meetelt als plus en een dalende als min, en een langer
+interval zwaarder weegt dan een kort. Die cijfers worden gemiddeld over de munten die meedoen. Staat
+het op +40, dan is de markt breed en structureel stijgend; op −40 het omgekeerde.
+
+**Dit is iets anders dan het gemiddelde bovenaan, en dat is precies het nut.** Het gemiddelde is een
+koersverandering over een periode — een rendement. De markttrend is structuur: hogere toppen en
+hogere bodems. Een markt kan structureel omhoog staan terwijl het laatste uur rood is, en alleen die
+twee getallen naast elkaar vertellen je dat.
+
+Er zijn twee versies, met de primaire en de secundaire zigzag-instelling. Die zien een heel andere
+structuur: de secundaire neemt elke draai mee, de primaire alleen een draai die het vorige niveau
+echt doorbreekt. Verwacht dus niet dat de twee ongeveer gelijk lopen. Gemeten over 348.460 minuten
+Binance-gegevens scheelden ze gemiddeld 22 punten, en in 40 procent van de minuten hadden ze zelfs
+niet hetzelfde teken.
+
+Twee dingen om te weten bij het aflezen:
+
+- **De keuzelijst met intervallen doet hier niets** en staat daarom uit. De markttrend hoort bij de
+  basismunt, niet bij een interval: de weging over de intervallen zit al ín het getal.
+- **Na een herstart wordt het gat teruggerekend.** De trend is alleen op het moment zelf te meten,
+  dus over de tijd dat de scanner uit stond heeft niemand hem gemeten. Die minuten worden bij het
+  opstarten alsnog berekend uit de candles, zodat de grafiek niet naar nul duikt. Minuten die al een
+  waarde hebben blijven ongemoeid.
+
 ### Aantal munten
 
 Hoeveel munten er meegeteld zijn. In het voorbeeld 155.
@@ -132,7 +161,7 @@ De markt als geheel gaat nergens heen, maar er gebeurt van alles onder de motork
 
 ## De grafiek
 
-De grafiek laat de laatste zeven uur zien; elke verticale lijn is een uur. Met de derde keuzelijst kies je wat er getekend wordt: het gemiddelde, de mediaan, het percentage stijgers, de spreiding, de beweging of Bitcoin tegenover de rest.
+De grafiek laat de laatste zeven uur zien; elke verticale lijn is een uur, met het uur eronder. Met de derde keuzelijst kies je wat er getekend wordt: het gemiddelde, de mediaan, het percentage stijgers, de spreiding, de beweging, Bitcoin tegenover de rest, of een van de twee markttrends.
 
 De rode lijn is het omslagpunt. Groen erboven, rood eronder.
 
@@ -142,7 +171,7 @@ Bij Bitcoin tegenover de rest betekent de rode lijn dat Bitcoin precies gelijk l
 
 De spreiding en de beweging hebben geen omslagpunt — ze zijn nooit "goed" of "slecht" — en worden daarom in één neutrale kleur getekend.
 
-De verticale schaal past zich aan wat er gebeurt. Bij een rustige markt zoomt de grafiek in zodat je de kleine bewegingen ziet, maar niet verder dan een bepaalde grens, anders zou elke rustige dag eruitzien als een crisis.
+De verticale schaal past zich aan wat er gebeurt. Bij een rustige markt zoomt de grafiek in zodat je de kleine bewegingen ziet, maar niet verder dan een bepaalde grens, anders zou elke rustige dag eruitzien als een crisis. Rechts in de grafiek staan de waarden van de rasterlijnen, zodat je kunt zien hoe ver het beeld reikt — dat scheelt per grootheid een orde van grootte.
 
 Beweeg je de muis over een barometerregel, dan zie je alle getallen van die meting tegelijk.
 

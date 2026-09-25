@@ -69,7 +69,7 @@ Dezelfde logica met omgekeerde voorwaarden — bearish CHoCH, ZigZag High-draaip
 |-----------|---------|
 | ZigZag (Primary of Secondary) | Trendstructuur en draaipuntdetectie |
 | BOS (Break of Structure) | Trendbevestiging en give-up-voorwaarde |
-| MarketTrend | Berekening van de trendstatus |
+| SymbolTrend | Berekening van de trendstatus |
 
 ## Strategietype
 

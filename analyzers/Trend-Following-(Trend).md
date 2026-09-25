@@ -14,7 +14,7 @@ Beide varianten werken identiek qua step-in logica en opgave-condities; het enig
 
 ### Fase 1: Trendwijziging-detectie
 
-De strategie berekent de primaire markttrend met behulp van `MarketTrend.CalculateMarketTrendAsync`. Een signaal vuurt wanneer de trend flipt:
+De strategie berekent de primaire trend van de munt zelf met `SymbolTrend.CalculateSymbolTrendAsync`. Dat is dus niet de markttrend van het dashboard, die dit getal middelt over alle munten. Een signaal vuurt wanneer de trend flipt:
 - **Long**: vorige trend was Bearish → huidige trend is Bullish.
 - **Short**: vorige trend was Bullish → huidige trend is Bearish.
 
@@ -60,7 +60,7 @@ Geen strategie-specifieke instellingen naast de basisklasse. Geluidsbestanden: `
 | Indicator | Doel |
 |-----------|---------|
 | ZigZag (Primary) | Trenddetectie en pivotidentificatie |
-| MarketTrend | Trendstatusberekening |
+| SymbolTrend | Trendstatusberekening |
 
 ## Strategietype
 

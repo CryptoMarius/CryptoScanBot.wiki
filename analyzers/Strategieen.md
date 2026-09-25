@@ -302,7 +302,7 @@ De directe variant vuurt bij het CHoCH-event zelf. De pullback-variant wacht op 
 |---|---|---|
 | `RequireBosConfirmation` | false | Pullback-varianten: BOS-event vereisen |
 
-**Indicatoren:** ZigZag, BOS, MarketTrend. **Type:** trend-reversal / structureel.
+**Indicatoren:** ZigZag, BOS, SymbolTrend. **Type:** trend-reversal / structureel.
 
 ---
 
@@ -416,7 +416,7 @@ Vuurt op markt-trendwijzigingen via ZigZag-analyse. Wacht op een pullback pivot 
 
 **Varianten:** `trend` (primaire trendwijziging) en `trend.secondary` (secundaire trendwijziging). Alleen intervallen ≥ 10m. Geen strategie-specifieke instellingen.
 
-**Indicatoren:** ZigZag, MarketTrend. **Type:** trend-following.
+**Indicatoren:** ZigZag, SymbolTrend. **Type:** trend-following.
 
 ---
 
