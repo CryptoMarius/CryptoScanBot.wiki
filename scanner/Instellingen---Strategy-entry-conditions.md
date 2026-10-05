@@ -16,6 +16,7 @@ De beschikbare voorwaarden zijn identiek aan de globale entry conditions:
 - Stochastic oversold/overbought recovery met lookback, minimum bars, area en Z-score
 - Primaire en secundaire trendrichting
 - Prijs boven/onder MA200 met minimale afstand en bevestigingscandles
+- Geen short vlak boven een 1h-steun
 - Wachttijd na signaal en maximale tegenbeweging
 
 Zie [[Entry Conditions|Entry-Conditions]] voor een volledige beschrijving van elke voorwaarde.

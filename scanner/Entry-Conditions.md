@@ -28,6 +28,22 @@ Entry conditions zijn aanvullende filters die bepalen of een signaal daadwerkeli
 | MA200 min distance % | 0 | Minimale afstand van de prijs tot de MA200 als percentage |
 | MA200 confirmation candles | 0 | Aantal candles dat de prijs boven/onder de MA200 moet blijven |
 
+## Geen short vlak boven een steun
+
+| Instelling | Standaard | Beschrijving |
+|------------|-----------|-------------|
+| No short within ... ATR above a 1h support | Uit, 0,5 | Sla een short over als er een steun op de 1h-grafiek dichter onder de prijs ligt dan dit aantal gemiddelde 1h-candles (ATR) |
+
+Een steun is een prijs waar de koers op de 1h-grafiek minstens twee keer omhoog keerde (zie
+[[SrFlip|Support-Resistance-Flip-(SrFlip)]] voor hoe die gevonden worden). Een short die vlak boven zo'n
+vloer opent, stuitert vaak omhoog. In een meting op de posities van twee emulator-runs (dbr en
+failedbreakout) deden zulke shorts het slechter dan de andere shorts, in beide runs en in beide helften
+van de periode. Bij longs vlak onder een plafond was zo'n patroon er niet, daarom geldt dit alleen voor
+shorts. Werkt in de scanner en in de emulator; meet het in de emulator voordat je het live aanzet.
+
+Het signaal vervalt dan helemaal; het wacht niet tot de prijs door de steun is gezakt. Een short die
+eerst alleen werd uitgesteld, opende later alsnog op een slechtere prijs.
+
 ## Stochastic en RSI recovery
 
 | Instelling | Standaard | Beschrijving |

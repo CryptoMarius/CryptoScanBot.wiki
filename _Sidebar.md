@@ -86,6 +86,7 @@
   - [[Jump|Candle-Jump-(Jump)]]
   - [[SBM|SMA-Based-Method-(SBM)]]
   - [[SMC|Smart-Money-Concepts-(SMC)]]
+  - [[SrFlip|Support-Resistance-Flip-(SrFlip)]]
   - [[STOBB|Stochastic-+-Bollinger-Bands-(STOBB)]]
   - [[StoRsi|Stochastic-+-RSI-(StoRsi)]]
   - [[MAC|Moving-Average-Cloud-(MAC)]]

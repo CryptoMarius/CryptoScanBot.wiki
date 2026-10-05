@@ -89,6 +89,22 @@ Detecteert een breakout die is mislukt: de prijs duwt voorbij de hoogste high of
 
 ---
 
+## Support/Resistance Flip (SrFlip)
+
+Een steun- of weerstandsniveau (horizontaal of een scheve lijn) breekt, de koers komt terug en stuitert er aan de andere kant op af: het oude plafond is een vloer geworden (long), of de oude vloer een plafond (short). Vooraf gemeten leverde de flip op zichzelf niets op; de strategie is er om hem te zien en te meten. Zie [[SrFlip|Support-Resistance-Flip-(SrFlip)]].
+
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| `UseHorizontal` | aan | Flip op horizontale niveaus |
+| `MinimumTouches` | 2 | Minimaal aantal aanrakingen van een niveau |
+| `UseSloped` | aan | Flip op scheve lijnen |
+| `StopBeyondLevel` | aan | Stop net voorbij het niveau |
+| `RiskRewardRatio` | 2 | Take-profit als veelvoud van de stop |
+
+**Indicatoren:** geen — price action. **Type:** breakout en terugtest.
+
+---
+
 ## Fair Value Gap (FVG)
 
 Detecteert prijsinteractie met fair value gaps — ongevulde prijsgaten geïdentificeerd via de ICT-methodologie. Zones worden vooraf berekend door het klassieke drie-candle-gappatroon.
