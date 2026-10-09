@@ -65,6 +65,7 @@ Is de lijst leeg, dan deelt de scanner niets uit en begint het papieren account 
 |---|---|
 | **Order Type** | Market order (direct uitvoeren) of Limit order (op een bepaalde prijs) |
 | **Remove time** | Na hoeveel candles een niet gevulde entry-order wordt geannuleerd |
+| **Limit below signal price** | Alleen bij een limit order: hoeveel procent beter dan de signaalprijs de order wordt geplaatst (onder de prijs voor een long, erboven voor een short), zodat de instap op een terugval wacht. 0 = op de signaalprijs. Komt de terugval niet binnen de remove time, dan vervalt de instap. Altrady krijgt deze prijs mee als `signal_price` |
 
 ## Take profit (TpList)
 
@@ -78,6 +79,12 @@ De take profit is configureerbaar met meerdere niveaus. Ieder niveau heeft:
 | Factor | Percentage van de positie dat op dit niveau wordt gesloten |
 
 Het laatste niveau sluit altijd de rest van de positie, ongeacht de factor.
+
+### Trailing on last take profit %
+
+Standaard 0 (uit). Met een waarde boven 0 wordt het **laatste** take profit niveau niet op zijn doelprijs verkocht. Zodra de prijs dat doel raakt, volgt een stop de beste prijs op dit percentage erachter. De stop schuift alleen mee richting meer winst; zakt de prijs terug, dan wordt de rest van de positie op die stop gesloten. De andere niveaus werken zoals altijd.
+
+Altrady ondersteunt dit zelf: de webhook stuurt het mee als `trailing_distance` op het laatste take profit, dus Altrady voert het uit, ook als de scanner niet draait. Het werkt samen met de profit lock (bijvoorbeeld *Follow take profit*): die verzet de stop van de hele positie, dit regelt alleen het laatste deel.
 
 > Standaard: één niveau op 0.75% winst, 100% van de positie.
 
@@ -101,15 +108,27 @@ Het laatste niveau sluit altijd de rest van de positie, ongeacht de factor.
 | **Profit lock trigger %** | 4.5 | Winstpercentage waarbij de profit lock activeert |
 | **Profit lock method** | Trailing behind the price | Methode voor de stop-verplaatsing (zie hieronder) |
 | **Profit lock trailing %** | 1.5 | Afstand (%) achter de beste prijs |
+| **Profit lock stop loss %** | 0.5 | Waar de stop komt bij *Fixed* (en de bodem bij *Keltner/PSAR*), gemeten vanaf break-even |
+
+Welke velden zichtbaar zijn hangt af van de methode: de twee Altrady-methodes hebben geen trigger en geen percentage, want het vullen van een take profit is hun trigger.
 
 ### Profit lock methodes
 
-| Methode | Werking |
-|---|---|
-| **Fixed** | De stop gaat naar break-even + het ingestelde percentage en blijft daar staan. De stop wordt nooit meer teruggezet |
-| **Trailing behind the price** | De stop volgt de prijs op het ingestelde trailing percentage achter de beste prijs die de positie heeft gezien. De stop schuift alleen mee richting take profit — bij een pullback wordt hij nooit verruimd |
+| Methode | Wanneer | Waar gaat de stop heen | Altrady |
+|---|---|---|---|
+| **Fixed stop above break even** | Zodra een hele candle het trigger-percentage in de winst staat | Naar break-even + *Profit lock stop loss %*, en daar blijft hij | Nee. Altrady houdt zijn eigen stop; de scanner stuurt een close-signaal als zijn verplaatste stop geraakt wordt. Werkt dus alleen zolang de scanner draait |
+| **Trailing behind the price** | Zodra een hele candle het trigger-percentage in de winst staat | Volgt de prijs op *Profit lock trailing %* achter de beste prijs; schuift alleen mee richting take profit | Ja, als `PRICE`: start op het trigger-percentage, volgt op de trailing-afstand. Altrady voert hem zelf uit |
+| **Trailing on Keltner channel and PSAR** | Zodra een hele candle het trigger-percentage in de winst staat | Bij elke slot-candle van het positie-interval naar het laagste van de onderste Keltner-band en de parabolic SAR (spiegelbeeld voor short), nooit onder break-even + *Profit lock stop loss %* | Nee. Net als *Fixed*: alleen via het close-signaal van de scanner |
+| **Break even after TP1 (Altrady)** | Zodra TP1 op zijn doelprijs gevuld is | Naar break-even, en daar blijft hij | Ja, als `BREAK_EVEN`. Vereist minstens twee take profit niveaus |
+| **Follow take profit (Altrady)** | Zodra TP1 op zijn doelprijs gevuld is | Na TP1 naar break-even, na TP2 naar TP1, na TP3 naar TP2, enzovoort | Ja, als `FOLLOW_TAKE_PROFIT`. Vereist minstens twee take profit niveaus |
 
-Bij beide methodes geldt: de profit lock vervangt de bestaande stop alleen als hij **strakker** is (dichter bij de prijs). Het risico wordt nooit vergroot.
+Voor alle methodes geldt: de profit lock vervangt de bestaande stop alleen als hij **strakker** is (dichter bij de prijs). Het risico wordt nooit vergroot. Zodra de profit lock actief is, worden de openstaande DCA-orders geannuleerd.
+
+**Wat Altrady wel en niet kan.** De Altrady-webhook kan een lopende positie niet aanpassen: geen stop verzetten, geen take profit verschuiven en geen DCA annuleren. Alleen wat bij het openen wordt meegestuurd, voert Altrady zelf uit, en per positie is dat één `protection_type`. De methodes met "Nee" werken daarom via de scanner: die sluit de Altrady-positie met een close-signaal zodra zijn eigen administratie de positie afsluit (stop, doel, trailing stop of looptijd). Dat gebeurt tegen marktprijs en alleen zolang de scanner draait.
+
+**Break-even bij Altrady.** Altrady gebruikt de kale gemiddelde instapprijs; de scanner gebruikt de instapprijs plus commissie, de prijs waar de take profits ook vanaf gerekend worden. Het verschil is ongeveer de commissie (rond 0,1%).
+
+**Een take profit die door de stop sluit telt niet.** De stop zit op dezelfde order als elk take profit niveau. Alleen een vulling op de doelprijs telt als "TP gevuld" voor de twee Altrady-methodes; een positie die gestopt wordt, schuift zijn stop dus niet op.
 
 ## DCA (Dollar Cost Averaging)
 

@@ -156,6 +156,17 @@ De waarden komen uit `MacIndicatorExtension`, die eenmaal per symbool en interva
 | `ExitOnCloudFlip` | uit | Positie sluiten wanneer de cloud tegen de positie keert. Stop-loss en take-profit blijven daarnaast werken |
 | `ExitConfirmationCandles` | 0 | Hoeveel gesloten candles de cloud tegen de positie moet staan voordat de exit vuurt. Nul vertrekt op de eerste candle dat de EMA's terugkruisen |
 
+### Stop-loss op ATR
+
+| Parameter | Standaard | Beschrijving |
+|-----------|---------|-------------|
+| `StopAtrMultiplier` | 0 | De stop-loss als veelvoud van de ATR (average true range) van het signaalinterval, gemeten vanaf de instap. 0 = uit: dan geldt de stop-loss uit de trader-instellingen |
+| `StopAtrLength` | 14 | Over hoeveel gesloten candles de ATR wordt berekend (gewoon gemiddelde van de true range, de signaalcandle inbegrepen) |
+| `StopAtrMinimumPercentage` | 0 | De ATR-stop nooit krapper dan dit percentage vanaf de instap, 0 = geen ondergrens. Voorkomt dat een rustige munt een stop krijgt die elke kleine schommeling raakt |
+| `StopAtrMaximumPercentage` | 0 | De ATR-stop nooit ruimer dan dit percentage vanaf de instap, 0 = geen bovengrens. Voorkomt dat een wilde munt ver tegen de positie in kan lopen |
+
+Een vast percentage zegt op een dagcandle weinig: 5% is voor de ene munt een rustige dag en voor de andere een week beweging. De ATR schaalt de stop mee met hoe hard de munt echt beweegt. Het percentage dat eruit komt reist mee met het signaal: de trader gebruikt het als stop van die positie, en de Altrady-webhook stuurt het mee als `stop_percentage`. DCA-niveaus die op of voorbij deze stop liggen worden niet geplaatst.
+
 ## Gebruikte indicatoren
 
 | Indicator | Doel |
