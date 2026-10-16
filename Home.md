@@ -37,7 +37,7 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
     - [[MAC|Instellingen---Strategy-MAC]] — Cloud, pivot-breakout, RSI/volume filter, eigen exit-signaal
     - [[VBS|Instellingen---Strategy-VBS]] — VWAP bands, eigen stop-loss (ACS) en take-profit (RRR)
   - [[Analyzer|Instellingen---Analyzer]] — Signaalfilters (24h change, volume, flat candles)
-    - [[Long / Short|Instellingen---Signalen-Long-Short]] — Long/short configuratie, trend- en barometerfilters
+    - [[Long / Short|Instellingen---Signalen-Long-Short]] — Long/short configuratie, trend-, barometer-, markt-RSI- en markttoestand-filters
   - [[Trading|Instellingen---Trading]] — Trading bot, take profit, DCA, stop loss, cooldowns, entry conditions
   - [[Rulez|Instellingen---Rulez]] — Trading rules per symbool (prijsbeweging, interval, cooldown)
   - [[API Keys & Telegram|API-Keys]] — Telegram-bot opzetten (@BotFather), Altrady API-sleutels
@@ -48,7 +48,7 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
 - **Hoofdscherm**
   - [[Hoofdscherm]] — Overzicht van het hoofdscherm, menu en navigatie
   - [[Status|Hoofdscherm---Status]] — Statusindicatoren (scanner, trader, rulez, sounds)
-  - [[Barometer]] — Marktbreedte: gemiddelde, mediaan, stijgers, spreiding en het aantal munten
+  - [[Barometer]] — Marktbreedte: gemiddelde, mediaan, stijgers, spreiding, markttrend, markttoestand en markt-RSI, met grafiek over uren en dagen
   - [[Market Indicators|Hoofdscherm---Market-indicators]] — Market Cap, Dollar Index, BTC Dominance, Fear & Greed en crypto-prijzen
   - [[Tickers|Hoofdscherm---Tickers]] — Technische tellers: candle-updates, analyses, signalen, posities
   - [[Symbol grid|Hoofdscherm---Symbol-grid]] — Muntenlijst met filter en contextmenu

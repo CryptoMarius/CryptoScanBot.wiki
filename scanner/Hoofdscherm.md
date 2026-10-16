@@ -9,7 +9,7 @@ Het hoofdscherm bestaat uit een informatiebalk bovenaan, een muntenlijst links e
 De balk bovenaan het scherm bevat vier onderdelen (van links naar rechts):
 
 - [[Status|Hoofdscherm---Status]] — Vier indicatoren die aangeven of scanner, trader, rulez en geluiden actief zijn
-- [[Barometer]] — De marktbreedte per interval, met grafiek en waardes
+- [[Barometer]] — De marktbreedte per interval, de markttrend, de markttoestand en de markt-RSI, met grafiek en waardes
 - [[Market Indicators en Crypto Prices|Hoofdscherm---Market-indicators]] — Marktgegevens (Market Cap, Dollar Index, BTC Dominance, Fear & Greed) en actuele crypto-prijzen
 - [[Tickers|Hoofdscherm---Tickers]] — Technische tellers: candle-updates, analyses, signalen en openstaande posities
 

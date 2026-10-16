@@ -121,9 +121,68 @@ Twee dingen om te weten bij het aflezen:
 - **De keuzelijst met intervallen doet hier niets** en staat daarom uit. De markttrend hoort bij de
   basismunt, niet bij een interval: de weging over de intervallen zit al ín het getal.
 - **Na een herstart wordt het gat teruggerekend.** De trend is alleen op het moment zelf te meten,
-  dus over de tijd dat de scanner uit stond heeft niemand hem gemeten. Die minuten worden bij het
-  opstarten alsnog berekend uit de candles, zodat de grafiek niet naar nul duikt. Minuten die al een
-  waarde hebben blijven ongemoeid.
+  dus over de tijd dat de scanner uit stond heeft niemand hem gemeten. Die minuten (en de hele uren
+  van de afgelopen zeven dagen, zie [De grafiek](#de-grafiek)) worden bij het opstarten alsnog
+  berekend uit de candles, zodat de grafiek niet naar nul duikt. Minuten die al een waarde hebben
+  blijven ongemoeid.
+- **De grafiek van de markttrend loopt over zeven dagen**, met een punt per uur. De trend kijkt ver
+  terug en verandert langzaam; over zeven uur is het een vlakke lijn.
+
+### Markttoestand (Market state)
+
+Eén cijfer van −100 tot +100 dat zegt in wat voor markt je zit: **+100 is alles omhoog, −100 is alles
+omlaag, rond nul is onbeslist.** Waar de barometer bovenaan vraagt "wat deed de markt het afgelopen
+uur?", vraagt de markttoestand "staat de markt er de laatste dagen sterk of zwak bij?"
+
+Het cijfer is het gemiddelde van drie delen. Elk deel loopt ook van −100 tot +100, en je kunt ze elk
+apart in de grafiek bekijken:
+
+| In de keuzelijst | Wat het meet | Wanneer het vol (±100) telt |
+|---|---|---|
+| **Market state: BTC** | Bitcoin zelf: hoe ver de koers boven of onder zijn EMA200 staat, en hoe hard zijn EMA50 de afgelopen 24 uur steeg of daalde. Gemeten op het **BTC trend interval** (standaard 4h). | 5% boven/onder de EMA200, en een EMA50 die 1,5% per dag stijgt/daalt |
+| **Market state: above EMA50** | Welk deel van de munten op het 1h-interval boven zijn eigen EMA50 staat, van 0 tot 100%. In het totaalcijfer telt (aandeel − 50) × 2, dus 50% is neutraal. | 100% van de munten erboven (of 0%) |
+| **Market state: 72h** | Hoeveel procent de munten gemiddeld stegen of daalden over de afgelopen 72 uur. | ±6% |
+
+Een voorbeeld: Bitcoin staat 2,5% boven zijn EMA200 met een vlakke EMA50 (BTC-deel +25), 70% van
+de munten staat boven de EMA50 (+40), en de markt steeg 3% in drie dagen (+50). De markttoestand is
+dan (25 + 40 + 50) / 3 = **+38**.
+
+Waarom drie delen: elk deel alleen zit er geregeld naast. Bitcoin kan stijgen terwijl de rest
+wegzakt; het percentage boven de EMA50 springt bij elke korte opleving; en de 72-uursverandering is
+traag. Samen geven ze een beeld dat minder vaak van mening verandert.
+
+Om te weten bij het aflezen:
+
+- **Hij verandert eens per uur.** Het cijfer wordt per heel uur berekend uit de 1h-candles die toen
+  gesloten waren. Een lijn met trapjes is dus normaal.
+- **De grafiek loopt over zeven dagen** met een punt per uur, net als de markttrend.
+- **De keuzelijst met intervallen doet niets** en staat uit; de markttoestand hoort bij de basismunt.
+- **Het BTC-interval in de grafiek** is het interval dat bij de
+  [markttoestand-filter](Instellingen---Signalen-Long-Short#market-state-filter-step-in-between) van de Analyzer,
+  Long-kant is ingesteld.
+- Zonder Bitcoin-paar in de basismunt, of met minder dan vijf munten, is er geen markttoestand.
+
+In het onderzoek waarmee dit cijfer is gemaakt, kwam de winst op long-posities van meerdere
+strategieën uit instappen bij een markttoestand van **+60 en hoger**; longs tussen 0 en +60 verloren
+in de meeste strategieën geld. Dat is een gemeten verband over één periode, geen garantie.
+
+### Markt-RSI (Market RSI)
+
+De RSI 14 van elke munt op zijn eigen 1h-candles, gemiddeld over alle munten. Van 0 tot 100, met 50
+als neutraal.
+
+Het is iets anders dan de RSI van Bitcoin of van een index: elke munt krijgt zijn eigen RSI, en pas
+het resultaat wordt gemiddeld. Een markt-RSI van 65 betekent dus dat de doorsnee munt de afgelopen
+uren duidelijk meer steeg dan daalde.
+
+- **Boven 50**: de munten liepen de afgelopen veertien uur vooral op.
+- **Onder 50**: ze liepen vooral af.
+- **Rond 50**: geen richting. In het onderzoek verloren longs die in een markt-RSI tussen 45 en 55
+  werden geopend geld, terwijl de rest winst maakte. Daarvoor is de
+  [markt-RSI-filter](Instellingen---Signalen-Long-Short#market-rsi-filter-skip-between) gemaakt.
+
+De grafiek loopt over zeven dagen met een punt per uur. De waarde zelf schuift binnen het uur wel
+mee: de laatste stap gebruikt de koers van de vorige minuut.
 
 ### Aantal munten
 
@@ -161,7 +220,51 @@ De markt als geheel gaat nergens heen, maar er gebeurt van alles onder de motork
 
 ## De grafiek
 
-De grafiek laat de laatste zeven uur zien; elke verticale lijn is een uur, met het uur eronder. Met de derde keuzelijst kies je wat er getekend wordt: het gemiddelde, de mediaan, het percentage stijgers, de spreiding, de beweging, Bitcoin tegenover de rest, of een van de twee markttrends.
+Met de derde keuzelijst kies je wat er getekend wordt. De namen in de lijst zijn kort; deze tabel
+zegt wat erachter zit:
+
+| In de keuzelijst | Wat het is | Schaal | Tijdvak |
+|---|---|---|---|
+| **Average** | [Gemiddelde](#gemiddelde): de barometer zelf | rond nul, past zich aan | 7 uur, per minuut |
+| **Median** | [Mediaan](#mediaan): de munt in het midden | rond nul, past zich aan | 7 uur, per minuut |
+| **Rising** | [Stijgers](#stijgers): percentage munten dat steeg | rond 50%, past zich aan | 7 uur, per minuut |
+| **Spread** | [Spreiding](#spreiding): hoe ver de munten uit elkaar liggen | vanaf nul | 7 uur, per minuut |
+| **Movement** | [Beweging](#beweging): hoeveel de doorsnee munt bewoog, ongeacht richting | vanaf nul | 7 uur, per minuut |
+| **BTC vs rest** | [Bitcoin tegenover de doorsnee munt](#btc-vs-rest) | rond nul, past zich aan | 7 uur, per minuut |
+| **Market trend** | [Markttrend](#markttrend), primaire zigzag | rond nul, past zich aan | **7 dagen, per uur** |
+| **Market trend (2nd)** | [Markttrend](#markttrend), secundaire zigzag | rond nul, past zich aan | **7 dagen, per uur** |
+| **Market state** | [Markttoestand](#markttoestand-market-state): het totaalcijfer | vast, −100 tot +100 | **7 dagen, per uur** |
+| **Market state: BTC** | Het Bitcoin-deel van de markttoestand | vast, −100 tot +100 | **7 dagen, per uur** |
+| **Market state: above EMA50** | Percentage munten boven hun 1h EMA50 | vast, 0 tot 100, lijn op 50 | **7 dagen, per uur** |
+| **Market state: 72h** | Gemiddelde verandering van de munten over 72 uur, in procent | vast, −20 tot +20 | **7 dagen, per uur** |
+| **Market RSI** | [Markt-RSI](#markt-rsi-market-rsi): gemiddelde 1h RSI 14 | vast, 0 tot 100, lijn op 50 | **7 dagen, per uur** |
+
+### Twee tijdvakken
+
+De getallen van de barometer zelf (de bovenste zes) gaan over het afgelopen uur en veranderen elke
+minuut. Die laat de grafiek zien over de **laatste zeven uur**, met een punt per minuut. Elke
+verticale lijn is een uur, met het uur eronder.
+
+De onderste zeven kijken dagen terug en veranderen hooguit per uur. Over zeven uur zou dat een
+vlakke lijn zijn, terwijl je ze juist wilt bekijken om een **draai van de markt** te zien. Die laat de
+grafiek daarom zien over de **laatste zeven dagen**, met een punt per heel uur. De verticale lijnen
+staan dan op middernacht, met de dag eronder ("Wed 14"). Het laatste punt is altijd de waarde van
+dit moment.
+
+Bij deze zeven staat de keuzelijst met intervallen uit: ze horen bij de basismunt, niet bij een
+interval, dus elk interval zou hetzelfde laten zien.
+
+De zeven dagen zijn er meteen, ook vlak na een eerste start of een herstart. Wat ontbreekt rekent de
+scanner bij het opstarten uit de candles die hij toch al heeft:
+
+- de markttoestand en de markt-RSI precies zoals ze toen waren;
+- de markttrend bijna precies. Van de korte intervallen (1m tot 15m) zijn geen zeven dagen candles
+  bewaard; die tellen daar neutraal mee. Naar duur wegen ze samen ongeveer 1% van het geheel.
+
+Dat aanvullen kost bij de eerste start enige rekentijd. Je ziet in het log een regel "hourly history
+calculated afterwards" als het klaar is.
+
+### Kleuren en schaal
 
 De rode lijn is het omslagpunt. Groen erboven, rood eronder.
 
@@ -170,6 +273,11 @@ Bij het percentage stijgers ligt die rode lijn op de helft: boven de lijn stegen
 Bij Bitcoin tegenover de rest betekent de rode lijn dat Bitcoin precies gelijk loopt met de doorsnee munt. Erboven doet Bitcoin het beter, eronder blijft hij achter.
 
 De spreiding en de beweging hebben geen omslagpunt — ze zijn nooit "goed" of "slecht" — en worden daarom in één neutrale kleur getekend.
+
+De markttoestand, zijn drie delen en de markt-RSI hebben een **vaste schaal** (zie de tabel). Ze
+veranderen langzaam, en een schaal die meebeweegt zou van elke kleine verschuiving een dramatisch
+beeld maken. Met een vaste schaal kun je ook de grafiek van vandaag met die van vorige week
+vergelijken. Het omslagpunt ligt op nul, en bij "above EMA50" en de markt-RSI op 50.
 
 De verticale schaal past zich aan wat er gebeurt. Bij een rustige markt zoomt de grafiek in zodat je de kleine bewegingen ziet, maar niet verder dan een bepaalde grens, anders zou elke rustige dag eruitzien als een crisis. Rechts in de grafiek staan de waarden van de rasterlijnen, zodat je kunt zien hoe ver het beeld reikt — dat scheelt per grootheid een orde van grootte.
 
@@ -185,6 +293,12 @@ De berekening gaat over de munten van de beurs waar je op dat moment op zit. Wis
 
 - **Signaalfilters.** Per interval kun je instellen tussen welke waarden de barometer moet liggen voordat er signalen worden aangemaakt. Zie [[Instellingen - Signalen Long/Short|Instellingen---Signalen-Long-Short]].
 - **Consensus.** Je kunt eisen dat een minimum aantal hogere intervallen dezelfde richting aangeeft als het signaal.
+- **Markttoestand-filter.** Een zijde stapt alleen in zolang de markttoestand tussen twee waarden
+  ligt. Zie [[Instellingen - Signalen Long/Short|Instellingen---Signalen-Long-Short]].
+- **Markt-RSI-filter.** Een signaal wordt overgeslagen zolang de markt-RSI tussen twee waarden ligt.
+  Zelfde pagina.
+- **Market exit.** De trader kan een positie sluiten zodra de hele markt sinds de instap te ver
+  tegen de positie in bewoog. Zie [[Instellingen - Trading|Instellingen---Trading]].
 - **Bij elk signaal bewaard.** De barometerstanden van 15m, 30m, 1h, 4h en 1d worden bij elk signaal opgeslagen, zodat je later kunt terugkijken onder welke marktomstandigheden het ontstond.
 - **Telegram.** Op te vragen via de bot.
 
@@ -200,6 +314,6 @@ Drie dingen om in het achterhoofd te houden.
 
 ## Aandachtspunten
 
-- De eerste berekening gebeurt meteen zodra de scanner draait. Zolang er nog geen waarde is, worden er geen signalen aangemaakt ("Barometer niet berekend"). De grafiek heeft wel tijd nodig om zeven uur diep te worden.
+- De eerste berekening gebeurt meteen zodra de scanner draait. Zolang er nog geen waarde is, worden er geen signalen aangemaakt ("Barometer niet berekend"). De grafiek van de barometergetallen heeft wel tijd nodig om zeven uur diep te worden; de grafiek over zeven dagen wordt bij het opstarten aangevuld (zie [Twee tijdvakken](#twee-tijdvakken)).
 - In de emulator wordt de barometer **niet** berekend. Die speelt maar een handvol munten af, en de stemming van de hele markt afleiden uit een handvol munten heeft geen zin. De emulator behandelt een ontbrekende barometer daarom als neutraal, zodat hij geen signalen tegenhoudt.
 - De barometer kijkt alleen naar begin en eind. Een munt die eerst tien procent steeg en daarna weer terugviel, telt als onveranderd.

@@ -153,7 +153,38 @@ Deze voorwaarden kunnen zowel globaal als per strategie worden ingesteld (zie [[
 
 ## Long en Short configuratie
 
-Het Trader-tabblad heeft ook Long en Short sub-tabbladen met dezelfde opbouw als de Analyzer Long/Short: strategieen, intervallen, trendfilters en barometerfilters. Zie [[Long / Short|Instellingen---Signalen-Long-Short]] voor een uitgebreide beschrijving van die instellingen.
+Het Trader-tabblad heeft ook Long en Short sub-tabbladen met dezelfde opbouw als de Analyzer Long/Short: strategieen, intervallen, trendfilters, barometerfilters, het markt-RSI-filter en het markttoestand-filter. Zie [[Long / Short|Instellingen---Signalen-Long-Short]] voor een uitgebreide beschrijving van die instellingen. Op de Trader kijken die filters op het moment van instappen, los van wat de Analyzer heeft ingesteld.
+
+Eén blok staat alleen op de Trader, omdat het over open posities gaat:
+
+### Market exit
+
+Sluit een open positie zodra **de hele markt** sinds de instap te ver tegen de positie in is
+bewogen: omlaag bij een long, omhoog bij een short. Het gaat dus niet om de koers van de munt zelf,
+maar om alle munten van de basismunt samen.
+
+- **Close when the market moved … % against** — het vinkje zet het aan; het getal is hoeveel
+  procent de markt tegen de positie in mag bewegen voordat hij wordt gesloten. Standaard 3%. Lager
+  sluit eerder.
+
+Hoe het werkt:
+
+- "De markt bewoog" is de gemiddelde procentuele verandering van alle munten van de basismunt,
+  gemeten van het laatste hele uur vóór de instap tot het laatste hele uur van nu. Dezelfde munten
+  als de [[barometer|Barometer]].
+- Er wordt **eens per heel uur** gekeken, en alleen bij een positie die al gevuld is.
+- Is de grens bereikt, dan wordt de positie gesloten tegen de marktprijs, langs dezelfde weg als een
+  verkoop die een strategie zelf vraagt. Het log meldt hoeveel de markt bewoog en wat de grens was.
+
+Voorbeeld: een long wordt geopend om 10:20. Het beginpunt is de slotkoers van elke munt om 10:00
+(het uur 9:00–10:00). Bij de controle van 15:00 is het eindpunt de slotkoers om 14:00: de scanner
+neemt steeds het uur dat bij elke munt zeker al binnen is. Staan de munten dan gemiddeld 3,2% lager
+dan om 10:00, en is de grens 3%, dan wordt de long gesloten, ook als de munt zelf nog maar weinig
+verloor.
+
+Waarom: in emulatorruns verloren posities waarbij de markt 3% tegen ze in bewoog in elke onderzochte
+strategie geld, terwijl alle andere posities winst maakten. Zo'n positie wacht meestal op een herstel
+dat niet komt.
 
 ## Futures
 

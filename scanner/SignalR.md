@@ -26,7 +26,7 @@ Bij ieder nieuw signaal wordt een `CryptoSignalDto` verstuurd met:
 
 ### Barometer (GetBarometerGraph / GetBarometerValues)
 
-- **GetBarometerGraph**: de barometergrafiek-data voor weergave
+- **GetBarometerGraph**: de barometergrafiek-data voor weergave: het gemiddelde (de barometer zelf) over de laatste zeven uur, een punt per minuut. De andere keuzes van de grafiek op het dashboard, zoals de markttoestand over zeven dagen, gaan niet over SignalR
 - **GetBarometerValues**: de actuele barometerwaardes per interval
 
 ### Dashboard-updates
