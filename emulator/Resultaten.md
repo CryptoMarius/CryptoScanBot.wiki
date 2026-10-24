@@ -41,10 +41,30 @@ Verborgen kolommen (aan te zetten via "Adjust columns..." in het rechtermuisknop
 | End cap. | Eindkapitaal |
 | Profit long | Winst uit alleen de long posities |
 | Profit short | Winst uit alleen de short posities |
+| Unrealized PnL | Ongerealiseerde winst/verlies van nog openstaande posities |
+| Total PnL | Gerealiseerde + ongerealiseerde winst |
+| Total PnL long | Totale winst uit alleen de long posities |
+| Total PnL short | Totale winst uit alleen de short posities |
 | Best case | Best mogelijke uitkomst voor nog openstaande posities |
 | Worst case | Slechtst mogelijke uitkomst voor nog openstaande posities |
+| Max drawdown % | Diepste val van het kapitaal vanaf een eerder hoogtepunt, in procent |
+| Longest loser (days) | Langste duur van een verliesgevende positie, in dagen |
+| Worst position % | Slechtste enkele positie als percentage van de inleg |
+| Profit w/o best 10 | Winst zonder de tien beste trades (negatief = het resultaat leunt op een handvol winners) |
+| Months in profit | Kalendermaanden met positieve gesloten winst / totaal maanden |
 
 De sorteervoorkeur wordt onthouden tussen sessies.
+
+## Filterbox
+
+Boven het grid staat een filterveld waarmee je runs kunt filteren. Elk woord is een voorwaarde; alle voorwaarden moeten kloppen.
+
+- **Tekst** (gewone woorden): het label van de run moet elk woord bevatten, in willekeurige volgorde, hoofdletterongevoelig. Voorbeeld: `mac open 1d` toont alleen runs waarvan het label alle drie de woorden bevat.
+- **Getallen** (met een operator): een woord met `>`, `<`, `>=`, `<=`, `=` of `!=` wordt als numerieke voorwaarde gelezen. Voorbeeld: `return>5 dd<20` toont runs met een return boven 5% en een drawdown onder 20%.
+
+Beschikbare veldnamen: `id`, `return` / `return%`, `dd` / `drawdown` / `drawdown%`, `profit`, `profit%`, `unrealized`, `total`, `totallong`, `totalshort`, `win` / `win%`, `peak%`, `peakcap`, `invested`, `signals`, `pos`, `open`, `won`, `lost`, `long`, `short`.
+
+De statusbalk onder het grid toont hoeveel runs er door het filter komen.
 
 ## Rechtermuisknopmenu
 

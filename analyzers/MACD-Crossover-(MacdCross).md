@@ -1,5 +1,7 @@
 # MACD Crossover (MacdCross)
 
+> **Experimenteel — alleen in een Debug-build beschikbaar.** De strategie wordt geregistreerd binnen `#if DEBUG` in `AnalyzerRegistration.cs`; in een productie-build bestaat ze niet. Ze heeft daarom geen aparte instellingenpagina: de instellingen staan hieronder.
+
 ## Overzicht
 
 De **MacdCross**-strategie handelt op de crossover van de MACD-lijn en zijn signaallijn. Een long opent wanneer de MACD-lijn boven de signaallijn sluit nadat hij eronder stond, een short wanneer hij eronder sluit nadat hij erboven stond. De positie wordt weer gesloten wanneer de twee lijnen terugkruisen.
@@ -65,21 +67,23 @@ Wanneer de strategie om exit vraagt, neemt de trader dezelfde deur als een posit
 
 ## Instellingen
 
+Alle filters staan standaard uit; de standaardwaarden zijn de kale regel. De gedeelde blokken (intervallen, geluid en kleuren, instapvoorwaarden) staan niet hier maar op de gedeelde instellingenpagina's. De instellingen staan op het tabblad **MACDCROSS**, in de volgorde hieronder.
+
 ### Entry
 
-| Parameter | Standaard | Beschrijving |
+| Instelling | Standaard | Beschrijving |
 |-----------|---------|-------------|
-| `ConfirmationCandles` | 0 | Gesloten candles dat de lijnen na de crossover aan de nieuwe kant moeten blijven voordat het signaal vuurt. Nul vuurt op de crossover-candle. |
-| `MinimumDistancePercentage` | 0 | Minimumafstand tussen de twee lijnen op de signaalcandle, als percentage van de prijs. Nul accepteert elke afstand. |
-| `RequireCrossBeyondZeroLine` | uit | Long alleen wanneer de MACD-lijn bij de crossover nog onder nul staat, short alleen wanneer hij erboven staat. |
+| `ConfirmationCandles` (Confirmation candles) | 0 | Gesloten candles dat de lijnen na de crossover aan de nieuwe kant moeten blijven voordat het signaal vuurt. Nul vuurt op de crossover-candle. |
+| `MinimumDistancePercentage` (Minimum distance %) | 0 | Minimumafstand tussen de twee lijnen op de signaalcandle, als percentage van de prijs. Nul accepteert elke afstand. |
+| `RequireCrossBeyondZeroLine` (Cross beyond zero line only) | Uit | Long alleen wanneer de MACD-lijn bij de crossover nog onder nul staat, short alleen wanneer hij erboven staat. |
 
-### ADX-filter (optionele voorselectie)
+### Trend strength (ADX-filter, optionele voorselectie)
 
-| Parameter | Standaard | Beschrijving |
+| Instelling | Standaard | Beschrijving |
 |-----------|---------|-------------|
-| `AdxMinimum` | 0 | De ADX(14) op de signaalcandle moet minstens dit zijn. Nul is uit. |
-| `AdxRecentlyBelow` | 0 | Ergens in het venster moet de ADX onder dit niveau zijn geweest. Nul is uit. |
-| `AdxRecentlyWithinCandles` | 10 | Het venster voor de test hierboven, de signaalcandle meegerekend. |
+| `AdxMinimum` (Minimum ADX) | 0 | De ADX(14) op de signaalcandle moet minstens dit zijn. Nul is uit. |
+| `AdxRecentlyBelow` (ADX recently below) | 0 | Ergens in het venster moet de ADX onder dit niveau zijn geweest. Nul is uit. |
+| `AdxRecentlyWithinCandles` (ADX recently within candles; op het scherm "Within candles") | 10 | Het venster voor de test hierboven, de signaalcandle meegerekend. |
 
 De ADX meet de sterkte van een beweging op een 0..100-schaal, ongeacht de richting. Samen lezen `AdxMinimum` en `AdxRecentlyBelow` als "een ADX die nu uit de range klimt" — een jonge trend. De leerboekdrempels zijn 20 en 25; crypto op korte intervallen loopt heter, dus meten in plaats van aannemen.
 
@@ -90,22 +94,22 @@ De ADX meet de sterkte van een beweging op een 0..100-schaal, ongeacht de richti
 | boven 25 | Er loopt een trend, omhoog of omlaag — de richting volgt uit de koers, niet uit de ADX. |
 | 40 – 50+ | Een sterke trend, vaak al ver gevorderd. |
 
-### Relative volume-filter (optionele voorselectie)
+### Volume (relative volume-filter, optionele voorselectie)
 
-| Parameter | Standaard | Beschrijving |
+| Instelling | Standaard | Beschrijving |
 |-----------|---------|-------------|
-| `RelativeVolumeMinimum` | 0 | Recent gemiddeld volume als veelvoud van het basisgemiddelde. Nul is uit. |
-| `RelativeVolumeCandles` | 3 | Het recente venster, de signaalcandle meegerekend. |
-| `RelativeVolumeAverageCandles` | 50 | De basislijn: over hoeveel candles voor het recente venster het gebruikelijke volume wordt gemiddeld. |
+| `RelativeVolumeMinimum` (Minimum relative volume) | 0 | Recent gemiddeld volume als veelvoud van het basisgemiddelde. Nul is uit. |
+| `RelativeVolumeCandles` (Recent candles) | 3 | Het recente venster, de signaalcandle meegerekend. |
+| `RelativeVolumeAverageCandles` (Average over candles) | 50 | De basislijn: over hoeveel candles voor het recente venster het gebruikelijke volume wordt gemiddeld. |
 
 De recente candles worden bewust buiten de basislijn gehouden, zodat een spike zichzelf niet verdunt. Een waarde van 2 betekent dat de munt op dubbel tempo handelt: er is iets aan de hand.
 
 ### Exit
 
-| Parameter | Standaard | Beschrijving |
+| Instelling | Standaard | Beschrijving |
 |-----------|---------|-------------|
-| `ExitOnCrossBack` | aan | Positie sluiten wanneer de lijnen terugkruisen tegen de positie. |
-| `ExitConfirmationCandles` | 0 | Gesloten candles dat de lijnen tegen de positie moeten staan voordat de exit vuurt. |
+| `ExitOnCrossBack` (Exit on cross back) | Aan | Positie sluiten wanneer de lijnen terugkruisen tegen de positie. Stop-loss en take-profit blijven ernaast werken; zet die ruim om de kale crossover-exit te meten. |
+| `ExitConfirmationCandles` (Exit confirmation candles) | 0 | Gesloten candles dat de lijnen tegen de positie moeten staan voordat de exit vuurt. Nul vertrekt op de eerste candle na de cross-back. Alleen bewerkbaar als `ExitOnCrossBack` aanstaat. |
 
 > **Let op:** de afstand is een percentage van de prijs en geen absoluut getal, omdat de MACD in prijseenheden wordt gemeten — dezelfde absolute drempel zou iets anders betekenen op een munt van 65 000 dan op een munt van 0,01.
 
@@ -113,7 +117,7 @@ De recente candles worden bewust buiten de basislijn gehouden, zodat een spike z
 
 De kale MACD-crossover is gemeten en presteert op zichzelf niet goed. Het bekende probleem is de **flat market**: wanneer de koers nergens heen gaat draaien de twee lijnen om elkaar heen en kruisen ze elke paar candles, elke crossover een klein verlies. Gepubliceerde backtests van de kale crossover op dagelijkse aandelendata komen om precies die reden meestal rond nul uit na kosten. De strategie verdient in trending periodes en geeft het terug in de ranges ertussen.
 
-Daarom staan alle filters standaard uit: de kale regel wordt eerst gemeten, en daarna elk filter apart, zodat de emulator zegt wat elk filter waard is. Het idee komt van een Ross Cameron-video: instappen op de crossover, uitstappen op de cross-back. Cameron gebruikt het op momentum-aandelen die al bewegen, wat een voorselectie is die deze strategie alleen maakt wanneer de ADX- en volume-filters aanstaan.
+Daarom staan alle filters standaard uit: de kale regel wordt eerst gemeten, en daarna elk filter apart, zodat de emulator zegt wat elk filter waard is. Het idee is: instappen op de crossover, uitstappen op de cross-back, toegepast op momentum-aandelen die al bewegen. Dat laatste is een voorselectie die deze strategie alleen maakt wanneer de ADX- en volume-filters aanstaan.
 
 ## Gebruikte indicatoren
 
@@ -141,11 +145,14 @@ CryptoScanner.Analyzers/MacdCross/
 │   ├── StrategyMacdCrossSettingsView.axaml.cs  # Settings panel code-behind
 │   ├── StrategyMacdCrossSettingsViewModel.cs   # Settings viewmodel
 │   ├── StrategyMacdCrossTabView.axaml          # Tab UI
+│   ├── StrategyMacdCrossTabView.axaml.cs       # Tab code-behind
 │   └── StrategyMacdCrossTabViewModel.cs        # Tab viewmodel
 └── Signal/
-    └── MacdCrossBase.cs                        # Signal logic (long, short, and exit)
+    └── MacdCrossBase.cs                        # Signal logic: MacdCrossBase, MacdCrossLong, MacdCrossShort (entry and exit)
 ```
 
 ## Registratie
 
-Geregistreerd in `AnalyzerRegistration.cs`. Strategienaam intern: **MacdCross**, in de emulator-queue: **macdcross**.
+Geregistreerd in `AnalyzerRegistration.cs`, **alleen in een Debug-build** (binnen `#if DEBUG`, experimenteel). Strategienaam intern: **MacdCross**, in de emulator-queue en als variant in `Strategies`: **`macdcross`** (long en short). Geen chart-overlay.
+
+De ADX(14) wordt alleen in een Debug-build gedeclareerd en gelezen (`CryptoData.Adx14` bestaat alleen daar); omdat de hele plugin alleen in Debug geregistreerd wordt, merk je daar in de praktijk niets van.

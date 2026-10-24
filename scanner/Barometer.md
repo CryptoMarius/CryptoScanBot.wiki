@@ -315,5 +315,5 @@ Drie dingen om in het achterhoofd te houden.
 ## Aandachtspunten
 
 - De eerste berekening gebeurt meteen zodra de scanner draait. Zolang er nog geen waarde is, worden er geen signalen aangemaakt ("Barometer niet berekend"). De grafiek van de barometergetallen heeft wel tijd nodig om zeven uur diep te worden; de grafiek over zeven dagen wordt bij het opstarten aangevuld (zie [Twee tijdvakken](#twee-tijdvakken)).
-- In de emulator wordt de barometer **niet** berekend. Die speelt maar een handvol munten af, en de stemming van de hele markt afleiden uit een handvol munten heeft geen zin. De emulator behandelt een ontbrekende barometer daarom als neutraal, zodat hij geen signalen tegenhoudt.
+- Sinds 31-08-2026 berekent de emulator de barometer **zelf** over de munten die in de run meedoen. Daarvoor behandelde hij een ontbrekende barometer als neutraal. Omdat de emulator minder munten afspeelt dan er in de echte markt zijn, kan het beeld afwijken van de live barometer.
 - De barometer kijkt alleen naar begin en eind. Een munt die eerst tien procent steeg en daarna weer terugviel, telt als onveranderd.

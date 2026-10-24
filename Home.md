@@ -29,15 +29,17 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
     - [[DLZ|Instellingen---Strategy-DLZ]] — Dominant zones, zone strength, zone filter, unzoomed/zoomed box
     - [[FailedBreakout|Instellingen---Strategy-FailedBreakout]] — Break-instellingen, BB% filter, zone
     - [[FVG|Instellingen---Strategy-FVG]] — Minimum percentage, zone strength filter
+    - [[FvgLadder|Instellingen---Strategy-FvgLadder]] — Munten, posities per munt, trend, instap, DCA en take profit
     - [[Jump|Instellingen---Strategy-Jump]] — Jump percentage, lookback, high/low modus
     - [[SBM|Instellingen---Strategy-SBM]] — Drie varianten (SBM1/2/3), MA-crossings en percentages
     - [[SMC|Instellingen---Strategy-SMC]] — Order block detector en signaal-instellingen
-    - [[STOBB|Instellingen---Strategy-STOBB]] — BB% filter, RSI/SBM voorwaarden (single + multi)
-    - [[StoRsi|Instellingen---Strategy-StoRsi]] — BB% filter, RSI correctie, MACD recovery (single + multi)
-    - [[MAC|Instellingen---Strategy-MAC]] — Cloud, pivot-breakout, RSI/volume filter, eigen exit-signaal
+    - [[SrFlip|Instellingen---Strategy-SrFlip]] — Niveaus en lijnen, bevestiging, volume, stop en take-profit
+    - [[STOBB|Instellingen---Strategy-STOBB]] — BB% filter, RSI/SBM voorwaarden, aantal hogere timeframes (single + multi)
+    - [[StoRsi|Instellingen---Strategy-StoRsi]] — BB% filter, RSI correctie, aantal hogere timeframes (single + multi)
+    - [[MAC|Instellingen---Strategy-MAC]] — Markers, cloud, RSI-niveaus, filters, eigen exit, stop-loss en DCA
     - [[VBS|Instellingen---Strategy-VBS]] — VWAP bands, eigen stop-loss (ACS) en take-profit (RRR)
   - [[Analyzer|Instellingen---Analyzer]] — Signaalfilters (24h change, volume, flat candles)
-    - [[Long / Short|Instellingen---Signalen-Long-Short]] — Long/short configuratie, trend-, barometer-, markt-RSI- en markttoestand-filters
+    - [[Long / Short|Instellingen---Signalen-Long-Short]] — Long/short configuratie, trend-, barometer-, markt-RSI-, markttoestand- en entry-filters
   - [[Trading|Instellingen---Trading]] — Trading bot, take profit, DCA, stop loss, cooldowns, entry conditions
   - [[Rulez|Instellingen---Rulez]] — Trading rules per symbool (prijsbeweging, interval, cooldown)
   - [[API Keys & Telegram|API-Keys]] — Telegram-bot opzetten (@BotFather), Altrady API-sleutels
@@ -90,25 +92,28 @@ De gedeelde sluitregels voor zone-strategieën staan apart: [[Zones (sluitregels
   - [[DLZ|Dominant-Liquidity-Zones-(DLZ)]] — Signalen bij dominante support/resistance zones
   - [[FailedBreakout|Failed-Breakout-(FailedBreakout)]] — Vals uitbreken voorbij een high/low-niveau
   - [[FVG|Fair-Value-Gap-(FVG)]] — ICT fair value gap zone-detectie
+  - [[FvgLadder|FVG-Ladder-(FvgLadder)]] — Limit-orders op FVG-tops, DCA's, geen stop-loss, meerdere posities per munt
   - [[Jump|Candle-Jump-(Jump)]] — Plotselinge prijssprongdetectie
   - [[SBM|SMA-Based-Method-(SBM)]] — SMA, BB, PSar en MACD signalen (3 varianten)
   - [[SMC|Smart-Money-Concepts-(SMC)]] — Order block supply/demand zone signalen
+  - [[SrFlip|Support-Resistance-Flip-(SrFlip)]] — Gebroken niveau of lijn, van de andere kant geretest en gehouden
   - [[STOBB|Stochastic-+-Bollinger-Bands-(STOBB)]] — Stochastic oscillator met BB (single + multi-timeframe)
   - [[StoRsi|Stochastic-+-RSI-(StoRsi)]] — Dual Stochastic + RSI momentum signalen (single + multi-timeframe)
-  - [[MAC|Moving-Average-Cloud-(MAC)]] — Trend-cloud met pivot-breakout, EMA-crossover en pullback entry
+  - [[MAC|Moving-Average-Cloud-(MAC)]] — Trend-cloud met vier entry-markers, eigen exit en stop-loss
   - [[VBS|VWAP-Band-Strategy-(VBS)]] — Volume-gewogen VWAP band mean-reversion signalen
-- **Experimenteel**
+- **Experimenteel** (alleen in Debug-builds)
   - [[AtrRb|ATR-Range-Breakout-(AtrRb)]] — ATR-based mean-reversion band signalen
+  - [[BBMA|BBMA-Omni-(Bbma)]] — Multi-timeframe BB + MA hybrid, opnieuw te meten
   - [[BbRsiEngulfing|BB-RSI-Engulfing-(BbRsiEngulfing)]] — Engulfing pattern bij BB-extremen met RSI-bevestiging
   - [[BbSqueeze|Bollinger-Bands-Squeeze---MACD-Breakout-(BbSqueeze)]] — BB squeeze gevolgd door MACD-confirmed breakout
   - [[Choch|Change-of-Character-(Choch)]] — ZigZag-based marktstructuurwijziging
-  - [[DoubleTopBottom|Double-Top-Bottom-(DoubleTopBottom)]] — Klassiek omkeerpatroon (placeholder)
   - [[Ichimoku|Ichimoku-Kumo-Breakout-(IchimokuKumoBreakout)]] — Cloud breakout met Kijun-Sen-bevestiging
-  - [[KumoSqueeze|Ichimoku-Kumo-Bollinger-Squeeze-(KumoSqueeze)]] — Ichimoku Cloud + BB squeeze breakout (niet uitgeleverd)
+  - [[KumoSqueeze|Ichimoku-Kumo-Bollinger-Squeeze-(KumoSqueeze)]] — Ichimoku Cloud + BB squeeze breakout
   - [[MacdCross|MACD-Crossover-(MacdCross)]] — MACD-lijn kruist signaallijn, met eigen exit-signaal
   - [[MacdCrossBand|MACD-Crossover-Band-(MacdCrossBand)]] — MACD crossover gefilterd op recente band break
   - [[NWE|Nadaraya-Watson-Envelope-(NWE)]] — Counter-trend exhaustion signalen bij statistische extremen
   - [[SuperTrend|SuperTrend---DLZ-Breakout-(SuperTrendBreakout)]] — SuperTrend direction flip bevestigd door DLZ zones
   - [[Trend|Trend-Following-(Trend)]] — Primaire/secundaire trendwijziging met pullback step-in
-- **Niet beschikbaar**
-  - [[BBMA|BBMA-Omni-(Bbma)]] — Multi-timeframe BB + MA hybrid — uitgecommentarieerd, verliesgevend
+  - [[VwapMr|VWAP-Mean-Reversion-(VwapMr)]] — Raking van een band rond de dag-VWAP, uit bij de VWAP
+- **Geen strategie**
+  - [[DoubleTopBottom|Double-Top-Bottom-(DoubleTopBottom)]] — Geen plugin; alleen een experimentele chart-overlay

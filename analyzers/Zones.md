@@ -28,7 +28,7 @@ Tot 24-08-2026 telde de gedeelde implementatie per candle. Met `MaxTouches = 2` 
 
 ## Instellingen per zonesoort
 
-De regels zijn voor alle drie de soorten gelijk. Het enige verschil zit in de instellingen, elk op het eigen tabblad van de strategie:
+De regels zijn voor alle drie de soorten gelijk. Het enige verschil zit in de instellingen, elk op het eigen tabblad van de strategie ([[DLZ|Instellingen---Strategy-DLZ]], [[FVG|Instellingen---Strategy-FVG]], [[SMC|Instellingen---Strategy-SMC]]):
 
 | Instelling | DLZ | FVG | SMC | Betekenis |
 |-----------|-----|-----|-----|-----------|
@@ -40,9 +40,18 @@ Let op bij `TouchLevel = Midpoint`: elk geteld bezoek haalt daar per definitie h
 
 `CloseZonesPastMidpoint` heette vroeger `DisqualifyOnMitigation`. Die instelling deed iets smallers (zone open laten maar niet aanbieden als instapplek) en had sinds 24-08-2026 geen lezer meer in de code. Het is nu een sluitregel.
 
+### Zone-instellingen = instellingen van de zone-strategie
+
+De tabbladen DLZ, FVG en SMC bewerken rechtstreeks de zone-instellingen van de scanner: `Signal.ZonesDlz`, `Signal.ZonesFvg` en `Signal.ZonesSmc` in het instellingenbestand (in de emulator-queue onder dezelfde namen). Wat je daar instelt geldt dus voor alle zones van die soort, niet alleen voor het signaal `dlz`, `fvg` of `smc`:
+
+- Het **Intervals**-blok van zo'n tabblad is de lijst waarop de zones van die soort worden berekend (standaard DLZ 1h, FVG 1h/4h/1d, SMC 1h; de kortste keuze is 1h voor DLZ en FVG, 10m voor SMC). Een lege lijst betekent hier geen zones, niet "de intervallen van long/short". Alleen voor DLZ valt de berekening terug op 1h, en alleen als een plugin die DLZ-zones vereist aan staat (`SuperTrendBreakout`, Debug).
+- Andere strategieën die zones lezen gebruiken dezelfde zones, met dezelfde intervallen, detectie-instellingen en sluitregels: **Require zone** bij `candlepattern` en `failedbreakout`, [[FvgLadder|FVG-Ladder-(FvgLadder)]] (FVG) en `SuperTrendBreakout` (DLZ, Debug).
+- Een zonesoort wordt alleen berekend als een ingeschakelde strategie hem leest: de zone-strategie zelf (ook een variant als `dlz.near`), een strategie die de soort in **Require zone** heeft, `fvgladder` voor FVG, of een plugin die DLZ-zones vereist. Is er een interval-lijst ingevuld zonder lezer, dan meldt de scanner dat in de log en slaat hij de berekening over.
+- De zone-strategieën zelf worden altijd op de 1m-candle bekeken en slaan de barometercontrole over; ze lezen de open zones van alle intervallen uit hun lijst.
+
 ## Wanneer wordt er gecontroleerd
 
-- **Realtime**: na elke afgesloten candle van het zone-interval, voor alle open zones op dat interval (`ZoneDlz.InvalidateRealtime` voor DLZ; FVG en SMC lopen mee in hun eigen zone-berekening).
+- **Realtime**: na elke afgesloten candle van het zone-interval, voor alle open zones op dat interval (`ZoneDlz.InvalidateRealtime` voor DLZ; FVG en SMC lopen mee in hun eigen zone-berekening, `ZoneFvg.Detect` en `ZoneSmc.Detect`).
 - **Bij een herberekening** van de zones: dezelfde regels worden opnieuw over de open zones gehaald.
 - **Bij het opstarten**: `ZoneBroken.CheckAndMarkBrokenZones` loopt met dezelfde regels over de candle-historie, zodat zones die tijdens een stilstand zijn doorbroken of opgebruikt alsnog dicht gaan.
 
@@ -54,11 +63,11 @@ Let op bij `TouchLevel = Midpoint`: elk geteld bezoek haalt daar per definitie h
 
 | Strategie | Wat het signaal doet | Wat het signaal niet doet |
 |-----------|----------------------|---------------------------|
-| dlz | Alarm als de wick de zone raakt, maximaal één keer per zone per uur (`AlarmDate`). | Sluit de zone niet. Tot medio 2026 sloot dit signaal de zone bij de eerste touch; in emulator-run 237 was dat de oorzaak van 1.793 van de 4.075 zone-sluitingen, buiten `MaxTouches` om. |
-| dlz.near | Alarm als de koers binnen `WarnPercentage` van de zone komt. | Sluit de zone niet. |
+| dlz | Alarm als de candle de zone raakt (Low ≤ Top en High ≥ Bottom), maximaal één keer per zone per uur (`AlarmDate`). | Sluit de zone niet. Tot medio 2026 sloot dit signaal de zone bij de eerste touch, buiten `MaxTouches` om; in een emulatorrun was dat bijna de helft van alle zone-sluitingen. |
+| dlz.near (alleen Debug) | Alarm als de koers binnen `WarnPercentage` van de zone komt. | Sluit de zone niet. |
 | fvg | Alarm als de wick de zone raakt, één keer per zone per uur. | Sluit de zone niet. |
-| smc | Alarm als de wick de zone raakt, één keer per zone per uur. Slaat daarnaast zones over met `TouchCount` boven `MaxTouches`. | Sluit de zone niet. |
-| smc.rejection | Alarm als de candle terug buiten de zone sluit na een recente test. | Sluit de zone niet. |
+| smc | Alarm als de wick de zone raakt, één keer per zone per uur. Slaat daarnaast zones over waarvan `TouchCount` `MaxTouches` heeft bereikt (bij `MaxTouches` > 0). | Sluit de zone niet. |
+| smc.rejection (alleen Debug) | Alarm als de candle terug buiten de zone sluit na een recente test. Slaat zones over met `TouchCount` boven `MaxTouches`. | Sluit de zone niet. |
 
 Een gesloten zone kan dus alleen ontstaan door de vijf regels hierboven.
 
@@ -69,4 +78,7 @@ Een gesloten zone kan dus alleen ontstaan door de vijf regels hierboven.
 | `CryptoScanner.Core/Zones/ZoneInvalidation.cs` | De regels zelf (`ApplyToCandle`) en de instellingen per soort (`RulesFor`). |
 | `CryptoScanner.Core/Zones/ZoneBroken.cs` | Historische controle bij opstarten en herberekening. |
 | `CryptoScanner.Core/Zones/ZoneDlz.cs` | Realtime controle voor DLZ (`InvalidateRealtime`) en de open/gesloten-lijsten. |
+| `CryptoScanner.Core/Zones/ZoneFvg.cs` | Detectie van de FVG-zones en hun realtime controle (`Detect`). |
+| `CryptoScanner.Core/Zones/ZoneSmc.cs` | Detectie van de order blocks en hun controle (`Detect`). |
+| `CryptoScanner.Core/Signal/SignalPrepare.cs` | Welke zonesoorten op welke intervallen worden berekend. |
 | `CryptoScanner.Core/Enums/CryptoZoneTouchLevel.cs` | De twee touch-niveaus Edge en Midpoint. |

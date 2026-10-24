@@ -6,20 +6,20 @@ De **Jump**-strategie detecteert plotselinge, scherpe koersbewegingen — een pr
 
 ## Hoe het werkt
 
-De strategie bekijkt de laatste `CandlesLookbackCount` candles en vindt het laagste en hoogste prijspunt binnen dat venster. Vervolgens worden twee dingen gecontroleerd:
+De strategie bekijkt de laatste `CandlesLookbackCount` candles (inclusief de huidige) en vindt het laagste en hoogste prijspunt binnen dat venster. Standaard is dat per candle de laagste/hoogste van open en close; met `UseLowHighCalculation` de low/high. Vervolgens worden twee dingen gecontroleerd:
 
-1. **Richting**: kwam het dieptepunt vóór het hoogtepunt (= opwaartse jump) of kwam het hoogtepunt vóór het dieptepunt (= neerwaartse jump)?
-2. **Grootte**: is de procentuele beweging van laag naar hoog minimaal `CandlePercentage`%?
+1. **Richting**: kwam het dieptepunt vóór het hoogtepunt (= opwaartse jump) of kwam het hoogtepunt vóór het dieptepunt (= neerwaartse jump)? Vallen beide in dezelfde candle, dan is er geen signaal.
+2. **Grootte**: is de beweging minimaal `CandlePercentage`%? Een stijging wordt gemeten vanaf het dieptepunt (`max / min − 1`), een daling vanaf het hoogtepunt (`1 − min / max`), zodat 4% aan beide kanten hetzelfde betekent.
 
 Als aan beide voorwaarden is voldaan, wordt het signaal afgegeven:
 - **Long**: het minimum werd bereikt vóór het maximum (koers steeg scherp).
 - **Short**: het maximum werd bereikt vóór het minimum (koers daalde scherp).
 
-### No give-up override
+### Geen eigen opgave-conditie
 
 Jump gebruikt het standaard `GiveUp`-gedrag van `SignalCreateBase` — er is geen strategiespecifieke give-up-logica. De basisklasse handelt het verlopen op basis van tijd af.
 
-### No additional checks
+### Geen aanvullende controles
 
 Jump heeft geen `AdditionalChecks` — geen indicatorbevestigingen, geen trendfilters, geen BB-voorwaarden. De ruwe koersbeweging is het signaal.
 
@@ -37,7 +37,7 @@ Jump heeft geen `AdditionalChecks` — geen indicatorbevestigingen, geen trendfi
 | # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
 | 1 | Max vóór min in lookback-venster | Koers daalde: het hoogste punt verscheen vóór het laagste punt |
-| 2 | `(max / min - 1) × 100 ≥ CandlePercentage` | De daling is minimaal N% |
+| 2 | `(1 - min / max) × 100 ≥ CandlePercentage` | De daling, gemeten vanaf het hoogtepunt, is minimaal N% |
 
 ## Instellingen
 
@@ -46,6 +46,8 @@ Jump heeft geen `AdditionalChecks` — geen indicatorbevestigingen, geen trendfi
 | `CandlesLookbackCount` | 5 | Aantal candles dat wordt gescand op een koerssprong |
 | `CandlePercentage` | 4.0 | Minimaal vereist percentage beweging om een signaal af te geven |
 | `UseLowHighCalculation` | false | Gebruik candle Low/High voor prijsextremen in plaats van Open/Close |
+
+De schermteksten en standaardwaarden staan op [[Strategy - Jump|Instellingen---Strategy-Jump]].
 
 ## Gebruikte indicatoren
 
@@ -71,19 +73,17 @@ Geen. Dit is een pure price-action-strategie.
 CryptoScanner.Analyzers/Jump/
 ├── JumpPlugin.cs                         # Plugin registration
 ├── JumpSettings.cs                       # Strategy-specific settings
-├── Jump.md                               # This document
+├── Jump.md                               # Developer document
 ├── Config/
 │   ├── JumpConfigView.cs                 # Settings UI bridge
-│   ├── StrategyJumpTabView.axaml         # Settings tab UI
-│   ├── StrategyJumpTabViewModel.cs       # Settings viewmodel
-│   ├── StrategyJumpSettingsView.axaml
+│   ├── StrategyJumpTabView.axaml(.cs)    # Settings tab UI
+│   ├── StrategyJumpTabViewModel.cs       # Settings tab viewmodel
+│   ├── StrategyJumpSettingsView.axaml(.cs)
 │   └── StrategyJumpSettingsViewModel.cs
 └── Signal/
     ├── SignalCandleJumpLong.cs            # Long signal: sharp price increase in lookback window
     └── SignalCandleJumpShort.cs           # Short signal: sharp price decrease in lookback window
 ```
-
-Enum-waarde: `CryptoSignalStrategy.Jump = 0`
 
 ## Registratie
 

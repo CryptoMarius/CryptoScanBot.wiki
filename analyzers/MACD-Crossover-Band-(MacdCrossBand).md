@@ -1,5 +1,7 @@
 # MACD Crossover after a band break (MacdCrossBand)
 
+> **Experimenteel — alleen in een Debug-build beschikbaar.** De strategie wordt geregistreerd binnen `#if DEBUG` in `AnalyzerRegistration.cs`; in een productie-build bestaat ze niet. Ze heeft daarom geen aparte instellingenpagina: de instellingen staan hieronder.
+
 ## Overzicht
 
 **MacdCrossBand** is een variant van [[MACD Crossover|MACD-Crossover-(MacdCross)]]. De instap en de uitstap zijn dezelfde regel — in wanneer de MACD-lijn zijn signal line kruist, uit wanneer de twee terugkruisen — met een extra vraag die als laatste wordt gesteld: *was de prijs kort voor de crossover bij een band?*
@@ -12,7 +14,7 @@ Drie band-strategieen kunnen worden teruggekeken, elk apart aan te vinken:
 | `LookbackAtrRb` | Een AtrRb band break: een EMA-basis met ATR-banden, Keltner-stijl. |
 | `LookbackDbr` | Een DBR band break: Donchian-buitenbanden, inclusief de regel dat alleen de eerste break van een reeks telt. |
 
-Een break op **een** van de aangevinkte strategieen is voldoende. Alle drie worden sowieso doorgelopen, zodat de signaaltekst elke geraakte band benoemt met het aantal candles geleden — en dat is precies het doel van de strategie: aanwijzen waar op de chart te kijken.
+Een break op **een** van de aangevinkte strategieen is voldoende. Alle aangevinkte worden toch doorgelopen, zodat de signaaltekst elke geraakte band benoemt met het aantal candles geleden — en dat is precies het doel van de strategie: aanwijzen waar op de chart te kijken.
 
 De strategie is geschreven als een **attention filter**, niet als een handelsregel. De kale crossover vuurt vaak; een crossover die direct na een band break komt is de zeldzamere situatie die het openen van de chart waard is.
 
@@ -74,16 +76,20 @@ Een weigering vermeldt welke helft nee zei: `no band break in the last 10 candle
 
 ## Instellingen
 
-Alle instellingen van MacdCross (`ConfirmationCandles`, `MinimumDistancePercentage`, `RequireCrossBeyondZeroLine`, het ADX-paar, het relatief-volume-trio, `ExitOnCrossBack` en `ExitConfirmationCandles`) worden ongewijzigd overgeerfd en zijn gedocumenteerd op de [[MACD Crossover|MACD-Crossover-(MacdCross)]]-pagina. Daar bovenop:
+`MacdCrossBandSettings` erft van `MacdCrossSettings`. Alle instellingen van MacdCross (groepen Entry, Trend strength, Volume en Exit: `ConfirmationCandles`, `MinimumDistancePercentage`, `RequireCrossBeyondZeroLine`, het ADX-trio, het relatief-volume-trio, `ExitOnCrossBack` en `ExitConfirmationCandles`) staan met dezelfde captions en standaardwaarden ook op het tabblad **MACDCROSSBAND** en zijn gedocumenteerd op de [[MACD Crossover|MACD-Crossover-(MacdCross)]]-pagina. Het is wel een eigen set waarden: MacdCross en MacdCrossBand zijn los van elkaar in te stellen. De gedeelde blokken (intervallen, geluid en kleuren, instapvoorwaarden) staan op de gedeelde instellingenpagina's.
 
-| Instelling | Standaard | Betekenis |
+Daar bovenop, onder de kop **Band break lookback**:
+
+| Instelling | Standaard | Beschrijving |
 |------------|-----------|-----------|
-| `LookbackWithinCandles` | 10 | Hoeveel candles terug de band break wordt gezocht, de signaalcandle meegerekend. |
-| `LookbackVbs` | aan | Zoek naar een VBS band break. |
-| `LookbackAtrRb` | uit | Zoek naar een AtrRb band break. |
-| `LookbackDbr` | uit | Zoek naar een DBR band break. |
-| `AcceptEitherBand` | uit | Uit vraagt de band aan de kant van de trade; aan accepteert een break van beide banden. |
-| `VbsRequireCloseBeyondBand` | uit | Alleen voor de VBS-lookback: aan, de Close moet voorbij de band liggen, zodat een wick erdoorheen niet telt. |
+| `LookbackWithinCandles` (Within candles) | 10 | Hoeveel candles terug de band break wordt gezocht, de signaalcandle meegerekend. Waarden onder 1 tellen als 1. |
+| `LookbackVbs` (Look back at Vbs) | Aan | Zoek naar een VBS band break. Leest de waarde die al op de candle staat, dus vrijwel gratis. |
+| `LookbackAtrRb` (Look back at AtrRb) | Uit | Zoek naar een AtrRb band break. Kost een EMA en een ATR over de recente candles. |
+| `LookbackDbr` (Look back at Dbr) | Uit | Zoek naar een DBR band break, inclusief de stacking-regel. Kost een Donchian-pass over de recente candles. |
+| `AcceptEitherBand` (Accept either band) | Uit | Uit vraagt de band aan de kant van de trade; aan accepteert een break van beide banden. |
+| `VbsRequireCloseBeyondBand` (Vbs: close beyond the band only) | Uit | Alleen voor de VBS-lookback: aan, de Close moet voorbij de band liggen, zodat een wick erdoorheen niet telt. AtrRb en DBR houden hun eigen regel (de wick telt). |
+
+Onder de groep staat de opmerking dat de banden zelf (length, multiplier, lookback) op de tabbladen van Vbs, AtrRb en Dbr blijven; de lookback rekent met de instellingen van die drie strategieen.
 
 Met geen van de drie aangevinkt wordt er niets opgezocht en is de strategie de gewone crossover. Dat is opzet: het is de baseline waar een run de lookback tegenaan vergelijkt.
 
@@ -112,16 +118,18 @@ CryptoScanner.Analyzers/MacdCrossBand/
 ├── Config/
 │   ├── MacdCrossBandConfigView.cs                     # Config view wiring
 │   ├── StrategyMacdCrossBandTabView.axaml             # Settings tab UI
-│   ├── StrategyMacdCrossBandSettingsView.axaml        # Lookback groupbox
+│   ├── StrategyMacdCrossBandTabView.axaml.cs          # Tab code-behind
+│   ├── StrategyMacdCrossBandSettingsView.axaml        # Settings panel: MacdCross groups + lookback groupbox
+│   ├── StrategyMacdCrossBandSettingsView.axaml.cs     # Settings panel code-behind
 │   ├── StrategyMacdCrossBandSettingsViewModel.cs      # Settings viewmodel
 │   └── StrategyMacdCrossBandTabViewModel.cs           # Tab viewmodel
 └── Signal/
-    └── MacdCrossBandBase.cs                           # Lookback logic, signaaltext, band break detection
+    └── MacdCrossBandBase.cs                           # MacdCrossBandBase/Long/Short: lookback logic, signaaltekst, band break detection
 ```
 
 ## Registratie
 
-Geregistreerd in `AnalyzerRegistration.cs`. Strategienaam in de UI en in de emulator-wachtrij: **macdcrossband**.
+Geregistreerd in `AnalyzerRegistration.cs`, **alleen in een Debug-build** (binnen `#if DEBUG`, experimenteel). Strategienaam in de UI, als variant in `Strategies` en in de emulator-wachtrij: **`macdcrossband`** (long en short). Geen eigen chart-overlay. Net als MacdCross declareert de plugin ADX(14) (alleen in Debug) en, wanneer er geen VBS-strategie aanstaat, de VBS indicator extension.
 
 ### Meten in de emulator
 

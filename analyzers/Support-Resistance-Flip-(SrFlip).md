@@ -12,12 +12,15 @@ De strategie **SrFlip** geeft een signaal op de candle waarmee zo'n flip complee
 - **Long**: een weerstand brak naar boven, de koers kwam terug en sloot er weer boven.
 - **Short**: een steun brak naar beneden, de koers kwam terug en sloot er weer onder.
 
-Er worden geen indicatoren gebruikt, alleen candles.
+Er worden geen indicatoren gebruikt, alleen candles. SrFlip is een **productie**strategie met één
+variant, **srflip**. Het is geen zone-strategie: hij draait op de intervallen uit het Intervals-blok van
+het tabblad (leeg = de intervallen van long/short) en bekijkt elke afgesloten candle van die intervallen.
+Er zijn minstens 60 candles nodig voordat hij iets kan vinden.
 
 ## Hoe de niveaus gevonden worden
 
 1. **Toppen en bodems.** Dit zijn de punten van de zigzag van de scanner: de secundaire trend, op de
-   wieken (high/low), met toppen en bodems volgens Lance Beggs. Dezelfde zigzag die de grafiek tekent.
+   wieken (high/low). Dezelfde zigzag die de grafiek tekent.
    Een punt telt pas vanaf het moment dat de zigzag het toont; de scanner kijkt dus nooit in de toekomst.
 2. **Horizontale niveaus.** Toppen en bodems uit de laatste 300 candles die dicht bij elkaar liggen
    (binnen een kwart van een gemiddelde candle) vormen samen één niveau. Minimaal twee; het aantal heet
@@ -51,21 +54,28 @@ retest die:
   dan vervalt de flip.
 
 De instap is op de close van die candle. De stop blijft een halve gemiddelde candle voorbij het niveau;
-het doel wordt gerekend vanaf de echte instap. Met de instelling uit is de retest-candle zelf de instap.
+het doel wordt gerekend vanaf de echte instap. Met de instelling uit is de retest-candle zelf de instap
+(ook dan moet die candle aan de volume-eis voldoen).
 
 ## Instellingen
 
+Het scherm staat op [[Strategy - SrFlip|Instellingen---Strategy-SrFlip]].
+
 | Instelling | Standaard | Betekenis |
 |---|---|---|
-| Flip on horizontal levels | aan | Signaal bij een flip van een horizontaal niveau |
-| Minimum touches | 3 | Hoeveel aanrakingen een niveau minimaal moet hebben (een niveau breekt pas vanaf 3) |
-| Flip on sloped lines | aan | Signaal bij een flip van een scheve lijn |
-| History candles | 500 | Hoeveel candles van het signaalinterval worden doorzocht |
-| Wait for a confirmation candle | aan | Instap op de eerste candle na de retest die de goede kant op draait en voorbij de retest-candle sluit |
-| Within candles | 3 | Binnen hoeveel candles na de retest die bevestiging moet komen |
-| Volume (x the average) | 1,5 | Volume van de instapcandle tegen het gemiddelde van de 20 candles ervoor; 0 = uit |
-| Stop beyond the level | aan | De stop-loss ligt een halve gemiddelde candle voorbij het niveau |
-| Take profit (x the stop) | 2 | De take-profit als veelvoud van die stop-afstand; 0 = de eigen take-profit van de trader |
+| Flip on horizontal levels (`UseHorizontal`) | aan | Signaal bij een flip van een horizontaal niveau |
+| Minimum touches (`MinimumTouches`) | 3 | Hoeveel aanrakingen een niveau minimaal moet hebben (een niveau breekt pas vanaf 3) |
+| Flip on sloped lines (`UseSloped`) | aan | Signaal bij een flip van een scheve lijn |
+| History candles (`HistoryCandles`) | 500 | Hoeveel candles van het signaalinterval worden doorzocht (minimaal 60) |
+| Wait for a confirmation candle (`WaitForConfirmation`) | aan | Instap op de eerste candle na de retest die de goede kant op draait en voorbij de retest-candle sluit |
+| Within candles (`ConfirmationCandles`) | 3 | Binnen hoeveel candles na de retest die bevestiging moet komen |
+| Volume (x the average) (`VolumeFactor`) | 1,5 | Volume van de instapcandle tegen het gemiddelde van de 20 candles ervoor; 0 = uit |
+| Stop beyond the level (`StopBeyondLevel`) | aan | De stop-loss ligt een halve gemiddelde candle voorbij het niveau; uit = het globale stop-loss-percentage |
+| Take profit (x the stop) (`RiskRewardRatio`) | 2 | De take-profit als veelvoud van die stop-afstand; 0 = de eigen take-profit van de trader |
+
+Staan zowel horizontale niveaus als scheve lijnen uit, dan geeft de strategie niets. De stop en de
+take-profit worden per signaal aan de trader meegegeven (in plaats van de percentages uit de
+trading-instellingen); een eigen exit-signaal heeft de strategie niet.
 
 ## In de grafiek
 
@@ -92,4 +102,29 @@ De strategie is er dus om de flip te **zien en te horen** en om hem in de emulat
 pas aan voor de trader als een emulatorrun laat zien dat het wel werkt.
 
 Wat dezelfde meting wél vond: een short die vlak boven een steun opent, doet het slechter dan andere
-shorts. Dat wordt een apart filter voor de andere strategieën.
+shorts. Dat is een instapvoorwaarde voor alle strategieën geworden, geen onderdeel van deze:
+**No short within ... ATR above a 1h support** (`SkipShortAboveSupport`), zie [[Entry conditions|Entry-Conditions]].
+
+## Bestandsstructuur
+
+```
+CryptoScanner.Analyzers/SrFlip/
+├── SrFlipPlugin.cs                          # Plugin registration (srflip)
+├── SrFlipSettings.cs                        # Settings class
+├── SrFlip.md                                # Developer document
+├── Config/
+│   ├── SrFlipConfigView.cs                  # Tab registration (header, title, wiki link)
+│   ├── StrategySrFlipTabView.axaml(.cs)     # Settings tab UI (settings + shared blocks)
+│   ├── StrategySrFlipTabViewModel.cs        # Settings tab viewmodel
+│   ├── StrategySrFlipSettingsView.axaml(.cs)  # "Flip", "Confirmation" and "Exit" groupboxes
+│   └── StrategySrFlipSettingsViewModel.cs   # Viewmodel of those groupboxes
+└── Signal/
+    └── SrFlipBase.cs                        # The scan and the flip check; SrFlipLong / SrFlipShort
+```
+
+Niveaus, lijnen en flips: `CryptoScanner.Core/Trend/SupportResistance.cs` (dezelfde berekening als de grafiek).
+De instellingen staan in het instellingenbestand onder `Signal.AnalyzerSettings` (blok `srflip`).
+
+## Registratie
+
+Geregistreerd als **productie**strategie in `AnalyzerRegistration.cs`. Strategienaam in de UI: **srflip**.

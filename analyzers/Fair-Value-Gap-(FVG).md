@@ -2,28 +2,34 @@
 
 ## Overzicht
 
-De **FVG**-strategie detecteert prijsinteractie met fair value gaps — ongevulde prijsgaten geidentificeerd via de ICT-methodologie (Inner Circle Trader). Zones worden vooraf berekend door `ZoneFvg` en de strategie genereert alarmsignalen wanneer de prijs in een open FVG-zone wikt. Dit is een **productie**strategie.
+De **FVG**-strategie detecteert prijsinteractie met fair value gaps — ongevulde prijsgaten volgens de ICT-methodologie (Inner Circle Trader). Zones worden vooraf berekend door `ZoneFvg` en de strategie genereert alarmsignalen wanneer de prijs in een open FVG-zone wikt. Dit is een **productie**strategie met één variant: **fvg**.
 
 Het signaal sluit zelf geen zones. Wanneer een zone dicht gaat wordt bepaald door de gedeelde sluitregels (doorbraak, aantal bezoeken, midden), zie [[Zones (sluitregels)|Zones]].
+
+Zoals elke zone-strategie wordt FVG op de **1m-candle** geëvalueerd (de zones zelf liggen op hogere intervallen) en slaat hij de barometercontrole over.
 
 ## Hoe het werkt
 
 ### Zonebron
 
-FVG-zones worden geidentificeerd door `ZoneFvg` aan de hand van het klassieke drie-candle-gappatroon:
-- **Bullish FVG**: candle[2].High < candle[0].Low — een gap onder de huidige prijs (demand zone).
-- **Bearish FVG**: candle[2].Low > candle[0].High — een gap boven de huidige prijs (supply zone).
+FVG-zones worden door `ZoneFvg` gezocht op elke afgesloten candle van een zone-interval, met het klassieke drie-candle-gappatroon (candle[2] is de oudste, candle[0] de laatst afgesloten):
+- **Bullish FVG** (demand, Long): candle[2].High < candle[0].Low, en de middelste candle sluit boven candle[2].High. De zone loopt van candle[2].High (Bottom) tot candle[0].Low (Top).
+- **Bearish FVG** (supply, Short): candle[2].Low > candle[0].High, en de middelste candle sluit onder candle[2].Low. De zone loopt van candle[0].High (Bottom) tot candle[2].Low (Top).
 
-Elke zone heeft Top/Bottom-grenzen, een Side (Long/Short), een TouchCount (aantal bezoeken tot nu toe), en wordt bijgehouden in de open/gesloten-zonelijsten.
+Twee extra eisen:
+- **Kleur**: standaard moeten alle drie de candles de kleur van de zone hebben (drie groene voor een long, drie rode voor een short), de "sterke" FVG. Met `AllowMixedColours` aan maakt de kleur niet uit (rood, rood, groen mag ook), alleen de gap telt.
+- **Breedte**: de gap, (Top − Bottom) / Bottom × 100, moet groter zijn dan `MinimumPercentage`.
+
+Een zone geldt vanaf de candle ná de derde candle. Elke zone heeft Top/Bottom-grenzen, een Side (Long/Short), een TouchCount (aantal bezoeken tot nu toe), en wordt bijgehouden in de open/gesloten-zonelijsten. Direct na het zoeken past `ZoneFvg` de zojuist afgesloten candle toe op alle open zones (de sluitregels uit [[Zones]]).
 
 ### Signaal: FVG touch
 
-De strategie itereert over de geconfigureerde `IntervalList` (standaard: `["1h", "4h", "1d"]`):
+De strategie itereert over de interval-lijst van de strategie (standaard: `["1h", "4h", "1d"]`):
 
 - **Long**: voor elke open bullish FVG-zone: als de candle-wick de zone kruist (Low <= zone.Top AND High >= zone.Bottom), wordt een alarm afgegeven.
 - **Short**: voor elke open bearish FVG-zone: als de candle-wick de zone kruist (High >= zone.Bottom AND Low <= zone.Top), wordt een alarm afgegeven.
 
-Dit is een **alarm-only** strategie — het sluiten van zones wordt afgehandeld door `ZoneFvg` via `ZoneInvalidation` (zie [[Zones]]), niet door het signaal zelf. Maximaal een alarm per zone per uur.
+Dit is een **alarm-only** strategie — het sluiten van zones wordt afgehandeld door `ZoneFvg` via `ZoneInvalidation` (zie [[Zones]]), niet door het signaal zelf. Maximaal één alarm per zone per uur.
 
 ## Signaalvoorwaarden
 
@@ -31,7 +37,7 @@ Dit is een **alarm-only** strategie — het sluiten van zones wordt afgehandeld 
 
 | # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | Open bullish FVG-zone bestaat | Zone met Side = Long in geconfigureerde intervallen |
+| 1 | Open bullish FVG-zone bestaat | Zone met Side = Long in geconfigureerde intervallen, al bestaand op deze candle |
 | 2 | Candle-wick raakt de zone | Low <= zone.Top AND High >= zone.Bottom |
 | 3 | Niet al gealarmeerd dit uur | Beperkt tot eenmaal per zone per uur |
 
@@ -39,21 +45,32 @@ Dit is een **alarm-only** strategie — het sluiten van zones wordt afgehandeld 
 
 | # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
-| 1 | Open bearish FVG-zone bestaat | Zone met Side = Short in geconfigureerde intervallen |
+| 1 | Open bearish FVG-zone bestaat | Zone met Side = Short in geconfigureerde intervallen, al bestaand op deze candle |
 | 2 | Candle-wick raakt de zone | High >= zone.Bottom AND Low <= zone.Top |
 | 3 | Niet al gealarmeerd dit uur | Beperkt tot eenmaal per zone per uur |
 
 ## Instellingen
 
+Het scherm staat op [[Strategy - FVG|Instellingen---Strategy-FVG]].
+
 | Parameter | Standaard | Beschrijving |
 |-----------|---------|-------------|
-| `IntervalList` | ["1h", "4h", "1d"] | Timeframe-intervallen om te monitoren |
-| `MinimumPercentage` | 0.25 | Minimale FVG-zonebreedte in procenten |
-| `NearZonePercentage` | 0.25 | Nabijheidspercentage voor gecombineerde strategiechecks |
-| `MaxTouches` | 2 | Aantal bezoeken dat een zone overleeft; daarna sluit hij. 0 = nooit opgebruikt, alleen een doorbraak sluit de zone. Zie [[Zones]] |
-| `TouchLevel` | Edge | Hoe diep de koers moet komen voor een bezoek telt: Edge (wick raakt de rand) of Midpoint (wick haalt het midden) |
-| `CloseZonesPastMidpoint` | false | Zone sluiten zodra de koers ooit het midden heeft gehaald, ongeacht het aantal bezoeken (heette `DisqualifyOnMitigation`) |
-| `RejectionLookback` | 2 | Candles om terug te kijken voor zone-afwijzing |
+| `IntervalList` | ["1h", "4h", "1d"] | Intervallen waarop de FVG-zones worden berekend en bewaakt (gedeeld Intervals-blok). Korter dan 1h kan niet (`MinimumInterval` = 1h) |
+| `MinimumPercentage` | 0.25 | Minimale FVG-zonebreedte in procenten (Minimum percentage) |
+| `AllowMixedColours` | false | Uit: alleen drie candles in de kleur van de zone maken een gap. Aan: elke kleurcombinatie, alleen de gap telt (Allow mixed candle colours) |
+| `MaxTouches` | 2 | Aantal bezoeken dat een zone overleeft; daarna sluit hij. 0 = nooit opgebruikt, alleen een doorbraak sluit de zone. Zie [[Zones]] (Max touches (0=off)) |
+| `TouchLevel` | Edge | Hoe diep de koers moet komen voor een bezoek telt: Edge (wick raakt de rand) of Midpoint (wick haalt het midden) (Touch level) |
+| `CloseZonesPastMidpoint` | false | Zone sluiten zodra de koers ooit het midden heeft gehaald, ongeacht het aantal bezoeken (heette `DisqualifyOnMitigation`) (Close zones past the midpoint) |
+
+Verwijderd op 26-09-2026: `NearZonePercentage` (de gecombineerde Stobb/StoRsi+FVG-signalen die hem lazen bestaan niet meer) en `RejectionLookback` (een `fvg.rejection` heeft nooit bestaan). Een oud instellingenbestand met die sleutels wordt zonder ze ingelezen.
+
+### Zone-instellingen en strategie-instellingen zijn hetzelfde
+
+De instellingen van deze strategie zijn de zone-instellingen van de scanner: het tabblad FVG bewerkt `Signal.ZonesFvg` in het instellingenbestand (in de emulator-queue heten ze ook zo: `ZonesFvg` + property). Er is dus geen aparte set voor "de zones" en "de strategie":
+
+- De interval-lijst van het tabblad is de lijst waarop de FVG-zones worden berekend. Een lege lijst betekent hier niet "de intervallen van long/short": dan worden er geen FVG-zones berekend en geeft `fvg` niets.
+- Andere strategieën die FVG-zones lezen gebruiken dezelfde zones, intervallen, `MinimumPercentage`, kleur-eis en sluitregels: **Require zone** bij `candlepattern` en `failedbreakout`, en [[FvgLadder|FVG-Ladder-(FvgLadder)]] (die heeft 1h en 4h in deze lijst nodig, en een `MinimumPercentage` op of onder zijn eigen minimum).
+- De zones worden alleen berekend als een ingeschakelde strategie ze leest (`fvg` zelf, een strategie met `fvg` in **Require zone**, of `fvgladder`). Is er een interval-lijst ingevuld zonder lezer, dan meldt de scanner dat in de log en slaat hij de berekening over.
 
 ## Gebruikte indicatoren
 
@@ -70,19 +87,22 @@ Dit is een **alarm-only** strategie — het sluiten van zones wordt afgehandeld 
 
 ```
 CryptoScanner.Analyzers/Fvg/
-├── FvgPlugin.cs                          # Plugin registration
-├── Fvg.md                                # This document
+├── FvgPlugin.cs                          # Plugin registration (fvg)
+├── Fvg.md                                # Developer document
 ├── Config/
-│   ├── StrategyFvgTabView.axaml          # Settings tab UI
-│   └── StrategyFvgTabViewModel.cs        # Settings viewmodel
+│   ├── FvgConfigView.cs                  # Tab registration (header, title, wiki link)
+│   ├── StrategyFvgTabView.axaml(.cs)     # Settings tab UI (settings + shared blocks)
+│   ├── StrategyFvgTabViewModel.cs        # Settings tab viewmodel
+│   ├── StrategyFvgSettingsView.axaml(.cs)  # "Settings" + "Zone strength filter" groupboxes
+│   └── StrategyFvgSettingsViewModel.cs   # Viewmodel of those groupboxes
 └── Signal/
     ├── SignalFairValueGapLong.cs          # Long: alarm on bullish FVG zone touch
     └── SignalFairValueGapShort.cs         # Short: alarm on bearish FVG zone touch
 ```
 
+Zoneberekening: `CryptoScanner.Core/Zones/ZoneFvg.cs`
 Sluitregels van de zones: `CryptoScanner.Core/Zones/ZoneInvalidation.cs` (zie [[Zones]])
-Settings-klasse: `CryptoScanner.Core/Settings/Strategy/SettingsSignalStrategyFvg.cs`
-Enum-waarde: `CryptoSignalStrategy.FairValueGap = 1003`
+Settings-klasse: `CryptoScanner.Core/Settings/Strategy/SettingsSignalStrategyFvg.cs` (opgeslagen als `Signal.ZonesFvg`)
 
 ## Registratie
 

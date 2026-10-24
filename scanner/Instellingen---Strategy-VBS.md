@@ -6,34 +6,45 @@ Meer informatie over de strategie zelf staat op de [[VBS|VWAP-Band-Strategy-(VBS
 
 ## Settings
 
-### Mean Reversion Bands
+### Mean Reversion Bands (VWAP volume-weighted)
 
 ![VBS band-instellingen](scanner/images/image-strategy-vbs-settings.png)
 
-| Instelling | Beschrijving |
-|---|---|
-| **Length (VWAP/vw-stdev)** | Het aantal candles waarover de VWAP en volume-gewogen standaarddeviatie worden berekend |
-| **Multiplier (vw-stdev)** | De vermenigvuldiger voor de buitenste band |
-| **Filter on BB% (min / max)** | Alleen signalen genereren als de Bollinger Band breedte binnen dit bereik valt |
-| **Require RSI overbought/oversold** | Vereist dat de RSI overbought (short) of oversold (long) is |
-| **Require Stochastic oversold/overbought** | Vereist dat de Stochastic oversold (long) of overbought (short) is |
-| **Band break confirmation on higher timeframes** | Aantal hogere timeframes waarop de bandbreuk ook bevestigd moet zijn |
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| **Length (VWAP/vw-stdev)** | 50 | Het aantal candles waarover de VWAP en de volume-gewogen standaarddeviatie worden berekend |
+| **Multiplier (vw-stdev)** | 2,5 | De vermenigvuldiger voor de buitenste band (basis ± mult × vw-stdev) |
+| **Filter on BB% (min / max)** | 1,5 / 0 | Alleen signalen als de Bollinger Band breedte (BB% = 100 × (upper/lower − 1)) binnen dit bereik valt. 0 = die kant uit |
+| **Require RSI overbought/oversold** | Aan | Vereist dat de RSI overbought (short) of oversold (long) is; de grenzen komen uit de RSI-instellingen |
+| **Require Stochastic oversold/overbought** | Uit | Vereist dat de Stochastic oversold (long) of overbought (short) is |
+| **Band break confirmation on higher timeframes** | 0 | Aantal opeenvolgende hogere timeframes dat dezelfde bandbreuk moet tonen. 0 = alleen dit timeframe |
 
 ### Stop-loss
 
 ![VBS stop-loss](scanner/images/image-strategy-vbs-stoploss.png)
 
-| Instelling | Beschrijving |
-|---|---|
-| **Use stop-loss** | Gebruik een strategie-specifieke stop-loss gebaseerd op de Average Candle Size |
-| **ACS factor** | Vermenigvuldiger voor de Average Candle Size (standaard circa 2,17) |
-| **ACS length (candles)** | Het aantal candles waarover de gemiddelde candle-grootte wordt berekend |
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| **Use stop-loss** | Uit | Een strategie-eigen stop-loss op de instap ∓ ACS% (Average Candle Size). Uit: de stop-loss van de trader |
+| **ACS factor** | 2,17 | Vermenigvuldiger voor de Average Candle Size |
+| **ACS length (candles)** | 50 | Het aantal candles waarover de gemiddelde candle-grootte wordt berekend |
 
 ### Take-profit
 
 ![VBS take-profit](scanner/images/image-strategy-vbs-takeprofit.png)
 
-| Instelling | Beschrijving |
-|---|---|
-| **Use take-profit** | Gebruik een strategie-specifieke take-profit op basis van risk-reward |
-| **Risk-reward ratio (RRR)** | De verhouding tussen het risico (stop-loss afstand) en de winst (take-profit afstand) |
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| **Use take-profit** | Uit | Eén strategie-eigen take-profit op basis van risk-reward, in plaats van het take-profit-raster van de trader |
+| **Risk-reward ratio (RRR)** | 1,0 | Take-profit = RRR × ACS% (1,0 = even ver als de stop-loss). Alleen actief als *Use take-profit* aan staat |
+
+### Candle limits
+
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| **Maximum candle size (times the average)** | 0 | Sla het signaal over als de breakcandle (high − low) meer dan N keer zo groot is als het gemiddelde van de vorige candles. 0 = geen limiet |
+| **Maximum candle volume (times the average)** | 0 | Sla het signaal over als de breakcandle meer dan N keer het gemiddelde volume heeft. 0 = geen limiet |
+| **Average over N candles** | 20 | Het aantal candles vóór de breakcandle waarover beide gemiddelden worden berekend |
+| **Entry retracement on a large candle** | 0 | Wat te doen met een te grote candle: 0 slaat het signaal over, 1,0 houdt het en legt de instap een hele candlehoogte voorbij de close (een long koopt lager, een short verkoopt hoger). Werkt alleen met entry-ordertype Limit |
+
+In Avalonia staan de candle limits onderaan de groupbox *Mean Reversion Bands*.

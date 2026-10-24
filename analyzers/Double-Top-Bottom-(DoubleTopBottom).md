@@ -2,34 +2,21 @@
 
 ## Overzicht
 
-De **DoubleTopBottom**-strategie is een experimentele placeholder voor het herkennen van klassieke double top- en double bottom-omkeerpatronen. De strategie is momenteel **niet functioneel** — de signaallogica is volledig uitgecommentarieerd en er zijn geen strategieen geregistreerd. De broncode vermeldt: "This was just a thought, there is lots of noise!!!!"
+**DoubleTopBottom bestaat niet als strategie.** Er is geen DoubleTopBottom-plugin meer in `CryptoScanner.Analyzers`, er wordt niets voor geregistreerd in `AnalyzerRegistration.cs` (ook niet in een Debug-build), en er is geen strategienaam die je in de scanner, de trader of de emulator-queue kunt kiezen. Er bestaan dus ook geen instellingen of een instellingentabblad voor.
 
-## Status
+Vroeger was er een plugin-skelet met deze naam, maar zonder geregistreerde strategieen en met de signaallogica volledig uitgecommentarieerd: het idee leverde te veel ruis op. Dat skelet is uit de code verdwenen.
 
-- Geen strategieen geregistreerd (de `Strategies`-lijst in de plugin is leeg).
-- Het enige signaalbestand (`SignalDoubleTopBottomShort.cs`) heeft de volledige `IsSignal()`-logica uitgecommentarieerd.
-- Deze strategie dient als skelet voor toekomstige experimenten.
+## Wat er nog wel is: de chart-overlay "DTB"
 
-## Beoogde aanpak
+Het herkennen van double tops en double bottoms leeft alleen nog als **experimentele chart-overlay**, zonder signalen:
 
-Het oorspronkelijke concept was om double-top- en double-bottom-patronen te detecteren, maar het hoge percentage fout-positieven ("lots of noise") heeft een werkende implementatie verhinderd.
+- De berekening staat in `CryptoScanner.Core/Trend/DoubleTopAndBottom.cs` (`CalculateDoubleTopBottom`). Ze loopt over de pivots van de ZigZag-indicator:
+  - **double top**: een reeks Low – High – Low – High waarin de tweede Low hoger ligt dan de eerste, en de bovenkant van de body (max van open/close) van de twee Highs minder dan 0,75% van elkaar ligt;
+  - **double bottom**: het spiegelbeeld, High – Low – High – Low met de tweede High lager dan de eerste, en de onderkant van de body van de twee Lows minder dan 0,75% uit elkaar.
+- In de chart is het de overlay **DTB** (groep `dtb`), standaard uit (`ZoneSession.ShowDtb = false`). De desktop-chart tekent een driehoek over de drie pivots, de web-chart het omsluitende vlak met het label DB of DT; groen voor een double bottom, oranje voor een double top.
 
-## Bestandsstructuur
-
-```
-CryptoScanner.Analyzers/DoubleTopBottom/
-├── DoubleTopBottomPlugin.cs                  # Plugin shell (no strategies registered)
-├── DoubleTopBottomSettings.cs                # Settings (base only, sound files)
-├── DoubleTopBottom.md                        # This document
-└── Signal/
-    └── SignalDoubleTopBottomShort.cs          # Entirely commented out
-```
-
-## Strategietype
-
-- **Patroonherkenning (placeholder / niet functioneel)**
-- Experimenteel (alleen DEBUG, geen actieve registratie)
+De overlay geeft geen signalen en heeft geen invloed op de scanner, de trader of de emulator.
 
 ## Registratie
 
-Niet geregistreerd. De plugin bestaat maar heeft een lege strategieenlijst.
+Niet geregistreerd. Er is geen plugin en geen strategienaam.

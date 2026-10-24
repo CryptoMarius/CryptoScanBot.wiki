@@ -2,58 +2,68 @@
 
 ## Overzicht
 
-De **CandlePatterns**-strategie vuurt signalen op klassieke candlestick-omkeerpatronen. Alle metingen zijn relatief aan de range van de candle zelf (percentage van high − low), waardoor ze schaalfvrij werken op elke munt en elk prijsniveau. Dit is een **experimentele** strategie.
+De **CandlePatterns**-strategie vuurt signalen op klassieke candlestick-omkeerpatronen. Het patroon is een instelling en geen aparte strategie: een run varieert alleen `Patterns`, zodat de patronen naast elkaar te vergelijken zijn. Alle metingen zijn relatief aan de range van de candle zelf (percentage van high − low), waardoor ze schaalvrij werken op elke munt en elk prijsniveau. Er worden geen indicatoren gebruikt.
+
+Strategienaam (scanner en emulator-queue): `candlepattern`. Er is één variant met een long- en een short-kant.
 
 ## Hoe het werkt
 
-### Fase 1: Voorafgaande beweging
+De controles lopen in deze volgorde; de eerste die faalt stopt het signaal.
 
-Er moeten minstens `PrecedingCandles` candles vóór het patroon zijn die **tegen** de signaalrichting bewegen. Een omkering heeft iets nodig om om te keren. Optioneel kan een minimumpercentage worden geëist over die candles (`PrecedingPercentage`).
+### Fase 1: Patronen geselecteerd
 
-### Fase 2: Patroonherkenning
+Is er geen enkel patroon aangevinkt, dan vuurt de strategie nooit (`ExtraText`: "no pattern selected").
 
-De huidige candle (en eventueel de voorgaande) moet een van de geselecteerde patronen vormen. Meerdere patronen werken als OR — één match is genoeg.
+### Fase 2: Zone-vereiste (optioneel)
+
+Wanneer `RequireZone` is ingesteld, vuurt het signaal alleen als de candle een open zone van dezelfde side raakt van het opgegeven type (`Dlz`, `Fvg` en/of `Smc`; meerdere is OR). `ZoneTolerancePercentage` verruimt de zone aan beide kanten. De zones moeten bestaan: is de intervallijst onder `Signal.ZonesDlz` / `ZonesFvg` / `ZonesSmc` leeg, dan zijn er geen zones en vuurt er niets (alleen DLZ valt zelf terug op 1h). Deze test staat vooraan omdat hij het meest selectief is.
+
+### Fase 3: Patroonherkenning
+
+De huidige candle (en eventueel de één of twee voorgaande) moet een van de geselecteerde patronen vormen. Meerdere patronen werken als OR; het eerste patroon in de lijst dat past, is het patroon waaronder het signaal wordt gemeld. Een onbekende patroonnaam in de instellingen geeft een harde fout in plaats van stilletjes niets.
 
 Beschikbare patronen:
 
 | Patroon | Candles | Beschrijving |
 |---|---|---|
-| **Hammer** | 1 | Kleine body bovenaan, lange onderste wick |
-| **InvertedHammer** | 1 | Kleine body onderaan, lange bovenste wick |
-| **Engulfing** | 2 | Huidige candle omsluit de vorige volledig |
-| **Harami** | 2 | Huidige candle past binnen de vorige |
-| **PiercingLine** | 2 | Opent onder de vorige close, sluit boven het middelpunt |
-| **MorningStar** | 3 | Drie-candle omkeerpatroon met een kleine middelste candle |
-| **Tweezer** | 2 | Twee candles met nagenoeg dezelfde high (short) of low (long) |
+| **Hammer** | 1 | Kleine body, lange onderste wick, (bijna) geen bovenste wick. Beide body-kleuren tellen |
+| **InvertedHammer** | 1 | Kleine body, lange bovenste wick, (bijna) geen onderste wick |
+| **Engulfing** | 2 | De body van de huidige candle omsluit de body van de vorige, tegengestelde kleur; beide bodies minstens "decisive" |
+| **Harami** | 2 | De body van de huidige candle past binnen de body van de vorige (die "decisive" moet zijn), tegengestelde kleur |
+| **PiercingLine** | 2 | Opent voorbij de vorige close en sluit voorbij het midden van de vorige body, zonder die helemaal te omsluiten (long: piercing line, short: dark cloud cover) |
+| **MorningStar** | 3 | Decisive candle, kleine middelste candle, decisive candle terug die voorbij het midden van de eerste sluit (short: evening star) |
+| **Tweezer** | 2 | Twee candles van tegengestelde kleur met (nagenoeg) dezelfde low (long) of high (short) |
 
-- **Long**: het patroon wordt bullish gelezen (bijv. hammer met lange onderste wick)
-- **Short**: het patroon wordt bearish gelezen (bijv. inverted hammer met lange bovenste wick)
+- **Long**: het patroon wordt bullish gelezen.
+- **Short**: het patroon wordt bearish gelezen. Hammer en hanging man zijn dezelfde vorm; alleen de voorafgaande beweging maakt het verschil.
 
-### Fase 3: Zone-vereiste (optioneel)
+### Fase 4: Voorafgaande beweging
 
-Wanneer `RequireZone` is ingesteld, mag het signaal alleen vurenals de candle een open zone raakt van het opgegeven type (DLZ, FVG of SMC) en dezelfde side.
+Met `PrecedingCandles` > 0 moet de koers over die candles **tegen** de signaalrichting zijn bewogen: omlaag vóór een long, omhoog vóór een short. Gemeten van de close vóór die candles tot de close van de candle vóór de laatste, zodat de omkeercandle zelf niet meetelt. De beweging moet groter dan 0 zijn en minstens `PrecedingPercentage` bedragen. Bij de twee-candle-patronen telt de eerste candle van het patroon wel mee in die beweging.
 
 ## Signaalvoorwaarden
 
 | Richting | Voorwaarde |
 |---|---|
-| **Long** | Voorafgaande candles bewegen omlaag + bullish omkeerpatroon gedetecteerd + optioneel in een demand zone |
-| **Short** | Voorafgaande candles bewegen omhoog + bearish omkeerpatroon gedetecteerd + optioneel in een supply zone |
+| **Long** | Optioneel in een demand zone + bullish omkeerpatroon + daarvoor een netto daling over `PrecedingCandles` candles |
+| **Short** | Optioneel in een supply zone + bearish omkeerpatroon + daarvoor een netto stijging over `PrecedingCandles` candles |
 
 ## Instellingen
 
 | Instelling | Standaard | Beschrijving |
 |---|---|---|
-| `Patterns` | `[Engulfing]` | Welke patronen worden herkend (OR) |
-| `PrecedingCandles` | 3 | Aantal candles van tegenbeweging vóór het patroon |
-| `PrecedingPercentage` | 0 | Minimale beweging (%) over die candles |
-| `RequireZone` | *(leeg)* | Zone-type vereisen (DLZ, FVG, SMC). Leeg = uit |
+| `Patterns` | `[Engulfing]` | Welke patronen worden herkend (OR). Leeg = geen signalen |
+| `PrecedingCandles` | 3 | Aantal candles waarover de tegenbeweging vóór het patroon wordt gemeten. 0 = uit |
+| `PrecedingPercentage` | 0 | Minimale tegenbeweging (%) over die candles. 0 = elke beweging de goede kant op telt |
+| `RequireZone` | *(leeg)* | Zone-type vereisen (`Dlz`, `Fvg`, `Smc`). Leeg = uit |
 | `ZoneTolerancePercentage` | 0 | Marge (%) rond de zone waarbinnen de candle nog telt |
-| `MaxBodyPercentage` | 30 | Maximale body als percentage van de candle-range (voor hammer/inverted hammer) |
-| `MinBodyPercentage` | 40 | Minimale body (voor engulfing, harami, etc.) |
-| `MinWickPercentage` | 60 | Minimale wick-lengte als percentage van de range |
-| `MaxOppositeWickPercentage` | 10 | Maximale tegenovergestelde wick |
-| `TweezerTolerancePercentage` | 5 | Tolerantie voor het matchen van tweezer-niveaus |
+| `Shape.MaxBodyPercentage` | 30 | Kleine body: hammer, inverted hammer en de middelste candle van een morning star |
+| `Shape.MinBodyPercentage` | 40 | Decisive body: beide candles van een engulfing, de vorige candle van een harami, de buitenste candles van een morning star |
+| `Shape.MinWickPercentage` | 60 | Minimale lengte van de lange wick bij (inverted) hammer |
+| `Shape.MaxOppositeWickPercentage` | 10 | Maximale lengte van de andere wick bij (inverted) hammer |
+| `Shape.TweezerTolerancePercentage` | 5 | Maximale afwijking tussen de twee lows/highs van een tweezer |
+
+Alle `Shape`-waarden zijn een percentage van de candle-range. De schermnamen staan op [[Strategy - CandlePatterns|Instellingen---Strategy-CandlePatterns]].
 
 ## Gebruikte indicatoren
 
@@ -69,15 +79,21 @@ Reversal / counter-trend.
 CryptoScanner.Analyzers/
 └── CandlePattern/
     ├── CandlePatternPlugin.cs
-    ├── CandlePatternSettings.cs
+    ├── CandlePatternSettings.cs              # CandlePatternStrategySettings
+    ├── Config/
+    │   ├── CandlePatternConfigView.cs
+    │   ├── StrategyCandlePatternTabView.axaml(.cs) + ViewModel
+    │   ├── StrategyCandlePatternSettingsView.axaml(.cs) + ViewModel
+    │   └── StrategyCandlePatternShapeView.axaml(.cs)
     └── Signal/
-        └── CandlePatternBase.cs
+        └── CandlePatternBase.cs              # + CandlePatternLong / CandlePatternShort
 
 CryptoScanner.Core/
 ├── Enums/CryptoCandlePattern.cs
-└── Signal/Helpers/CandlePatternHelper.cs
+├── Enums/CryptoZoneSource.cs
+└── Signal/Helpers/CandlePatternHelper.cs     # de vormen + CandlePatternSettings (Shape)
 ```
 
 ## Registratie
 
-Geregistreerd in `AnalyzerRegistration` als experimentele strategie.
+**Productie**: altijd geregistreerd in `AnalyzerRegistration.cs` (niet achter `#if DEBUG`).

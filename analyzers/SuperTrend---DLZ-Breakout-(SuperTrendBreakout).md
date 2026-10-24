@@ -1,5 +1,7 @@
 # SuperTrend + DLZ Breakout (SuperTrendBreakout)
 
+> **Experimenteel — alleen in een Debug-build beschikbaar.** De strategie wordt geregistreerd binnen `#if DEBUG` in `AnalyzerRegistration.cs`, en ook de signaalklassen, de variant in `Strategies` en de SuperTrend-velden op `CryptoData` bestaan alleen in een Debug-build. Ze heeft daarom geen aparte instellingenpagina: de instellingen staan hieronder.
+
 ## Overzicht
 
 De **SuperTrendBreakout**-strategie combineert de SuperTrend indicator (een ATR-gebaseerd trend-following instrument) met DLZ (Dominant Liquidity Zone) nabijheid om breakout-signalen met hoge overtuigingskracht te genereren. De strategie vuurt wanneer de SuperTrend van richting wisselt terwijl de prijs zich nabij een significante support/resistance zone bevindt, waardoor trendbevestiging wordt gecombineerd met structurele context.
@@ -18,6 +20,13 @@ Een **flip** vindt plaats wanneer de indicator wisselt tussen toestanden. Dit ma
 ### 2. DLZ zone-nabijheid
 
 Een SuperTrend flip alleen is niet genoeg — veel flips vinden plaats in choppy, structuurloze gebieden. De strategie vereist dat de prijs zich nabij een DLZ zone bevindt op het moment van de flip, wat bevestigt dat de omkering plaatsvindt op een betekenisvol structureel niveau.
+
+De nabijheid wordt alleen op de signaalcandle zelf getoetst, voor elk interval in de effectieve DLZ-intervallijst (de plugin vraagt DLZ-zones aan met `RequiresDlzZones`). Een zone telt als hij voor de candle begon en:
+
+- **long**: de Low van de candle komt tot hoogstens `NearZonePercentage` boven de top van een long-zone, en de Close ligt niet onder de bodem van die zone;
+- **short**: de High komt tot hoogstens `NearZonePercentage` onder de bodem van een short-zone, en de Close ligt niet boven de top.
+
+`NearZonePercentage` komt uit de DLZ-zone-instellingen (standaard 0,25%).
 
 #### Het zone-sluitingsprobleem
 
@@ -50,33 +59,35 @@ Na het vuren van een signaal wordt de positie opgegeven als de SuperTrend terugf
 
 ## Instellingen
 
-| Parameter | Standaard | Beschrijving |
+De instellingen staan op het tabblad **SUPERTRENDBREAKOUT**, in de groep **Settings**. De gedeelde blokken (intervallen, geluid en kleuren, instapvoorwaarden) staan op de gedeelde instellingenpagina's. Standaardgeluiden: `sound-signal-oversold.wav` (long) en `sound-signal-overbought.wav` (short).
+
+| Instelling | Standaard | Beschrijving |
 |-----------|---------|-------------|
-| `IncludeOpenZones` | true | Controleer actieve (open) DLZ zones op nabijheid. |
-| `IncludeClosedZones` | true | Controleer recent gesloten DLZ zones op nabijheid. Lost het zone-sluitings-timingprobleem op. |
-| `ClosedZoneMaxAgeCandles` | 10 | Maximale leeftijd (in candles op het signaalinterval) voor een gesloten zone om nog meegenomen te worden. Oudere gesloten zones worden genegeerd. |
-| `ZoneLookbackCandles` | 5 | Aantal candles om terug te kijken voor zone-nabijheid (gereserveerd voor toekomstig gebruik). |
+| `IncludeOpenZones` (Include open zones) | Aan | Tel een zone die nog open is mee bij de nabijheidscheck. |
+| `IncludeClosedZones` (Include recently closed zones) | Aan | Tel ook een zone mee die al gebroken is, zolang hij niet ouder is dan de maximale leeftijd hieronder. Lost het zone-sluitings-timingprobleem op. |
+| `ClosedZoneMaxAgeCandles` (Maximum age of a closed zone (candles)) | 10 | Hoeveel candles (van het signaalinterval) geleden een gesloten zone gebroken mag zijn om nog mee te tellen. Alleen bewerkbaar als `IncludeClosedZones` aan staat. |
+
+`ZoneLookbackCandles` is op 26-09-2026 verwijderd: niets las hem, de nabijheidscheck kijkt alleen naar de huidige candle. Een instellingenbestand dat de sleutel nog heeft wordt zonder hem ingelezen.
 
 De `NearZonePercentage` instelling uit de DLZ-configuratie wordt hergebruikt als nabijheidstolerantie — een aparte drempel is niet nodig.
 
 ## SuperTrend indicatorparameters
 
-De SuperTrend indicator is geconfigureerd in `IntervalIndicatorHub` met:
+De plugin declareert de SuperTrend in `RequiredIndicators` als `IndicatorKey.SuperTrend(10, 3.0)` (alleen in Debug); `IntervalIndicatorHub` leest precies die sleutel en zet de waarden op `CryptoData`:
 
 | Parameter | Waarde | Beschrijving |
 |-----------|-------|-------------|
 | ATR Length | 10 | Aantal candles voor de ATR-berekening |
 | Multiplier | 3.0 | ATR-vermenigvuldiger voor de bandafstand |
 
-Dit zijn de standaardwaarden. Hogere multiplier-waarden produceren minder flips (soepelere trend), lagere waarden produceren frequentere flips.
+Deze waarden zijn vast, er is geen instelling voor. Hogere multiplier-waarden produceren minder flips (soepelere trend), lagere waarden produceren frequentere flips.
 
 ## Gebruikte indicatoren
 
 | Indicator | Bron | Doel |
 |-----------|--------|---------|
-| SuperTrend (10, 3.0) | Skender.Stock.Indicators `SuperTrendHub` | Trendrichting en flip-detectie |
-| Bollinger Bands | Bestaande pipeline | Vereist door `IndicatorsOkay` (gedeelde infrastructuur) |
-| DLZ Zones | `CryptoSymbolIntervalZones.DlzZones` | Structurele support/resistance niveaus |
+| SuperTrend (10, 3.0) | Skender.Stock.Indicators `SuperTrendHub` | Trendrichting en flip-detectie (`IndicatorsOkay` vraagt alleen de SuperTrend) |
+| DLZ Zones | `Dlz.Zones` per interval (`LongOpen`/`LongClosed`/`ShortOpen`/`ShortClosed`) | Structurele support/resistance niveaus |
 
 ## Visueel voorbeeld
 
@@ -110,29 +121,33 @@ Price
 
 - **Meer signalen**: verhoog `ClosedZoneMaxAgeCandles` om zones te accepteren die verder terug zijn gesloten.
 - **Minder, kwalitatief betere signalen**: zet `IncludeClosedZones = false` om te vereisen dat de zone nog actief is op het moment van de flip.
-- **SuperTrend gevoeligheid**: de ATR multiplier (3.0) en length (10) zijn hardcoded in de indicator hub. Lagere multiplier = meer flips, hogere = minder maar significantere flips. Pas aan in `IntervalIndicatorHub.cs` indien nodig.
+- **SuperTrend gevoeligheid**: de ATR multiplier (3,0) en length (10) liggen vast in de code (de declaratie in de plugin en de sleutel in `IntervalIndicatorHub`). Lagere multiplier = meer flips, hogere = minder maar significantere flips. Aanpassen kan alleen in de code, op beide plekken.
 - **Zonekwaliteit**: de DLZ `ZoneStartApply` en `NearZonePercentage` instellingen uit de algemene DLZ-configuratie gelden hier ook.
 
 ## Bestandsstructuur
 
 ```
 CryptoScanner.Analyzers/SuperTrendBreakout/
-├── SuperTrendBreakoutPlugin.cs                        # Plugin registration
-├── SuperTrendBreakout.md                              # This document
+├── SuperTrendBreakoutPlugin.cs                        # Plugin registration (supertrendbreakout)
+├── SuperTrendBreakoutSettings.cs                      # Strategy-specific settings
+├── SuperTrendBreakout.md                              # Source documentation
+├── Config/
+│   ├── SuperTrendBreakoutConfigView.cs                # Config view composition
+│   ├── StrategySuperTrendBreakoutTabView.axaml(.cs)   # Settings tab UI
+│   ├── StrategySuperTrendBreakoutTabViewModel.cs      # Tab viewmodel
+│   ├── StrategySuperTrendBreakoutSettingsView.axaml(.cs) # Settings groupbox
+│   └── StrategySuperTrendBreakoutSettingsViewModel.cs # Settings viewmodel
 └── Signal/
     ├── SignalSuperTrendBreakoutBase.cs                 # SuperTrend flip detection, DLZ zone proximity (open + closed), GiveUp
     ├── SignalSuperTrendBreakoutLong.cs                 # Long signal: bullish flip + DLZ support zone nearby
     └── SignalSuperTrendBreakoutShort.cs                # Short signal: bearish flip + DLZ resistance zone nearby
 ```
 
-Settings class: `CryptoScanner.Core/Settings/Strategy/SuperTrendBreakoutSettings.cs`
-Enum value: `CryptoSignalStrategy.SuperTrendBreakout = 56`
-
 ## Registratie
 
-Geregistreerd als experimentele strategie achter `#if DEBUG` in `AnalyzerRegistration.cs`. Strategienaam in de UI: **supertrendbreakout**.
+Geregistreerd in `AnalyzerRegistration.cs`, **alleen in een Debug-build** (binnen `#if DEBUG`, experimenteel). Strategienaam in de UI en de emulator-queue: **`supertrendbreakout`** (long en short). Geen eigen chart-overlay.
 
 ## Afhankelijkheden
 
-- Vereist de **SuperTrend indicator** velden op `CryptoData` (`SuperTrend`, `SuperTrendUpperBand`, `SuperTrendLowerBand`), gevuld door `IntervalIndicatorHub` (alleen DEBUG builds).
+- Vereist de **SuperTrend indicator** velden op `CryptoData` (`SuperTrend`, `SuperTrendUpperBand`, `SuperTrendLowerBand`), gevuld door `IntervalIndicatorHub` (alleen Debug-builds).
 - Vereist dat **DLZ zones** actief zijn (geconfigureerd in de DLZ zone-instellingen met minstens één interval ingeschakeld).

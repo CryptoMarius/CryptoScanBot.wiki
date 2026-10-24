@@ -14,7 +14,7 @@ Elke rij is één basismunt. De checkbox links bepaalt of de scanner informatie 
 | **Min. volume** | Minimaal 24-uurs volume. Munten onder dit volume worden genegeerd. Op Binance Perpetual is 15.000.000 een gebruikelijke waarde. |
 | **Min. price** | Minimale prijs. Munten onder deze prijs worden genegeerd (0 = uit). |
 | **Amount** | Het bedrag waarmee de trader per trade instapt, in de eenheid van de basismunt. |
-| **Percentage** | Alternatief voor Amount: het percentage van de totale portfolio van die basismunt. |
+| **Percentage** | Alternatief voor Amount: het percentage van het vrije saldo van die basismunt. Wanneer asset management aanstaat, is het instapbedrag het hoogste van (Percentage × vrij saldo) en Amount. Staat asset management uit, dan geldt alleen Amount. |
 | **Color** | Kleur waarmee signalen en posities van deze basismunt geaccentueerd worden in het grid. |
 | **Symbols** | Het aantal beschikbare handelsparen binnen deze basismunt (alleen-lezen). |
 

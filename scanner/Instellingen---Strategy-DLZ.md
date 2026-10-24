@@ -4,49 +4,59 @@ Elke strategie-tab bevat drie gedeelde blokken ([[Sound and colors|Instellingen-
 
 Meer informatie over de strategie zelf staat op de [[DLZ|Dominant-Liquidity-Zones-(DLZ)]] pagina.
 
+Deze instellingen zijn tegelijk de zone-instellingen van de scanner (`Signal.ZonesDlz`): ze gelden voor alle DLZ-zones, ook voor andere strategieën die deze zones lezen. Het Intervals-blok is hier de lijst waarop de zones worden berekend (standaard 1h, korter dan 1h kan niet); laat je die leeg, dan worden er geen DLZ-zones berekend. Het signaal zelf wordt op de 1m-candle bekeken.
+
 ## Settings
 
 ![DLZ settings](scanner/images/image-strategy-dlz-settings.png)
 
-### Dominant zones
+### Zone calculation
 
-| Instelling | Beschrijving |
-|---|---|
-| **Approach warning percentage** | Bij welk percentage afstand tot de zone een waarschuwing wordt gegeven |
-| **Candles zoom** | Het aantal 1h-candles dat wordt gebruikt om de zones te berekenen |
+Dit blok staat alleen in de Blazor-schermen ([[Photino|Photino]] en [[Web|Web]]); in de Avalonia-versie is het verborgen.
+
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| **Use high/low** | Uit | De ZigZag op de wicks (high/low) in plaats van op de close |
+| **Trend type** | Primary | Welke ZigZag-trend de draaipunten levert waaruit de zones worden gemaakt |
+
+### Settings dominant zones
+
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| **Approach warning percentage (dlz.near)** | 0,25 | Afstand in % tot de zone waarop `dlz.near` waarschuwt. `dlz.near` bestaat alleen in een Debug-build |
+| **Candles zoom** (1h candles) | 125 | Aantal candles dat de grafiek toont bij "zoom op de laatste candles" (candles van het interval van de grafiek, ondanks de tekst "1h candles"). Wordt niet gebruikt voor de zoneberekening |
 
 ### Zone strength filter
 
-| Instelling | Beschrijving |
-|---|---|
-| **Near zone percentage** | Hoe dicht de prijs bij de zone moet zijn om als "nabij" te tellen |
-| **Max touches (0=off)** | Maximaal aantal keer dat de zone al geraakt mag zijn (0 = geen limiet) |
-| **Touch level** | Op welk niveau een touch wordt geregistreerd (body of wick) |
-| **Rejection lookback** | Hoeveel candles terug er gekeken wordt voor een rejection (afwijzing) van de zone |
-| **Close zones past the midpoint** | Sluit zones die al voorbij hun middelpunt zijn gepasseerd |
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| **Near zone percentage** | 0,25 | Hoe dicht (in %) de koers bij een zone moet zijn om als "nabij" te tellen, voor strategieën die de DLZ-zones van buitenaf lezen (nu alleen `SuperTrendBreakout`, Debug) |
+| **Max touches (0=off)** | 2 | Aantal bezoeken dat een zone overleeft; bij het zoveelste bezoek sluit hij. 0 = nooit opgebruikt, alleen een doorbraak sluit de zone. Zie [[Zones]] |
+| **Touch level** | Edge | Hoe diep de koers moet komen voor een bezoek telt. Edge: de wick raakt de rand. Midpoint: de wick haalt het midden |
+| **Close zones past the midpoint** | Uit | Zone sluiten zodra de koers ooit het midden heeft gehaald, ongeacht het aantal bezoeken |
 
-### Zone filter
+### Filter
 
-| Instelling | Beschrijving |
-|---|---|
-| **Filter on start of zone** | Alleen zones accepteren die binnen een bepaalde periode zijn ontstaan |
-| **Candles back** | Hoeveel candles terug de zone maximaal mag zijn begonnen |
-| **Percentage** | De minimale grootte van de zone als percentage |
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| **Filter on start of zone** | Uit | Zones graderen op hun aanloop: een zone waar de koers vlak voor het draaipunt nauwelijks bewoog is Weak en geeft geen signaal |
+| **Candles back** | 5 | Over hoeveel candles vóór het draaipunt de aanloop wordt gemeten (niet verder terug dan het vorige draaipunt) |
+| **Percentage** | 2,5 | Lag de koers in die candles hooguit dit % van de zonerand af, dan is de zone Weak |
 
 ![DLZ settings 2](scanner/images/image-strategy-dlz-settings2.png)
 
-### Unzoomed box
+### Settings unzoomed box
 
-| Instelling | Beschrijving |
-|---|---|
-| **Apply unzoomed filter** | Filter zones op hun grootte in het oorspronkelijke interval |
-| **Minimum unzoomed percentage** | Minimale zone-grootte als percentage |
-| **Maximum unzoomed percentage** | Maximale zone-grootte als percentage |
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| **Apply unzoomed filter** | Uit | Zones filteren op hun breedte op het eigen interval |
+| **Minimum unzoomed percentage** | 0 | Minimale zonebreedte in %; 0 = geen minimum |
+| **Maximum unzoomed percentage** | 0 | Maximale zonebreedte in %; 0 = geen maximum |
 
-### Zoomed box
+### Settings zoomed box
 
-| Instelling | Beschrijving |
-|---|---|
-| **Zoom in on lower intervals** | Zoom in op lagere intervallen voor nauwkeurigere zone-grenzen |
-| **Minimum zoomed percentage** | Minimale zone-grootte na het inzoomen |
-| **Maximum zoomed percentage** | Maximale zone-grootte na het inzoomen |
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| **Zoom in on lower intervals** | Aan | Een zone die breder is dan het maximum hieronder wordt op lagere intervallen (tot 1m) smaller gemaakt binnen de candle van het draaipunt |
+| **Minimum zoomed percentage** | 0,2 | Minimale zonebreedte in % na het inzoomen; smallere zones vervallen |
+| **Maximum zoomed percentage** | 0,7 | Maximale zonebreedte in % na het inzoomen, en de breedte waarboven wordt ingezoomd. Bredere zones vervallen, ook als inzoomen uit staat |

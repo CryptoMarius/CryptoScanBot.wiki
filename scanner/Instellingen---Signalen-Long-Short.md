@@ -24,6 +24,8 @@ Ieder interval van een munt heeft een bepaalde trend. Met deze instelling kun je
 
 Met het vinkje **Log trend filter** kun je traceren welke munten door dit filter worden geblokkeerd.
 
+Met het vinkje **Against the trade direction** draai je de eis om: de aangevinkte intervallen moeten dan een trend *tegen* de trade-richting hebben (bearish voor long, bullish voor short). Dit is bedoeld voor strategieën die de band kopen, zoals dbr, waar de long-winst uit instappen tijdens een dalende 1h-trend kwam.
+
 ## Barometer filter
 
 ![Barometer filter](scanner/images/image-analyze-long-barometer.png)
@@ -88,6 +90,51 @@ Voorbeelden:
 Is de markttoestand niet te berekenen (geen Bitcoin-paar, te weinig munten of te weinig
 BTC-candles), dan laat het filter het signaal door.
 
+## Entry filters
+
+De entry-filters zijn aanvullende voorwaarden die een signaal blokkeren als de markt of de munt niet aan de eisen voldoet. Ze staan op zowel het Analyzer- als het Trader-tabblad, behalve het entry-limiet dat alleen op de Trader staat.
+
+### BTC move
+
+Blokkeert een signaal als de procentuele verandering van BTC over de laatste N uren buiten de opgegeven band valt. Voorbeeld voor long: −3 tot 100 slaat longs over als BTC meer dan 3% is gedaald.
+
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| **BTC move** | uit | Zet het filter aan |
+| **Hours** | 24 | Over hoeveel uren de BTC-verandering wordt gemeten |
+| **Min / Max** | −100 / 100 | De band waarbinnen het signaal wordt doorgelaten |
+
+### Weekdays (UTC)
+
+Beperkt instappen tot geselecteerde dagen van de week (in UTC). Dagen die niet zijn aangevinkt worden overgeslagen.
+
+### Market RSI came out of the zone
+
+Laat een signaal alleen door als de markt-RSI recent uit het oversold/overbought-gebied is gekomen. Voor long: de markt-RSI was onder het niveau en staat er nu op of erboven (hersteld uit oversold, bijvoorbeeld niveau 35). Voor short: het omgekeerde (bijvoorbeeld niveau 65).
+
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| **Level** | 35 | Het RSI-niveau waar de kruising wordt gemeten |
+| **Within hours** | 12 | De kruising moet binnen dit aantal uren zijn geweest |
+
+### Coin on a higher interval
+
+Controleert de munt zelf op een hoger interval: de RSI(14) moet binnen de opgegeven band liggen, en optioneel moet de prijs boven of onder de EMA(200) van dat interval staan. In het onderzoek presteerden shorts op zwakke munten (lage RSI, onder de EMA200) beter.
+
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| **Interval** | 1h | Het hogere interval (keuze: 30m, 1h, 2h, 4h, 1d) |
+| **RSI min / max** | 0 / 100 | De RSI(14) op dat interval moet binnen deze band vallen |
+| **EMA200** | any | any = geen eis, above = prijs boven EMA200, below = prijs onder EMA200 |
+
+### Entry limit (alleen Trader)
+
+Beperkt het aantal nieuwe posities per zijde binnen een rollend uur. Signalen die tegelijk binnenkomen zijn vaak de markt die beweegt, niet de munt — een limiet voorkomt dat de trader in één klap vol zit.
+
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| **Max per hour** | 10 | Maximaal aantal nieuwe posities op deze zijde binnen een uur |
+
 ## Market trend filter
 
 ### Primary
@@ -106,7 +153,7 @@ Dezelfde werking als de primary filter, maar dan voor de secundaire trend. Hierm
 
 ## Waar deze filters gelden
 
-Alle filters op deze pagina (trend, barometer, markt-RSI, markttoestand) staan zowel op het
+Alle filters op deze pagina (trend, barometer, markt-RSI, markttoestand, entry-filters) staan zowel op het
 **Analyzer**-tabblad als op het **Trader**-tabblad, en ze werken los van elkaar:
 
 - op de Analyzer bepalen ze welke signalen er überhaupt worden gemaakt en getoond;

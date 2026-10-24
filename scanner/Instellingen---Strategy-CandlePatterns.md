@@ -10,48 +10,50 @@ Meer informatie over de strategie zelf staat op de [[CandlePatterns|Candle-Patte
 
 ### Patterns
 
-Welke candlestick-patronen actief zijn. Beschikbare patronen:
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| **Patterns** | Engulfing | Welke candlestick-patronen actief zijn. Meerdere aanvinken werkt als OR; niets aangevinkt = geen signalen |
+
+Beschikbare patronen:
 
 | Patroon | Beschrijving |
 |---|---|
-| **Hammer** | Kleine body bovenaan de candle met een lange onderste wick |
-| **InvertedHammer** | Kleine body onderaan de candle met een lange bovenste wick |
-| **Engulfing** | De body van de huidige candle omsluit de vorige candle volledig |
-| **Harami** | De body van de huidige candle valt geheel binnen de vorige candle |
-| **PiercingLine** | Een bullish candle die meer dan halverwege de vorige bearish candle sluit |
-| **MorningStar** | Driedelig patroon: grote bearish candle, kleine body, grote bullish candle |
+| **Hammer** | Kleine body met een lange onderste wick |
+| **InvertedHammer** | Kleine body met een lange bovenste wick |
+| **Engulfing** | De body van de huidige candle omsluit de body van de vorige candle volledig |
+| **Harami** | De body van de huidige candle valt geheel binnen de body van de vorige candle |
+| **PiercingLine** | De candle opent voorbij de vorige close en sluit meer dan halverwege de vorige body |
+| **MorningStar** | Driedelig patroon: grote candle, kleine body, grote candle terug de andere kant op |
 | **Tweezer** | Twee candles met (nagenoeg) dezelfde high of low |
 
 ### Preceding move
 
-| Instelling | Beschrijving |
-|---|---|
-| **Preceding candles** | Over hoeveel candles de voorafgaande beweging wordt gemeten |
-| **Preceding move %** | Het minimale percentage dat de voorafgaande beweging moet bedragen (0 = uit) |
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| **Preceding candles** | 3 | Over hoeveel candles vóór het patroon de koers tegen de trade in moet zijn bewogen. 0 = uit |
+| **Preceding move %** | 0 | Het minimale percentage van die beweging. 0 = elke beweging de goede kant op telt |
 
-De preceding move zorgt ervoor dat het patroon alleen telt na een beweging tegen de signaalrichting in — een hammer na een daling, niet na een stijging.
+De preceding move zorgt ervoor dat het patroon alleen telt na een beweging tegen de signaalrichting in: een hammer na een daling, niet na een stijging.
 
 ### Zone
 
-| Instelling | Beschrijving |
-|---|---|
-| **Require zone: DLZ** | Het patroon is alleen geldig als het binnen een DLZ zone valt |
-| **Require zone: FVG** | Het patroon is alleen geldig als het binnen een FVG zone valt |
-| **Require zone: SMC** | Het patroon is alleen geldig als het binnen een SMC zone valt |
-| **Zone tolerance %** | Hoeveel procent de prijs buiten de zone mag liggen en nog als "binnen de zone" telt |
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| **Require zone** | *(niets)* | Dlz, Fvg en/of Smc: het patroon is alleen geldig als de candle een zone van dezelfde side raakt. Niets aangevinkt = uit. De zone-intervallen onder Signal.Zones* moeten gevuld zijn, anders vuurt er niets |
+| **Zone tolerance %** | 0 | Ruimte rond de zone, als percentage. 0 = strikt tussen bodem en top |
 
 Meerdere zones tegelijk aanvinken werkt als OR: het patroon is geldig als het in minstens een van de aangevinkte zones valt.
 
-## Pattern shape
+### Pattern shape
 
 ![CandlePatterns shape](scanner/images/image-strategy-candlepattern-shape.png)
 
 De verhoudingen die een candle moet hebben om als patroon te tellen. Alle waarden zijn percentages van de totale candle-range (high minus low).
 
-| Instelling | Beschrijving | Standaard |
+| Instelling | Standaard | Beschrijving |
 |---|---|---|
-| **Small body max %** | Maximale body-grootte voor een "kleine body" (hammer, harami) | 30% |
-| **Decisive body min %** | Minimale body-grootte voor een "decisive" candle (engulfing) | 40% |
-| **Dominant wick min %** | Minimale wick-lengte voor een hammer | 60% |
-| **Opposite wick max %** | Maximale lengte van de tegenovergestelde wick bij een hammer | 10% |
-| **Tweezer tolerance %** | Maximale afwijking tussen twee high/low-niveaus om als Tweezer te tellen | 5% |
+| **Small body max %** | 30 | Maximale body voor een "kleine body": de hammer en de middelste candle van een morning star |
+| **Decisive body min %** | 40 | Minimale body voor een "decisive" candle: beide candles van een engulfing, de eerste van een harami en de buitenste van een morning star |
+| **Dominant wick min %** | 60 | Minimale lengte van de lange wick van een (inverted) hammer |
+| **Opposite wick max %** | 10 | Maximale lengte van de wick aan de andere kant van die hammer |
+| **Tweezer tolerance %** | 5 | Maximale afwijking tussen de twee lows (of highs) om als tweezer te tellen |

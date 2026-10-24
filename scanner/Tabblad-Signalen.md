@@ -54,11 +54,25 @@ De meeste kolommen zijn indicatorwaarden **zoals ze waren op het moment van het 
 | **PSar** | De Parabolic SAR. Groen als hij onder Sma20 ligt (opwaarts), rood erboven. |
 | **Lux 5m** | De Lux Multi-RSI over de 5-minuutcandles: hoeveel procent van elf RSI-lengtes tegelijk in oversold of overbought staat. Positief is overbought, negatief is oversold. |
 
+## Signaalstatistieken
+
+Elk signaal wordt na het ontstaan gevolgd: eens per minuut worden de laagste en de hoogste prijs bijgewerkt, en wordt bepaald of het signaal een take profit of de stop loss zou hebben geraakt.
+
+| Kolom | Betekenis |
+|---|---|
+| **PriceMin** | De laagste prijs (low van de 1m-candle) sinds het signaal |
+| **PriceMax** | De hoogste prijs (high van de 1m-candle) sinds het signaal |
+| **PriceMinPerc** | PriceMin als percentage van de signaalprijs (negatief = lager dan de signaalprijs) |
+| **PriceMaxPerc** | PriceMax als percentage van de signaalprijs |
+| **Status** | Waar het signaal nu staat: **run** (nog actief), **sl** (stop loss geraakt), **tp1** t/m **tp5** (het bereikste take profit niveau). De status gaat alleen vooruit: als TP1 is bereikt en de prijs daarna terugvalt, blijft de status op tp1 |
+
+De niveaus worden berekend op basis van de take profit en stop loss die de strategie of de trader-instellingen meegeven.
+
 ## Rechtermuisknopmenu
 
 Op een signaal:
-- de trading app openen op deze munt
-- de interne of externe TradingView-browser openen
+- de trading app openen op deze munt (Altrady of TradingView)
+- **Send to Altrady as trade setup** — stuurt een vooringevuld handelsformulier naar Altrady met entry, DCA-niveaus, take profit en stop loss uit de trader-instellingen. Altrady opent het formulier; niets wordt automatisch geplaatst. Werkt via de lokale WebSocket-verbinding met Altrady (poort 6850); als Altrady niet draait wordt de URL in de browser geopend
 - trendinformatie tonen
 - de regel naar het klembord kopiëren
 

@@ -17,10 +17,16 @@ Hieronder staan de strategie-specifieke instellingen per strategie:
 - [[DLZ|Instellingen---Strategy-DLZ]] — Dominant zones, zone strength, zone filter, unzoomed/zoomed box
 - [[FailedBreakout|Instellingen---Strategy-FailedBreakout]] — Break-instellingen, BB% filter, zone
 - [[FVG|Instellingen---Strategy-FVG]] — Minimum percentage, zone strength filter
+- [[FvgLadder|Instellingen---Strategy-FvgLadder]] — Munten, posities per munt, trend, instap, DCA en take profit
 - [[Jump|Instellingen---Strategy-Jump]] — Jump percentage, lookback, high/low modus
 - [[SBM|Instellingen---Strategy-SBM]] — Drie varianten (SBM1/2/3) plus MA-crossings en percentages
 - [[SMC|Instellingen---Strategy-SMC]] — Order block detector en signaal-instellingen
-- [[STOBB|Instellingen---Strategy-STOBB]] — BB% filter, RSI/SBM voorwaarden (single + multi)
-- [[StoRsi|Instellingen---Strategy-StoRsi]] — BB% filter, RSI correctie, MACD recovery (single + multi)
-- [[MAC|Instellingen---Strategy-MAC]] — Cloud, pivot-breakout, RSI/volume filter, eigen exit-signaal
-- [[VBS|Instellingen---Strategy-VBS]] — VWAP bands, eigen stop-loss (ACS) en take-profit (RRR)
+- [[SrFlip|Instellingen---Strategy-SrFlip]] — Niveaus en lijnen, bevestiging, volume, stop en take-profit
+- [[STOBB|Instellingen---Strategy-STOBB]] — BB% filter, RSI/SBM voorwaarden, aantal hogere timeframes (single + multi)
+- [[StoRsi|Instellingen---Strategy-StoRsi]] — BB% filter, RSI correctie, aantal hogere timeframes (single + multi)
+- [[MAC|Instellingen---Strategy-MAC]] — Markers, cloud, RSI-niveaus, filters, eigen exit, stop-loss en DCA
+- [[VBS|Instellingen---Strategy-VBS]] — VWAP bands, candle limits, eigen stop-loss (ACS) en take-profit (RRR)
+
+### Experimentele strategieën
+
+De strategieën die alleen in een Debug-build bestaan (zie [[Strategieën|Strategieen]]) hebben geen aparte instellingenpagina. Hun instellingen staan op de eigen strategiepagina. In een Debug-build staan ook de varianten `dlz.near` en `smc.rejection` erbij; die gebruiken de instellingen van DLZ en SMC.

@@ -26,6 +26,7 @@ Via de knop **Indicators** kun je de volgende overlays aan- en uitzetten:
 | Pivotpunten | Steun- en weerstandsniveaus |
 | Signaalmarkers | De punten waar signalen zijn ontstaan |
 | Positiemarkers | Entry- en exitpunten van posities |
+| Barometer (dashboard graph) | De barometerwaarde als lijn over de chart, hetzelfde getal dat de [[barometergrafiek|Barometer#de-grafiek]] op het dashboard toont. Welk getal wordt getekend volgt de keuze op het dashboard. Waarden die van 0 tot 100 lopen (markt-RSI, aandeel boven EMA50) worden in het oscillator-paneel naast RSI en Stochastic getekend; alle andere waarden krijgen een eigen subpaneel onder de candles |
 
 ### Indicatoren
 

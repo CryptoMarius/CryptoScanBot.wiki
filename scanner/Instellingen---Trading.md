@@ -28,6 +28,7 @@ De trading bot neemt de gemaakte signalen van de scanner en opent op basis daarv
 | **Cool down time (m)** | Minuten wachten na een instap voordat een nieuw signaal voor hetzelfde symbool wordt geaccepteerd |
 | **Signal cool down after trade (m)** | Minuten na een fill (entry, DCA, take profit of stop loss) waarin geen nieuw signaal wordt gemaakt voor dat symbool |
 | **Cool down after loss (m)** | Minuten wachten na een verlies voordat opnieuw wordt ingestapt op dat symbool. 0 = uit. Alleen echte verliezen tellen |
+| **Cool down in candles** | Aangevinkt: de cool down time en cool down after loss tellen in candles van het interval van het signaal dat wil instappen (2 is twee 15m-candles op een 15m-signaal en twee 1m-candles op een 1m-signaal). De signal cool down after trade blijft altijd in minuten |
 | **Wait after signal (candles)** | Aantal candles wachten na een signaal voordat de entry wordt geplaatst. 0 = direct instappen |
 | **Max move against the signal (%)** | Maximale beweging tegen de signaalrichting in voordat het signaal vervalt. 0 = uit |
 | **Close position after (days)** | Sluit een positie automatisch na dit aantal dagen. 0 = uit |
@@ -166,6 +167,8 @@ maar om alle munten van de basismunt samen.
 - **Close when the market moved … % against** — het vinkje zet het aan; het getal is hoeveel
   procent de markt tegen de positie in mag bewegen voordat hij wordt gesloten. Standaard 3%. Lager
   sluit eerder.
+- **Watch BTC instead of all coins** — de exit kijkt dan naar de beweging van BTC sinds de instap
+  in plaats van het gemiddelde van alle munten.
 
 Hoe het werkt:
 
