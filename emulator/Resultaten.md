@@ -60,9 +60,11 @@ De sorteervoorkeur wordt onthouden tussen sessies.
 Boven het grid staat een filterveld waarmee je runs kunt filteren. Elk woord is een voorwaarde; alle voorwaarden moeten kloppen.
 
 - **Tekst** (gewone woorden): het label van de run moet elk woord bevatten, in willekeurige volgorde, hoofdletterongevoelig. Voorbeeld: `mac open 1d` toont alleen runs waarvan het label alle drie de woorden bevat.
-- **Getallen** (met een operator): een woord met `>`, `<`, `>=`, `<=`, `=` of `!=` wordt als numerieke voorwaarde gelezen. Voorbeeld: `return>5 dd<20` toont runs met een return boven 5% en een drawdown onder 20%.
+- **Getallen** (met een operator): een woord met `>`, `<`, `>=`, `<=`, `=` of `!=` wordt als numerieke voorwaarde gelezen. Voorbeeld: `return%>5 drawdown%<20` toont runs met een return boven 5% en een drawdown onder 20%.
+- **Veldnamen**: de naam van een veld is de kolomkop zonder spaties en zonder punt, hoofdletters maken niet uit. *Recovery factor* wordt `recoveryfactor`, *Total PnL* wordt `totalpnl`, *Peak cap.* wordt `peakcap`, *Win %* wordt `win%`. De duurkolommen (`avgdur`, `mindur`, `maxdur`) filter je in dagen.
+- **counts**: de enige naam zonder kolom. `counts=1` laat alleen de runs zien waarvan de recovery factor meetelt (niet grijs): minstens 30 gesloten trades en nog winst zonder de tien beste trades. Voorbeeld: `dbr counts=1 recoveryfactor>2 totalpnl>0`.
 
-Beschikbare veldnamen: `id`, `return` / `return%`, `dd` / `drawdown` / `drawdown%`, `profit`, `profit%`, `unrealized`, `total`, `totallong`, `totalshort`, `win` / `win%`, `peak%`, `peakcap`, `invested`, `signals`, `pos`, `open`, `won`, `lost`, `long`, `short`.
+Beschikbare veldnamen: `id`, `signals`, `pos`, `open`, `won`, `lost`, `timeout`, `win%`, `profit`, `unrealizedpnl`, `totalpnl`, `totalpnllong`, `totalpnlshort`, `profit%`, `invested`, `peakcap`, `peakpos`, `peak%`, `drawdown%`, `startcap`, `endcap`, `return%`, `recoveryfactor`, `counts`, `withoutbest10`, `exposure%`, `rar%`, `profitlong`, `profitshort`, `bestcase`, `worstcase`, `avgdur`, `mindur`, `maxdur`. Een onbekende naam meldt de statusbalk onder het grid.
 
 De statusbalk onder het grid toont hoeveel runs er door het filter komen.
 

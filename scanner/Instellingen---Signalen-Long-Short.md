@@ -96,13 +96,40 @@ De entry-filters zijn aanvullende voorwaarden die een signaal blokkeren als de m
 
 ### BTC move
 
-Blokkeert een signaal als de procentuele verandering van BTC over de laatste N uren buiten de opgegeven band valt. Voorbeeld voor long: −3 tot 100 slaat longs over als BTC meer dan 3% is gedaald.
+Met dit filter stap je alleen in als Bitcoin de afgelopen uren een beweging heeft gemaakt die jij goed vindt.
 
-| Instelling | Standaard | Beschrijving |
+Waarom: als BTC hard zakt, gaan bijna alle munten mee omlaag. Een long die je dan opent, staat vaak meteen in het verlies. Je kunt die momenten dus overslaan. Of je doet juist het omgekeerde: je wacht tot BTC eerst wat gezakt is en koopt dan de dip.
+
+Je stelt drie dingen in:
+
+| Instelling | Standaard | Wat het betekent |
 |---|---|---|
 | **BTC move** | uit | Zet het filter aan |
-| **Hours** | 24 | Over hoeveel uren de BTC-verandering wordt gemeten |
-| **Min / Max** | −100 / 100 | De band waarbinnen het signaal wordt doorgelaten |
+| **last … hours** | 24 | Hoeveel uur je terugkijkt |
+| **between … % and … %** | −100 / 100 | Tussen welke twee waarden de BTC-beweging over die uren moet liggen. −100 betekent geen ondergrens, 100 geen bovengrens. |
+
+Voorbeelden voor long:
+
+| Instelling | Wat er gebeurt |
+|---|---|
+| 24 uur, tussen −3% en 100% | Geen nieuwe long als BTC de afgelopen 24 uur meer dan 3% is gedaald. Een stijging mag onbeperkt. |
+| 4 uur, tussen −100% en −1% | Alleen een long als BTC de afgelopen 4 uur minstens 1% is gedaald (de dip kopen). |
+| 24 uur, tussen −100% en 100% | Doet in de praktijk niets: elke beweging valt erbinnen. |
+
+**Analyzer of Trader.** Het filter staat op beide tabbladen en werkt op een ander moment:
+
+- Op het **Analyzer**-tabblad wordt het signaal zelf afgekeurd als BTC niet goed staat. Er komt dan geen positie van.
+- Op het **Trader**-tabblad blijft het signaal gewoon staan, maar de trader opent er geen positie op als BTC op het moment van instappen niet goed staat.
+
+Gebruik je het alleen om te bepalen wanneer de trader instapt, dan is het Trader-tabblad genoeg.
+
+**Technische toelichting** (voor wie het wil weten):
+
+- Gemeten wordt de BTC van dezelfde basismunt, dus BTCUSDT bij USDT en BTCUSDC bij USDC.
+- De verandering is de slotkoers van de laatste 1m-candle tegenover de slotkoers van de 1h-candle die het opgegeven aantal hele uren eerder ligt.
+- De Analyzer meet bij het sluiten van de signaalcandle, de Trader op het moment van instappen.
+- Zijn de BTC-candles (nog) niet bekend, dan wordt het signaal niet tegengehouden.
+- De volgorde van de twee waarden maakt niet uit. Bij 0 uur staat het filter uit.
 
 ### Weekdays (UTC)
 
