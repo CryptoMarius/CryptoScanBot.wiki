@@ -33,6 +33,7 @@
     - [[STOBB|Instellingen---Strategy-STOBB]]
     - [[StoRsi|Instellingen---Strategy-StoRsi]]
     - [[MAC|Instellingen---Strategy-MAC]]
+    - [[PsarCross|Instellingen---Strategy-PsarCross]]
     - [[VBS|Instellingen---Strategy-VBS]]
   - [[Analyzer|Instellingen---Analyzer]]
     - [[Long / Short|Instellingen---Signalen-Long-Short]]
@@ -93,6 +94,7 @@
   - [[STOBB|Stochastic-+-Bollinger-Bands-(STOBB)]]
   - [[StoRsi|Stochastic-+-RSI-(StoRsi)]]
   - [[MAC|Moving-Average-Cloud-(MAC)]]
+  - [[PsarCross|Parabolic-SAR-Cross-(PsarCross)]]
   - [[VBS|VWAP-Band-Strategy-(VBS)]]
 - **Experimenteel**
   - [[AtrRb|ATR-Range-Breakout-(AtrRb)]]

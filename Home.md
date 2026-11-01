@@ -37,6 +37,7 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
     - [[STOBB|Instellingen---Strategy-STOBB]] — BB% filter, RSI/SBM voorwaarden, aantal hogere timeframes (single + multi)
     - [[StoRsi|Instellingen---Strategy-StoRsi]] — BB% filter, RSI correctie, aantal hogere timeframes (single + multi)
     - [[MAC|Instellingen---Strategy-MAC]] — Markers, cloud, RSI-niveaus, filters, eigen exit, stop-loss en DCA
+    - [[PsarCross|Instellingen---Strategy-PsarCross]] — Bevestiging, afstand, volume en exit op de terugdraai
     - [[VBS|Instellingen---Strategy-VBS]] — VWAP bands, eigen stop-loss (ACS) en take-profit (RRR)
   - [[Analyzer|Instellingen---Analyzer]] — Signaalfilters (24h change, volume, flat candles)
     - [[Long / Short|Instellingen---Signalen-Long-Short]] — Long/short configuratie, trend-, barometer-, markt-RSI-, markttoestand- en entry-filters
@@ -100,6 +101,7 @@ De gedeelde sluitregels voor zone-strategieën staan apart: [[Zones (sluitregels
   - [[STOBB|Stochastic-+-Bollinger-Bands-(STOBB)]] — Stochastic oscillator met BB (single + multi-timeframe)
   - [[StoRsi|Stochastic-+-RSI-(StoRsi)]] — Dual Stochastic + RSI momentum signalen (single + multi-timeframe)
   - [[MAC|Moving-Average-Cloud-(MAC)]] — Trend-cloud met vier entry-markers, eigen exit en stop-loss
+  - [[PsarCross|Parabolic-SAR-Cross-(PsarCross)]] — Parabolic SAR draait om, met eigen exit; best in een versnellende trend en op hogere intervallen
   - [[VBS|VWAP-Band-Strategy-(VBS)]] — Volume-gewogen VWAP band mean-reversion signalen
 - **Experimenteel** (alleen in Debug-builds)
   - [[AtrRb|ATR-Range-Breakout-(AtrRb)]] — ATR-based mean-reversion band signalen

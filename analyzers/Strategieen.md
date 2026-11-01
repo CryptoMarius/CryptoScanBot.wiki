@@ -280,6 +280,27 @@ Optionele filters: RSI, volume, trage-lijnhelling, cloudbreedte. MAC heeft een e
 
 ---
 
+## Parabolic SAR Cross (PsarCross)
+
+Trend-following strategie op de Parabolic SAR. Long wanneer de PSAR onder de prijs sluit nadat hij erboven stond, short andersom; de positie sluit wanneer de PSAR terugdraait. Strategienaam: `psarcross`. Details: [[PsarCross|Parabolic-SAR-Cross-(PsarCross)]].
+
+**Wanneer:** de PSAR werkt het best in een parabolische markt, een duidelijke trend die versnelt, en beter op de hogere intervallen (4h, 8h, 1d). In een zijwaartse markt draait hij om de paar candles om, elke keer een klein verlies.
+
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| `ConfirmationCandles` | 0 | Candles dat de PSAR na de omslag aan de nieuwe kant moet blijven |
+| `MinimumDistancePercentage` | 0 | Minimale afstand PSAR-close (%) (0 = uit) |
+| `RelativeVolumeMinimum` | 0 | Recent volume als veelvoud van het gebruikelijke (0 = uit) |
+| `RelativeVolumeCandles` / `RelativeVolumeAverageCandles` | 3 / 20 | Recent venster en basislijn voor het volume |
+| `ExitOnFlipBack` | aan | Eigen exit op de terugdraai |
+| `ExitConfirmationCandles` | 0 | Candles dat de PSAR tegen de positie moet staan voor de exit |
+
+**Indicatoren:** Parabolic SAR (0,02 / 0,2). **Type:** trend-following.
+
+> **Nog niet gemeten in de emulator.**
+
+---
+
 ## VWAP Band Strategy (VBS)
 
 Mean-reversion bandstrategie gebaseerd op volume-gewogen banden. Gebruikt een VWMA van HLC3 als basis en een volume-gewogen standaarddeviatie voor de envelop. Prijsniveaus met hoger volume krijgen meer gewicht.

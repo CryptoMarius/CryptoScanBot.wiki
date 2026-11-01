@@ -25,6 +25,7 @@ Hieronder staan de strategie-specifieke instellingen per strategie:
 - [[STOBB|Instellingen---Strategy-STOBB]] — BB% filter, RSI/SBM voorwaarden, aantal hogere timeframes (single + multi)
 - [[StoRsi|Instellingen---Strategy-StoRsi]] — BB% filter, RSI correctie, aantal hogere timeframes (single + multi)
 - [[MAC|Instellingen---Strategy-MAC]] — Markers, cloud, RSI-niveaus, filters, eigen exit, stop-loss en DCA
+- [[PsarCross|Instellingen---Strategy-PsarCross]] — Bevestiging, afstand, volume en exit op de terugdraai
 - [[VBS|Instellingen---Strategy-VBS]] — VWAP bands, candle limits, eigen stop-loss (ACS) en take-profit (RRR)
 
 ### Experimentele strategieën
