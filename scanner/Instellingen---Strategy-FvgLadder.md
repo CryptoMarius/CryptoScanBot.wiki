@@ -45,5 +45,5 @@ Meer informatie over de strategie zelf staat op de [[FvgLadder|FVG-Ladder-(FvgLa
 
 - **Inleg:** de instap per positie komt uit de trader-instellingen (bedrag of percentage).
 - **Trailing take profit:** `TakeProfitTrailPercentage` van de trader.
-- **Gaps:** de FVG-zones van de scanner (FVG-configuratie): intervallen 1h en 4h, minimum, kleuren, MaxTouches.
+- **Gaps:** de FVG-zones van de scanner (FVG-configuratie): intervallen 1h en 4h, minimum, MaxTouches.
 - **Stop-loss:** bestaat niet voor deze strategie.

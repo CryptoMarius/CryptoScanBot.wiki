@@ -37,7 +37,7 @@ Verborgen kolommen (aan te zetten via "Adjust columns..." in het rechtermuisknop
 | Kolom | Beschrijving |
 |-------|-------------|
 | Finished | Eindtijd van de run |
-| Start cap. | Startkapitaal (alleen gevuld als asset management aanstond) |
+| Start cap. | Startkapitaal van de run, uit de Default-kolom van Paper assets |
 | End cap. | Eindkapitaal |
 | Profit long | Winst uit alleen de long posities |
 | Profit short | Winst uit alleen de short posities |

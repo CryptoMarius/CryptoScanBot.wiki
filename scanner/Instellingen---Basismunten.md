@@ -8,6 +8,8 @@ Op dit tabblad configureer je per basismunt (quote coin) de filters en trading-p
 
 Elke rij is één basismunt. De checkbox links bepaalt of de scanner informatie ophaalt en signalen genereert voor die basismunt. Voorbeeld: je haalt informatie op voor BTC, USDC en USDT maar laat alleen signalen maken voor USDT.
 
+> Deze lijst en de producten eronder worden **per exchange** bewaard. Wissel je van exchange en later weer terug, dan staan je munten en producten er weer precies zo. Zie [[Instellingen - Exchange|Instellingen---Algemeen]].
+
 | Kolom | Betekenis |
 |---|---|
 | **Symbol** | De naam van de basismunt (BTC, USDT, USDC, etc.) |

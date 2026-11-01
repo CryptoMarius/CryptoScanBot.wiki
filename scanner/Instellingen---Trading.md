@@ -56,7 +56,19 @@ Het staat per munt omdat een bedrag voor alle munten tegelijk niet kan kloppen: 
 
 De lijst wordt uitgedeeld bij een lege database (een nieuwe datamap) en bij elke reset: Tools - Paper assets, en aan het begin van elke emulator-run. Een bestaand saldo wordt nooit aangevuld, want dat is het resultaat van eerder handelen; opnieuw beginnen gaat via de reset.
 
-Is de lijst leeg, dan deelt de scanner niets uit en begint het papieren account op nul — het logtabblad meldt dat. De emulator valt in dat geval terug op het startkapitaal van de run zelf. Is de lijst wel gevuld, dan overrulet die ook dat startkapitaal.
+Is de lijst leeg, dan deelt de scanner niets uit en begint het papieren account op nul — het logtabblad meldt dat. De emulator deelt in dat geval 10.000 per verhandelde basismunt uit.
+
+Sinds 26-10-2026 is deze lijst het **enige** startkapitaal van een emulator-run; het losse veld "Start capital" bestaat niet meer. Zie [[Emulator - Instellingen|Instellingen]].
+
+### De referentiemunt
+
+Alle saldi worden omgerekend naar één munt, zodat de kapitaallijn ze bij elkaar kan optellen. Welke munt dat is, bepaalt de scanner zelf per exchange:
+
+1. de munt die de beurs zelf als hoofdmunt opgeeft, mits je die ook echt verhandelt;
+2. anders USDT, als je die verhandelt;
+3. anders de munt waarin je de meeste symbolen hebt staan.
+
+Dat is nodig omdat elke prijs uit het paar "munt + referentiemunt" komt. Stond de referentiemunt vast op USDT, dan vond de scanner op een markt zonder USDT-paar helemaal geen prijs en werd alles nul. Op HyperLiquid Perpetual (alleen USDC), Coinbase Spot (USD), Kraken Perpetual (USD) en Bitvavo Spot (EUR) stond de kapitaallijn daardoor op nul. Elke momentopname bewaart zijn eigen referentiemunt, zodat oude regels leesbaar blijven als die keuze verandert.
 
 ## Entry
 

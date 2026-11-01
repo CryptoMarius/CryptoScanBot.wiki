@@ -8,13 +8,15 @@ De instellingen voor het genereren van long en short signalen zijn gesplitst, wa
 
 ![Strategies selectie](scanner/images/image-analyze-long-strategies.png)
 
-Hier selecteer je welke strategieen actief zijn voor deze zijde. Alleen aangevinkte strategieen genereren signalen. Via het dropdown-menu bovenaan kun je snel alles aan- of uitzetten.
+Hier selecteer je welke strategieen actief zijn voor deze zijde. Alleen gekozen strategieen genereren signalen. Via het dropdown-menu op de rand van het blok kun je snel alles aan- of uitzetten.
+
+De gekozen strategieen staan als **chips** in een vakje. Klik op het vakje om de lijst open te klappen; de **x** op een chip haalt die strategie er weer af.
 
 ## Intervals
 
 ![Intervals selectie](scanner/images/image-analyze-long-intervals.png)
 
-Selecteer op welke intervallen je signalen wilt ontvangen. Dezelfde indeling als bij de strategie-intervallen: Minutes, Hours en Days/Weeks. Via het dropdown-menu zijn er snelkeuzes (select all, select none, copy from andere zijde).
+Selecteer op welke intervallen je signalen wilt ontvangen. Dezelfde indeling en bediening als bij de [[strategie-intervallen|Instellingen---Intervals]]: de gekozen intervallen staan als chips in een vakje, een klik klapt de drie kolommen Minutes, Hours en Days/Weeks open. Via het dropdown-menu zijn er snelkeuzes (select all, select none, copy from andere zijde).
 
 ## Trend interval filter
 

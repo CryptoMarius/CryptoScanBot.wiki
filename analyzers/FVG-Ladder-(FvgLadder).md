@@ -30,7 +30,7 @@ Dit is een **productie**strategie, maar alleen voor **paper trading en de emulat
 ## Regels in detail
 
 ### Gaps
-De FVG-zones van de scanner op **1h en 4h**, zoals de FVG-configuratie ze berekent (vorm, kleuren, MaxTouches). Wanneer een gap vervalt, bepalen de gedeelde sluitregels ([[Zones|Zones]]). De scanner moet daarom FVG-zones berekenen op 1h en 4h, met een minimum op of onder *Minimum gap %*.
+De FVG-zones van de scanner op **1h en 4h**, zoals de FVG-configuratie ze berekent (vorm, MaxTouches). Wanneer een gap vervalt, bepalen de gedeelde sluitregels ([[Zones|Zones]]). De scanner moet daarom FVG-zones berekenen op 1h en 4h, met een minimum op of onder *Minimum gap %*.
 
 ### DCA
 Met *Use DCA* aan: *Number of DCA's* (2), elk minstens *DCA step %* (1,5%) onder de vorige aankoop. Ligt er een gap-top tussen die stap en *DCA on a gap up to %* (3%), dan komt de DCA op die top. De grootte wordt *DCA size factor* (2) keer de vorige: 100 / 200 / 400%.

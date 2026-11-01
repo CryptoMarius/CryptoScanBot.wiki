@@ -23,6 +23,14 @@ De applicatie kan worden opgestart door het bestand CryptoScanBot.exe op te star
 
 De tip hierbij is om het bestand op te starten welke een icoontje heeft.
 
+## De eerste keer: kies een exchange
+
+Bij een lege datamap vraagt de scanner eerst op welke exchange je wilt scannen. Je krijgt een venster met de kop "Welcome to CryptoScanBot" en een lijst met alle bekende exchanges; kies er een en klik op **Start** (dubbelklikken op een regel kan ook). Met **Exit** sluit je af zonder iets te bewaren, zodat de vraag de volgende keer opnieuw komt.
+
+De keuze bepaalt zowel de exchange die gescand wordt als de exchange waarop de trading-app opent. Je kunt hem later wijzigen bij [[Instellingen - Exchange|Instellingen---Algemeen]].
+
+Start je met de parameter `-e <exchange>`, dan wordt er niets gevraagd. Zie [[Opstartparameters]].
+
 ## Virusscanners
 
 De uitleg over virusscanners, Windows Defender SmartScreen en quarantaine-problemen staat op een eigen pagina: [[Virusscanners|Installatie-Virusscanners]].

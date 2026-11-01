@@ -37,7 +37,7 @@ Een typische emulator-sessie ziet er als volgt uit:
 2. **Symbols ophalen** — Haal de symboollijst op van de exchange
 3. **Candles ophalen** — Download historische candles voor de gewenste symbolen en periode
 4. **Instellingen configureren** — Stel strategieën, intervallen en trading-regels in
-5. **Run parameters instellen** — Kies symbolen, periode, label, startkapitaal en asset management
+5. **Run parameters instellen** — Kies symbolen, periode, label, start assets en asset management
 6. **Run starten** — Enkele run, algoritme-sweep of queue folder
 7. **Resultaten analyseren** — Bekijk winst, winrate, posities en signalen
 

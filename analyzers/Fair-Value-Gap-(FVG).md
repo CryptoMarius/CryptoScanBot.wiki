@@ -16,8 +16,7 @@ FVG-zones worden door `ZoneFvg` gezocht op elke afgesloten candle van een zone-i
 - **Bullish FVG** (demand, Long): candle[2].High < candle[0].Low, en de middelste candle sluit boven candle[2].High. De zone loopt van candle[2].High (Bottom) tot candle[0].Low (Top).
 - **Bearish FVG** (supply, Short): candle[2].Low > candle[0].High, en de middelste candle sluit onder candle[2].Low. De zone loopt van candle[0].High (Bottom) tot candle[2].Low (Top).
 
-Twee extra eisen:
-- **Kleur**: standaard moeten alle drie de candles de kleur van de zone hebben (drie groene voor een long, drie rode voor een short), de "sterke" FVG. Met `AllowMixedColours` aan maakt de kleur niet uit (rood, rood, groen mag ook), alleen de gap telt.
+De kleur van de drie candles maakt niet uit (rood, rood, groen mag ook), alleen de gap telt. Extra eis:
 - **Breedte**: de gap, (Top − Bottom) / Bottom × 100, moet groter zijn dan `MinimumPercentage`.
 
 Een zone geldt vanaf de candle ná de derde candle. Elke zone heeft Top/Bottom-grenzen, een Side (Long/Short), een TouchCount (aantal bezoeken tot nu toe), en wordt bijgehouden in de open/gesloten-zonelijsten. Direct na het zoeken past `ZoneFvg` de zojuist afgesloten candle toe op alle open zones (de sluitregels uit [[Zones]]).
@@ -57,10 +56,11 @@ Het scherm staat op [[Strategy - FVG|Instellingen---Strategy-FVG]].
 |-----------|---------|-------------|
 | `IntervalList` | ["1h", "4h", "1d"] | Intervallen waarop de FVG-zones worden berekend en bewaakt (gedeeld Intervals-blok). Korter dan 1h kan niet (`MinimumInterval` = 1h) |
 | `MinimumPercentage` | 0.25 | Minimale FVG-zonebreedte in procenten (Minimum percentage) |
-| `AllowMixedColours` | false | Uit: alleen drie candles in de kleur van de zone maken een gap. Aan: elke kleurcombinatie, alleen de gap telt (Allow mixed candle colours) |
 | `MaxTouches` | 2 | Aantal bezoeken dat een zone overleeft; daarna sluit hij. 0 = nooit opgebruikt, alleen een doorbraak sluit de zone. Zie [[Zones]] (Max touches (0=off)) |
 | `TouchLevel` | Edge | Hoe diep de koers moet komen voor een bezoek telt: Edge (wick raakt de rand) of Midpoint (wick haalt het midden) (Touch level) |
 | `CloseZonesPastMidpoint` | false | Zone sluiten zodra de koers ooit het midden heeft gehaald, ongeacht het aantal bezoeken (heette `DisqualifyOnMitigation`) (Close zones past the midpoint) |
+
+Verwijderd op 31-10-2026: `AllowMixedColours`; de kleur van de candles telt sindsdien nooit meer mee.
 
 Verwijderd op 26-09-2026: `NearZonePercentage` (de gecombineerde Stobb/StoRsi+FVG-signalen die hem lazen bestaan niet meer) en `RejectionLookback` (een `fvg.rejection` heeft nooit bestaan). Een oud instellingenbestand met die sleutels wordt zonder ze ingelezen.
 
@@ -69,7 +69,7 @@ Verwijderd op 26-09-2026: `NearZonePercentage` (de gecombineerde Stobb/StoRsi+FV
 De instellingen van deze strategie zijn de zone-instellingen van de scanner: het tabblad FVG bewerkt `Signal.ZonesFvg` in het instellingenbestand (in de emulator-queue heten ze ook zo: `ZonesFvg` + property). Er is dus geen aparte set voor "de zones" en "de strategie":
 
 - De interval-lijst van het tabblad is de lijst waarop de FVG-zones worden berekend. Een lege lijst betekent hier niet "de intervallen van long/short": dan worden er geen FVG-zones berekend en geeft `fvg` niets.
-- Andere strategieën die FVG-zones lezen gebruiken dezelfde zones, intervallen, `MinimumPercentage`, kleur-eis en sluitregels: **Require zone** bij `candlepattern` en `failedbreakout`, en [[FvgLadder|FVG-Ladder-(FvgLadder)]] (die heeft 1h en 4h in deze lijst nodig, en een `MinimumPercentage` op of onder zijn eigen minimum).
+- Andere strategieën die FVG-zones lezen gebruiken dezelfde zones, intervallen, `MinimumPercentage` en sluitregels: **Require zone** bij `candlepattern` en `failedbreakout`, en [[FvgLadder|FVG-Ladder-(FvgLadder)]] (die heeft 1h en 4h in deze lijst nodig, en een `MinimumPercentage` op of onder zijn eigen minimum).
 - De zones worden alleen berekend als een ingeschakelde strategie ze leest (`fvg` zelf, een strategie met `fvg` in **Require zone**, of `fvgladder`). Is er een interval-lijst ingevuld zonder lezer, dan meldt de scanner dat in de log en slaat hij de berekening over.
 
 ## Gebruikte indicatoren

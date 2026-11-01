@@ -55,11 +55,11 @@ Elk veld is optioneel. Wat je niet opgeeft, blijft op de waarde uit de scanner-i
 | `Algorithm` | Beperk tot een specifiek algoritme (leeg = alle geselecteerde) |
 | `BaseInterval` | Overschrijf het basisinterval ("1m", "5m", "15m") |
 | `FromDate` / `ToDate` | Overschrijf de replayperiode per entry |
-| `StartCapital` | Overschrijf het startkapitaal |
-| `UseAssetManagement` | Papiersaldo begrenst de run (true/false) |
 | `CalculateBarometer` | Barometerbrekening aan/uit |
 | `ExcludeSymbols` | Lijst van symbolen die je wilt uitsluiten |
 | `Force` | Duplicaatcontrole overslaan (zie hierboven) |
+
+> `StartCapital`, `UseAssetManagement` en `SerialTradeHalf` worden als los veld **geweigerd** — de run start dan niet en de melding legt uit waar ze nu horen. Het kapitaal gaat sinds 26-10-2026 via `TradingOverrides` (zie hieronder).
 
 **Trading:**
 
@@ -69,6 +69,16 @@ Elk veld is optioneel. Wat je niet opgeeft, blijft op de waarde uit de scanner-i
 | `TpList` | Take profit niveaus: lijst van `{"Factor": ..., "Percentage": ...}` |
 | `DcaList` | DCA ladder: lijst van `{"Factor": ..., "Percentage": ...}` |
 | `Trading` | Genest object met `StopLossPercentage`, `TpList` en `DcaList` (heeft voorrang op de losse velden) |
+| `TradingOverrides` | Genest object voor de overige trader-instellingen, waaronder het startkapitaal en asset management |
+
+Het startkapitaal en asset management zetten via `TradingOverrides`:
+
+```json
+"TradingOverrides": {
+  "PaperAssetDefaults": [ { "Name": "USDT", "Total": 100000 } ],
+  "UseAssetManagement": true
+}
+```
 
 **Signalen en zijden:**
 

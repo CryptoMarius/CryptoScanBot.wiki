@@ -15,7 +15,6 @@ Deze instellingen zijn tegelijk de zone-instellingen van de scanner (`Signal.Zon
 | Instelling | Standaard | Beschrijving |
 |---|---|---|
 | **Minimum percentage** | 0,25 | De minimale breedte van de gap als percentage van de prijs; smallere gaps worden geen zone |
-| **Allow mixed candle colours** | Uit | Uit: alleen drie candles in de kleur van de zone maken een gap (drie groene voor een long, drie rode voor een short). Aan: de kleuren maken niet uit, alleen de gap tussen de eerste en de derde candle telt |
 
 ### Zone strength filter
 

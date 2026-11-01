@@ -119,13 +119,12 @@ Strategienaam: `srflip`. Geen zone-strategie: draait op de intervallen van het I
 
 Detecteert prijsinteractie met fair value gaps — ongevulde prijsgaten geïdentificeerd via de ICT-methodologie. Zones worden vooraf berekend door het klassieke drie-candle-gappatroon.
 
-**Werking:** een bullish FVG ontstaat als candle[2].High < candle[0].Low en de middelste candle voorbij de rand sluit; bearish omgekeerd. Standaard moeten de drie candles de kleur van de zone hebben (`AllowMixedColours` laat elke mix toe). Het signaal (`fvg`, op de 1m-candle) alarmeert als de wick een open zone raakt. Het sluit zelf geen zones — zie [[Zones|Zones]]. Details: [[FVG|Fair-Value-Gap-(FVG)]].
+**Werking:** een bullish FVG ontstaat als candle[2].High < candle[0].Low en de middelste candle voorbij de rand sluit; bearish omgekeerd. De kleur van de drie candles maakt niet uit, alleen de gap telt. Het signaal (`fvg`, op de 1m-candle) alarmeert als de wick een open zone raakt. Het sluit zelf geen zones — zie [[Zones|Zones]]. Details: [[FVG|Fair-Value-Gap-(FVG)]].
 
 | Instelling | Standaard | Beschrijving |
 |---|---|---|
 | `IntervalList` | ["1h", "4h", "1d"] | Timeframes waarop zones berekend worden |
 | `MinimumPercentage` | 0.25 | Minimale FVG-zonebreedte (%) |
-| `AllowMixedColours` | false | Elke kleurmix van de drie candles toestaan |
 | `MaxTouches` | 2 | Bezoeken dat een zone overleeft |
 | `TouchLevel` | Edge | Edge of Midpoint |
 | `CloseZonesPastMidpoint` | false | Zone sluiten zodra de koers voorbij het midden komt |
