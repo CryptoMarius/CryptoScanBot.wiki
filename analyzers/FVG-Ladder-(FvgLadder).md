@@ -18,7 +18,7 @@ Dit is een **productie**strategie, maar alleen voor **paper trading en de emulat
 
 1. **Munt:** alleen de munten in *Coins* (standaard `BTC`; er wordt naar de basismunt gekeken, dus `BTC` geldt voor BTCUSDT, BTC-EUR en BTCUSDT.PERP; leeg = elke munt).
 2. **Wachtende order:** blijft staan tot hij vult. Hij wordt alleen ingetrokken als de munt uit de lijst is, de trend wegvalt, of het doel verandert (de gap is niet meer geldig, een hogere gap wordt het doel, of er mag geen nieuwe positie meer bij). Een ingetrokken order is een positie met status **Timeout** waarop niets gekocht is.
-3. **Trend:** alleen voor een nieuwe positie, niet voor DCA's. Standaard: de laatste dagslot boven de EMA200 (1D). Met *Use Kalman filter*: het Kalman-filter op het eigen interval van de strategie (Intervals, standaard 1h) wijst omhoog. Een omslag staat eenmalig in het log.
+3. **Trend:** alleen voor een nieuwe positie, niet voor DCA's. De laatste dagslot ligt boven de EMA200 (1D). Een omslag staat eenmalig in het log.
 4. **Mag er een positie bij?**
    - Niet als er al *Max positions per coin* open staan.
    - Geen open positie: ja.
@@ -37,9 +37,6 @@ Met *Use DCA* aan: *Number of DCA's* (2), elk minstens *DCA step %* (1,5%) onder
 
 ### Take profit
 Altijd *Take profit %* (1%) boven de break-even van de hele positie, **inclusief fees**. Na elke DCA schuift de take profit mee. Een trailing take profit kan via `TakeProfitTrailPercentage` van de trader: vanaf de take profit volgt de stop de hoogste koers op dat percentage.
-
-### Kalman-filter
-Het gangbare model met constante snelheid op de logaritme van de slotkoers: het schat het koersniveau en de helling (de verandering per candle). De trend is "op" zolang de helling boven nul ligt. De instellingen van het filter liggen vast: het volgt een omslag binnen een paar candles en negeert een enkele uitschieter.
 
 ## Aandachtspunten voor een run
 

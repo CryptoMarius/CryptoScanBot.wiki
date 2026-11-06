@@ -135,13 +135,12 @@ Detecteert prijsinteractie met fair value gaps — ongevulde prijsgaten geïdent
 
 ## FVG Ladder (FvgLadder)
 
-Long-only: één buy-limit op de bovenkant van de dichtstbijzijnde bullish FVG (1h/4h, minimaal 0,4%) zolang de trend omhoog is (dagslot boven EMA200, of optioneel het Kalman-filter op 1h), optioneel DCA's van oplopende grootte, take profit 1% boven de break-even inclusief fees, **geen stop-loss**, en eventueel meerdere posities per munt (alleen onder de laagste). Alleen paper trading en de emulator. Details: [[FvgLadder|FVG-Ladder-(FvgLadder)]].
+Long-only: één buy-limit op de bovenkant van de dichtstbijzijnde bullish FVG (1h/4h, minimaal 0,4%) zolang de trend omhoog is (dagslot boven EMA200), optioneel DCA's van oplopende grootte, take profit 1% boven de break-even inclusief fees, **geen stop-loss**, en eventueel meerdere posities per munt (alleen onder de laagste). Alleen paper trading en de emulator. Details: [[FvgLadder|FVG-Ladder-(FvgLadder)]].
 
 | Instelling | Standaard | Beschrijving |
 |---|---|---|
 | `Coins` | BTC | Munten (basismunt) die verhandeld worden |
 | `MaxPositionsPerCoin` | 1 | Posities tegelijk per munt (0 = geen limiet) |
-| `UseKalmanFilter` | uit | Trend via Kalman-filter op het eigen interval in plaats van EMA200 (1D) |
 | `MinimumGapPercentage` | 0.4 | Minimale gapbreedte (%) |
 | `GapsInView` | 4 | Dichtstbijzijnde gaps onder de koers die meedoen |
 | `PlaceOrderWithinPercentage` | 5.0 | Order plaatsen zodra de koers zo dicht boven de gap-top is (%) |

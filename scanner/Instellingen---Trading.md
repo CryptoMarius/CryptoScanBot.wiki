@@ -89,15 +89,29 @@ De take profit is configureerbaar met meerdere niveaus. Ieder niveau heeft:
 | Veld | Beschrijving |
 |------|-------------|
 | Percentage | Winstafstand (%) vanaf de break-even prijs |
-| Factor | Percentage van de positie dat op dit niveau wordt gesloten |
+| Factor | Deel van de positie dat op dit niveau wordt gesloten (op het scherm *Quantity %*) |
+
+De factor is een **gewicht ten opzichte van de andere niveaus**, geen vast percentage van de positie. Een niveau sluit zijn factor gedeeld door de som van alle factoren:
+
+| Factoren | Wat er gesloten wordt |
+|---|---|
+| 50 en 100 | een derde op niveau 1, de rest op niveau 2 |
+| 100 en 100 | de helft op niveau 1, de rest op niveau 2 |
+| 33, 33 en 100 | 20% op niveau 1, 20% op niveau 2, de rest op niveau 3 |
 
 Het laatste niveau sluit altijd de rest van de positie, ongeacht de factor.
+
+Let op de minimum ordergrootte van de exchange (op HyperLiquid 10 USDC per order). Elk niveau is een eigen order, met de stop op die order. Is het deel van een niveau te klein, dan wordt de positie helemaal niet geopend. Bij een instap van 40 past een verdeling in twee helften wel (20 per niveau), een verdeling in drieën niet.
 
 ### Trailing on last take profit %
 
 Standaard 0 (uit). Met een waarde boven 0 wordt het **laatste** take profit niveau niet op zijn doelprijs verkocht. Zodra de prijs dat doel raakt, volgt een stop de beste prijs op dit percentage erachter. De stop schuift alleen mee richting meer winst; zakt de prijs terug, dan wordt de rest van de positie op die stop gesloten. De andere niveaus werken zoals altijd.
 
 Altrady ondersteunt dit zelf: de webhook stuurt het mee als `trailing_distance` op het laatste take profit, dus Altrady voert het uit, ook als de scanner niet draait. Het werkt samen met de profit lock (bijvoorbeeld *Follow take profit*): die verzet de stop van de hele positie, dit regelt alleen het laatste deel.
+
+Houd de afstand gelijk aan of kleiner dan het percentage van het laatste niveau. De stop begint op de doelprijs min de afstand: bij een take profit van 1% en een afstand van 1% ligt hij rond break-even, bij een afstand van 1,5% een half procent eronder.
+
+Dit is een andere instelling dan de profit lock-methode *Trailing behind the price* bij de stop loss; zie [Twee soorten trailing](#twee-soorten-trailing).
 
 > Standaard: één niveau op 0.75% winst, 100% van de positie.
 
@@ -136,6 +150,22 @@ Welke velden zichtbaar zijn hangt af van de methode: de twee Altrady-methodes he
 | **Follow take profit (Altrady)** | Zodra TP1 op zijn doelprijs gevuld is | Na TP1 naar break-even, na TP2 naar TP1, na TP3 naar TP2, enzovoort | Ja, als `FOLLOW_TAKE_PROFIT`. Vereist minstens twee take profit niveaus |
 
 Voor alle methodes geldt: de profit lock vervangt de bestaande stop alleen als hij **strakker** is (dichter bij de prijs). Het risico wordt nooit vergroot. Zodra de profit lock actief is, worden de openstaande DCA-orders geannuleerd.
+
+Bij *Trailing behind the price* begint de stop op het trigger-percentage min de trailing-afstand. Is de afstand groter dan de trigger, dan ligt de stop bij het activeren onder break-even: trigger 0,5% met afstand 1,5% geeft een stop op −1%.
+
+### Twee soorten trailing
+
+Er zijn twee instellingen die een stop achter de prijs laten meelopen. Ze lijken op elkaar, maar werken op een ander deel van de koersbeweging:
+
+| | *Trailing on last take profit %* (Take profit) | Profit lock *Trailing behind the price* (Stop loss) |
+|---|---|---|
+| Doel | meer winst halen dan het laatste take profit niveau | winst beschermen voordat de take profit geraakt is |
+| Begint bij | de prijs bereikt het laatste take profit niveau | een hele candle staat *Profit lock trigger %* in de winst |
+| De take profit | het laatste niveau wordt niet op zijn doelprijs verkocht; de stop is de uitstap | blijft staan en verkoopt gewoon op zijn doelprijs |
+| Openstaande DCA-orders | blijven staan | worden geannuleerd |
+| Altrady | `trailing_distance` op het laatste take profit | `protection_type` `PRICE` |
+
+De profit lock werkt dus **onder** de take profit, de trailing take profit **erboven**. Staan ze allebei aan, dan geldt steeds de strakste stop. Met een kleine take profit (bijvoorbeeld 1%) heeft de profit lock weinig ruimte tussen trigger en doel, en annuleert hij de DCA-orders waar een strategie met een bijkoopladder van afhangt.
 
 **Wat Altrady wel en niet kan.** De Altrady-webhook kan een lopende positie niet aanpassen: geen stop verzetten, geen take profit verschuiven en geen DCA annuleren. Alleen wat bij het openen wordt meegestuurd, voert Altrady zelf uit, en per positie is dat één `protection_type`. De methodes met "Nee" werken daarom via de scanner: die sluit de Altrady-positie met een close-signaal zodra zijn eigen administratie de positie afsluit (stop, doel, trailing stop of looptijd). Dat gebeurt tegen marktprijs en alleen zolang de scanner draait.
 

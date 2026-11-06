@@ -1,6 +1,6 @@
 # Strategy - FvgLadder (FVG & DCA, geen stop-loss)
 
-Elke strategie-tab bevat drie gedeelde blokken ([[Sound and colors|Instellingen---Sound-and-colors]], [[Intervals|Instellingen---Intervals]], [[Entry conditions|Instellingen---Strategy-entry-conditions]]) plus de strategie-specifieke instellingen hieronder. Bij fvgladder bepaalt **Intervals** op welk interval het Kalman-filter rekent (standaard 1h); de strategie zelf draait altijd op de 1m-candle. De globale instapvoorwaarden worden bij het instappen niet gevraagd.
+Elke strategie-tab bevat drie gedeelde blokken ([[Sound and colors|Instellingen---Sound-and-colors]], [[Intervals|Instellingen---Intervals]], [[Entry conditions|Instellingen---Strategy-entry-conditions]]) plus de strategie-specifieke instellingen hieronder. Bij fvgladder doet **Intervals** niet mee: de strategie draait altijd op de 1m-candle en de trend is de dagslot boven de EMA200 (1D). De globale instapvoorwaarden worden bij het instappen niet gevraagd.
 
 Meer informatie over de strategie zelf staat op de [[FvgLadder|FVG-Ladder-(FvgLadder)]] pagina.
 
@@ -13,9 +13,7 @@ Meer informatie over de strategie zelf staat op de [[FvgLadder|FVG-Ladder-(FvgLa
 
 ## Trend
 
-| Instelling | Standaard | Beschrijving |
-|---|---|---|
-| **Use Kalman filter** | uit | Uit: een nieuwe positie alleen als de dagslot boven de EMA200 (1D) ligt. Aan: alleen als het Kalman-filter op het interval van de strategie (normaal 1h) omhoog wijst |
+Geen instellingen: een nieuwe positie alleen als de laatste dagslot boven de EMA200 (1D) ligt.
 
 ## Entry
 
