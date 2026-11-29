@@ -29,8 +29,8 @@ De detector zoekt naar order blocks: een rustige zone (base) gevolgd door een kr
 
 | Instelling | Standaard | Beschrijving |
 |---|---|---|
-| **Max touches (0=off)** | 2 | Aantal bezoeken dat een order block overleeft; bij het zoveelste bezoek sluit hij. 0 = nooit opgebruikt, alleen een doorbraak sluit de zone. Zie [[Zones]] |
-| **Touch level** | Midpoint | Hoe diep de koers moet komen voor een bezoek telt. Edge: de wick raakt de rand. Midpoint: de wick haalt het midden |
-| **Close zones past the midpoint** | Uit | Zone sluiten zodra de koers ooit het midden heeft gehaald, ongeacht het aantal bezoeken. Met Touch level = Midpoint komt dit neer op Max touches = 1 |
+| **Zone closes on** | Touches | Wat een zone sluit naast de doorbraak die altijd geldt. **BodyThrough**: niets anders, alleen een body door de verre kant. **BodyPastMidpoint**: ook na het opgegeven aantal bezoeken waarin een body voorbij het midden sloot. **Touches**: ook na het opgegeven aantal bezoeken op het touch-niveau. Zie [[Zones]] |
+| **Number of visits (0=off)** | 2 | Aantal bezoeken bij BodyPastMidpoint en Touches; daarna sluit de zone. 0 = nooit opgebruikt. Grijs bij BodyThrough |
+| **Touch level** | Midpoint | Alleen bij Touches (anders grijs): hoe diep de koers moet komen voor een bezoek telt. Edge: de wick raakt de rand. Midpoint: de wick haalt het midden |
 | **Rejection lookback (smc.rejection)** | 3 | Hoeveel candles terug (inclusief de huidige) `smc.rejection` zoekt naar een candle die het order block testte. `smc.rejection` bestaat alleen in een Debug-build |
 | **Only strong zones** | Uit | Alleen signalen bij order blocks die als Strong zijn geclassificeerd |

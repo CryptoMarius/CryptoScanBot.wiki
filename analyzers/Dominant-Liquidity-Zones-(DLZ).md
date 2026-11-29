@@ -87,9 +87,9 @@ Het scherm staat op [[Strategy - DLZ|Instellingen---Strategy-DLZ]].
 | `WarnPercentage` | 0.25 | Afstand in % voor het "near"-alarm, alleen gelezen door `dlz.near` (Approach warning percentage (dlz.near)) |
 | `CandleCountZoom` | 125 | Aantal candles dat de grafiek toont bij "zoom op de laatste candles"; wordt niet gebruikt voor de zoneberekening (Candles zoom) |
 | `NearZonePercentage` | 0.25 | Nabijheid in % voor strategieën die de DLZ-zones van buitenaf lezen; op dit moment alleen `SuperTrendBreakout` (Debug) (Near zone percentage) |
-| `MaxTouches` | 2 | Aantal bezoeken dat een zone overleeft; daarna sluit hij. 0 = nooit opgebruikt, alleen een doorbraak sluit de zone. Zie [[Zones]] (Max touches (0=off)) |
-| `TouchLevel` | Edge | Hoe diep de koers moet komen voor een bezoek telt: Edge (wick raakt de rand) of Midpoint (wick haalt het midden) (Touch level) |
-| `CloseZonesPastMidpoint` | false | Zone sluiten zodra de koers ooit het midden heeft gehaald, ongeacht het aantal bezoeken (heette `DisqualifyOnMitigation`) (Close zones past the midpoint) |
+| `CloseRule` | Touches | Wat een zone sluit naast de doorbraak die altijd geldt. **BodyThrough**: niets anders, alleen een body door de verre kant. **BodyPastMidpoint**: ook na het opgegeven aantal bezoeken waarin een body voorbij het midden sloot. **Touches**: ook na het opgegeven aantal bezoeken op het touch-niveau. Zie [[Zones]] (Zone closes on) |
+| `MaxTouches` | 2 | Aantal bezoeken bij BodyPastMidpoint en Touches; daarna sluit de zone. 0 = nooit opgebruikt. Grijs bij BodyThrough (Number of visits (0=off)) |
+| `TouchLevel` | Edge | Alleen bij Touches: hoe diep de koers moet komen voor een bezoek telt: Edge (wick raakt de rand) of Midpoint (wick haalt het midden) (Touch level) |
 | `ZoneStartApply` | false | Zones graderen op hun aanloop en Weak zones overslaan (Filter on start of zone) |
 | `ZoneStartCandleCount` | 5 | Aantal candles vóór het draaipunt voor de aanloop (Candles back) |
 | `ZoneStartPercentage` | 2.5 | Aanloop van hooguit dit % = Weak (Percentage) |

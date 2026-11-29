@@ -13,10 +13,25 @@ Elke afgesloten candle van het zone-interval wordt in deze volgorde tegen elke o
 | # | Regel | Wat er gebeurt |
 |---|-------|----------------|
 | 1 | **Doorbroken** | De candle sluit met zijn **body** door de verre kant van de zone: bij een demand-zone (Long) een close onder `Bottom`, bij een supply-zone (Short) een close boven `Top`. De zone gaat dicht. Een wick erdoorheen telt niet, alleen de close. |
-| 2 | **Binnengekomen** | De candle haalt het touch-niveau (zie `TouchLevel`) terwijl de koers ervoor buiten de zone zat. Dat is één **bezoek**: `TouchCount` gaat met één omhoog. Haalt de candle het midden van de zone, dan wordt ook `ReachedMidpoint` gezet. |
+| 2 | **Binnengekomen** | De candle haalt het touch-niveau (zie `TouchLevel`; bij `CloseRule = BodyPastMidpoint` telt het bezoek pas als een body voorbij het midden sluit) terwijl de koers ervoor buiten de zone zat. Dat is één **bezoek**: `TouchCount` gaat met één omhoog. Haalt de candle het midden van de zone, dan wordt ook `ReachedMidpoint` gezet. |
 | 3 | **Verlaten** | De koers zat binnen en de candle raakt de dichtstbijzijnde rand niet meer. De zone staat open voor een volgend bezoek. |
-| 4 | **Opgebruikt** | Het aantal bezoeken bereikt `MaxTouches`. De zone gaat dicht: elk bezoek verbruikt een deel van wat het niveau liet houden. Met `MaxTouches = 0` raakt een zone nooit opgebruikt en sluit alleen een doorbraak hem. |
-| 5 | **Halverwege binnen** | Optioneel, standaard uit (`CloseZonesPastMidpoint`). Zodra de koers ooit op of voorbij het midden is geweest gaat de zone dicht, ongeacht het aantal bezoeken. |
+| 4 | **Opgebruikt** | Alleen bij `CloseRule` BodyPastMidpoint of Touches. Het aantal bezoeken bereikt `MaxTouches`. De zone gaat dicht: elk bezoek verbruikt een deel van wat het niveau liet houden. Met `MaxTouches = 0` raakt een zone nooit opgebruikt en sluit alleen een doorbraak hem. |
+
+### De keuze: Zone closes on (`CloseRule`)
+
+Per zonesoort kies je wat een zone sluit naast de doorbraak (regel 1), die altijd geldt:
+
+| Keuze | Wat sluit de zone | Gebruikt |
+|---|---|---|
+| **BodyThrough** | Alleen de doorbraak: een body die door de verre kant sluit. Wicks sluiten de zone nooit, hoe vaak of hoe diep ze ook komen. Bij een gap is dat "helemaal gevuld door een close". | - |
+| **BodyPastMidpoint** | Ook na `MaxTouches` bezoeken waarin een candle-body voorbij het midden van de zone sloot. Een wick voorbij het midden telt niet. | Number of visits |
+| **Touches** | Ook na `MaxTouches` bezoeken op het touch-niveau: de supply/demand-gedachte dat een verse zone het sterkst is en elke test hem zwakker maakt. | Number of visits, Touch level |
+
+Velden die bij de gekozen regel niet meedoen worden op het instellingenscherm grijs.
+
+In de chart vervaagt een zone met elk bezoek, maar alleen bij **Touches** met een aantal boven 0: dat is de enige keuze waarbij een bezoek de zone verzwakt. Een verse zone heeft zijn volle kleur, bij het laatste toegestane bezoek staat hij op 30%, daartussen in gelijke stappen (bij 2 bezoeken: 100%, 65%, 30%). Het hele blok krijgt de stand van nu; wanneer de bezoeken waren wordt niet bewaard. Bij BodyThrough en BodyPastMidpoint vervaagt niets.
+
+Tot 10-11-2026 waren dit twee losse instellingen, Max touches (0=off) en Close zones past the midpoint (een wick op het midden sloot de zone). Om alleen een body-doorbraak te laten tellen moest je toen beide uitzetten.
 
 ### Bezoeken, geen candles
 
@@ -32,13 +47,13 @@ De regels zijn voor alle drie de soorten gelijk. Het enige verschil zit in de in
 
 | Instelling | DLZ | FVG | SMC | Betekenis |
 |-----------|-----|-----|-----|-----------|
-| `MaxTouches` | 2 | 2 | 2 | Aantal bezoeken dat de zone overleeft. 0 = nooit opgebruikt. |
-| `TouchLevel` | Edge | Edge | Midpoint | Hoe diep de koers moet komen voor een bezoek telt. **Edge**: de wick raakt de dichtstbijzijnde rand. **Midpoint**: de wick haalt het midden van de zone (order-block-school: een wick die alleen de rand schampt is geen test). |
-| `CloseZonesPastMidpoint` | uit | uit | uit | Zone sluiten zodra de koers ooit het midden heeft gehaald. |
+| `CloseRule` | Touches | BodyThrough | Touches | Wat de zone sluit naast de doorbraak, zie hierboven. Op het scherm: Zone closes on. |
+| `MaxTouches` | 2 | 2 | 2 | Aantal bezoeken bij BodyPastMidpoint en Touches. 0 = nooit opgebruikt. Op het scherm: Number of visits (0=off). |
+| `TouchLevel` | Edge | Edge | Midpoint | Alleen bij Touches: hoe diep de koers moet komen voor een bezoek telt. **Edge**: de wick raakt de dichtstbijzijnde rand. **Midpoint**: de wick haalt het midden van de zone (order-block-school: een wick die alleen de rand schampt is geen test). |
 
-Let op bij `TouchLevel = Midpoint`: elk geteld bezoek haalt daar per definitie het midden, dus `CloseZonesPastMidpoint` aanzetten komt dan neer op `MaxTouches = 1`.
+Voor FVG is BodyThrough de standaard sinds 10-11-2026 (daarvoor 2 bezoeken). DLZ en SMC werken zoals voorheen.
 
-`CloseZonesPastMidpoint` heette vroeger `DisqualifyOnMitigation`. Die instelling deed iets smallers (zone open laten maar niet aanbieden als instapplek) en had sinds 24-08-2026 geen lezer meer in de code. Het is nu een sluitregel.
+`CloseZonesPastMidpoint` bestaat niet meer. In de emulator-queue mag de sleutel alleen nog op `false` staan; wie het oude gedrag (een wick op het midden sluit de zone) wil, zet `CloseRule` op Touches (2), `TouchLevel` op Midpoint (1) en `MaxTouches` op 1.
 
 ### Zone-instellingen = instellingen van de zone-strategie
 
@@ -66,8 +81,8 @@ De tabbladen DLZ, FVG en SMC bewerken rechtstreeks de zone-instellingen van de s
 | dlz | Alarm als de candle de zone raakt (Low ≤ Top en High ≥ Bottom), maximaal één keer per zone per uur (`AlarmDate`). | Sluit de zone niet. Tot medio 2026 sloot dit signaal de zone bij de eerste touch, buiten `MaxTouches` om; in een emulatorrun was dat bijna de helft van alle zone-sluitingen. |
 | dlz.near (alleen Debug) | Alarm als de koers binnen `WarnPercentage` van de zone komt. | Sluit de zone niet. |
 | fvg | Alarm als de wick de zone raakt, één keer per zone per uur. | Sluit de zone niet. |
-| smc | Alarm als de wick de zone raakt, één keer per zone per uur. Slaat daarnaast zones over waarvan `TouchCount` `MaxTouches` heeft bereikt (bij `MaxTouches` > 0). | Sluit de zone niet. |
-| smc.rejection (alleen Debug) | Alarm als de candle terug buiten de zone sluit na een recente test. Slaat zones over met `TouchCount` boven `MaxTouches`. | Sluit de zone niet. |
+| smc | Alarm als de wick de zone raakt, één keer per zone per uur. Slaat daarnaast zones over die volgens de sluitregel opgebruikt zijn (niet bij BodyThrough). | Sluit de zone niet. |
+| smc.rejection (alleen Debug) | Alarm als de candle terug buiten de zone sluit na een recente test. Slaat zones over met `TouchCount` boven `MaxTouches` (niet bij BodyThrough). | Sluit de zone niet. |
 
 Een gesloten zone kan dus alleen ontstaan door de vijf regels hierboven.
 

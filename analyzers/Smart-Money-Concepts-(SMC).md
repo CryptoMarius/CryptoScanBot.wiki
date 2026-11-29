@@ -33,7 +33,7 @@ Itereert over de interval-lijst van de strategie (standaard: `["1h"]`):
 - **Long (demand zone)**: candle-wick snijdt de zone (Low ≤ zone.Top AND High ≥ zone.Bottom). Zone mag niet gesloten zijn. Indien `OnlyStrong`: zone moet Strong zijn.
 - **Short (supply zone)**: spiegellogica.
 
-Het signaal slaat daarnaast zones over waarvan `TouchCount` al `MaxTouches` heeft bereikt (bij `MaxTouches` > 0). Dat is dezelfde betekenis als in de sluitregels; met de standaardinstellingen sluiten die zo'n zone al eerder. Met `MaxTouches = 0` (nooit opgebruikt) wordt geen enkele zone op zijn bezoeken overgeslagen.
+Het signaal slaat daarnaast zones over die volgens de sluitregel opgebruikt zijn: `TouchCount` heeft `MaxTouches` bereikt, bij `MaxTouches` > 0 en een `CloseRule` anders dan BodyThrough. Dat is dezelfde betekenis als in de sluitregels; met de standaardinstellingen sluiten die zo'n zone al eerder. Met `MaxTouches = 0` of BodyThrough wordt geen enkele zone op zijn bezoeken overgeslagen.
 
 Alarm is beperkt tot maximaal één keer per zone per uur.
 
@@ -44,7 +44,7 @@ Bevestigde bounce met lookback:
 - **Long**: huidige candle sluit **boven** zone.Top (proximal edge). Binnen de laatste `RejectionLookback` candles (standaard 3, inclusief de huidige) moet minstens één candle in de zone gewickt hebben. Signaalprijs wordt ingesteld op zone.Top voor limit-order entry.
 - **Short**: huidige candle sluit **onder** zone.Bottom. Lookback moet een candle tonen die de zone heeft getest; signaalprijs is zone.Bottom.
 
-Deze variant gebruikt voor `MaxTouches` nog de oude controle: zones met `TouchCount` **boven** `MaxTouches` worden overgeslagen. Met `MaxTouches = 0` geven dus alleen zones zonder bezoek een rejection-signaal.
+Deze variant gebruikt voor `MaxTouches` nog de oude controle: zones met `TouchCount` **boven** `MaxTouches` worden overgeslagen, behalve bij BodyThrough. Met `MaxTouches = 0` (en een andere keuze dan BodyThrough) geven dus alleen zones zonder bezoek een rejection-signaal.
 
 ## Signaalvoorwaarden
 
@@ -53,7 +53,7 @@ Deze variant gebruikt voor `MaxTouches` nog de oude controle: zones met `TouchCo
 | # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
 | 1 | Open demand zone bestaat | Zone met Side = Long, niet gesloten, al bestaand op deze candle |
-| 2 | Zone niet uitgeput | MaxTouches = 0, of TouchCount < MaxTouches |
+| 2 | Zone niet uitgeput | BodyThrough, MaxTouches = 0, of TouchCount < MaxTouches |
 | 3 | Wick snijdt zone | Low ≤ zone.Top AND High ≥ zone.Bottom |
 | 4 | Zone is Strong (optioneel) | Wanneer OnlyStrong is ingeschakeld |
 | 5 | Niet al gealarmeerd dit uur | Beperkt tot eenmaal per zone per uur |
@@ -63,7 +63,7 @@ Deze variant gebruikt voor `MaxTouches` nog de oude controle: zones met `TouchCo
 | # | Voorwaarde | Beschrijving |
 |---|-----------|-------------|
 | 1 | Open demand zone bestaat | Zone met Side = Long, niet gesloten |
-| 2 | Zone niet uitgeput | TouchCount ≤ MaxTouches |
+| 2 | Zone niet uitgeput | BodyThrough, of TouchCount ≤ MaxTouches |
 | 3 | Zone is Strong (optioneel) | Wanneer OnlyStrong is ingeschakeld |
 | 4 | Close > zone.Top | Prijs is teruggekaatst boven proximal edge |
 | 5 | Recente zone test | Een candle binnen RejectionLookback heeft in de zone gewickt |
@@ -84,9 +84,9 @@ Het scherm staat op [[Strategy - SMC|Instellingen---Strategy-SMC]].
 | `BaseMaxCandles` | 6 | Maximaal opeenvolgende kleine candles in één basis (Base max candles) |
 | `MaxBlocksPerInterval` | 50 | Maximaal aantal zones bijgehouden per interval, de nieuwste blijven (Max blocks per interval) |
 | `RequireOppositeBaseColor` | false | Klassiek ICT: laatste basis-candle tegenovergestelde kleur (Require opposite base colour) |
-| `MaxTouches` | 2 | Aantal bezoeken dat een zone overleeft; daarna sluit hij. 0 = nooit opgebruikt, alleen een doorbraak sluit de zone. Zie [[Zones]] (Max touches (0=off)) |
-| `TouchLevel` | Midpoint | Hoe diep de koers moet komen voor een bezoek telt: Edge (wick raakt de rand) of Midpoint (wick haalt het midden) (Touch level) |
-| `CloseZonesPastMidpoint` | false | Zone sluiten zodra de koers ooit het midden heeft gehaald. Met `TouchLevel = Midpoint` is dit hetzelfde als `MaxTouches = 1` (Close zones past the midpoint) |
+| `CloseRule` | Touches | Wat een zone sluit naast de doorbraak die altijd geldt. **BodyThrough**: niets anders, alleen een body door de verre kant. **BodyPastMidpoint**: ook na het opgegeven aantal bezoeken waarin een body voorbij het midden sloot. **Touches**: ook na het opgegeven aantal bezoeken op het touch-niveau. Zie [[Zones]] (Zone closes on) |
+| `MaxTouches` | 2 | Aantal bezoeken bij BodyPastMidpoint en Touches; daarna sluit de zone. 0 = nooit opgebruikt. Grijs bij BodyThrough (Number of visits (0=off)) |
+| `TouchLevel` | Midpoint | Alleen bij Touches: hoe diep de koers moet komen voor een bezoek telt: Edge (wick raakt de rand) of Midpoint (wick haalt het midden) (Touch level) |
 | `RejectionLookback` | 3 | Candles om terug te kijken voor zone test, alleen gelezen door `smc.rejection` (Rejection lookback (smc.rejection)) |
 | `OnlyStrong` | false | Alleen vuren op Strong zones (Only strong zones) |
 

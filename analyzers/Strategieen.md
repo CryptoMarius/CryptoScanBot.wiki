@@ -71,7 +71,8 @@ Bewaakt vooraf berekende support/resistance-zones afgeleid van ZigZag-analyse. W
 | `MaximumZoomedPercentage` | 0.7 | Maximale zonebreedte (%) ingezoomd |
 | `ZoneStartApply` | false | Filter op de aanloop naar de zone (Weak/Strong) |
 | `WarnPercentage` | 0.25 | Afstand (%) voor `dlz.near` |
-| `MaxTouches` | 2 | Bezoeken dat een zone overleeft (zie [[Zones|Zones]]) |
+| `CloseRule` | Touches | BodyThrough, BodyPastMidpoint of Touches (zie [[Zones|Zones]]) |
+| `MaxTouches` | 2 | Bezoeken bij BodyPastMidpoint en Touches |
 | `TouchLevel` | Edge | Edge of Midpoint |
 
 **Indicatoren:** ZigZag. **Type:** zone-gebaseerde supply/demand.
@@ -125,9 +126,9 @@ Detecteert prijsinteractie met fair value gaps — ongevulde prijsgaten geïdent
 |---|---|---|
 | `IntervalList` | ["1h", "4h", "1d"] | Timeframes waarop zones berekend worden |
 | `MinimumPercentage` | 0.25 | Minimale FVG-zonebreedte (%) |
-| `MaxTouches` | 2 | Bezoeken dat een zone overleeft |
-| `TouchLevel` | Edge | Edge of Midpoint |
-| `CloseZonesPastMidpoint` | false | Zone sluiten zodra de koers voorbij het midden komt |
+| `CloseRule` | BodyThrough | BodyThrough, BodyPastMidpoint of Touches |
+| `MaxTouches` | 2 | Bezoeken bij BodyPastMidpoint en Touches |
+| `TouchLevel` | Edge | Edge of Midpoint (alleen bij Touches) |
 
 **Indicatoren:** FVG-zones (drie-candle-gappatroon). **Type:** zone-gebaseerd (ICT).
 
@@ -203,7 +204,8 @@ Identificeert supply en demand zones met de ICT Order Block methode. Zones worde
 | `BaseMaxRangeFactor` | 0.8 | Maximale range van basis-candle (fractie van gemiddelde) |
 | `ExpansionMinRangeFactor` | 1.5 | Minimale range expansion candle |
 | `BaseMaxCandles` | 6 | Maximaal opeenvolgende basis-candles |
-| `MaxTouches` | 2 | Bezoeken dat een zone overleeft |
+| `CloseRule` | Touches | BodyThrough, BodyPastMidpoint of Touches |
+| `MaxTouches` | 2 | Bezoeken bij BodyPastMidpoint en Touches |
 | `TouchLevel` | Midpoint | Edge of Midpoint |
 | `OnlyStrong` | false | Alleen sterke order blocks |
 | `RejectionLookback` | 3 | Candles terug voor zone-test (`smc.rejection`, alleen Debug) |

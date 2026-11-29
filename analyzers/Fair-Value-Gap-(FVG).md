@@ -56,9 +56,9 @@ Het scherm staat op [[Strategy - FVG|Instellingen---Strategy-FVG]].
 |-----------|---------|-------------|
 | `IntervalList` | ["1h", "4h", "1d"] | Intervallen waarop de FVG-zones worden berekend en bewaakt (gedeeld Intervals-blok). Korter dan 1h kan niet (`MinimumInterval` = 1h) |
 | `MinimumPercentage` | 0.25 | Minimale FVG-zonebreedte in procenten (Minimum percentage) |
-| `MaxTouches` | 2 | Aantal bezoeken dat een zone overleeft; daarna sluit hij. 0 = nooit opgebruikt, alleen een doorbraak sluit de zone. Zie [[Zones]] (Max touches (0=off)) |
-| `TouchLevel` | Edge | Hoe diep de koers moet komen voor een bezoek telt: Edge (wick raakt de rand) of Midpoint (wick haalt het midden) (Touch level) |
-| `CloseZonesPastMidpoint` | false | Zone sluiten zodra de koers ooit het midden heeft gehaald, ongeacht het aantal bezoeken (heette `DisqualifyOnMitigation`) (Close zones past the midpoint) |
+| `CloseRule` | BodyThrough | Wat een zone sluit naast de doorbraak die altijd geldt. **BodyThrough**: niets anders, alleen een body door de verre kant. **BodyPastMidpoint**: ook na het opgegeven aantal bezoeken waarin een body voorbij het midden sloot. **Touches**: ook na het opgegeven aantal bezoeken op het touch-niveau. Zie [[Zones]] (Zone closes on) |
+| `MaxTouches` | 2 | Aantal bezoeken bij BodyPastMidpoint en Touches; daarna sluit de zone. 0 = nooit opgebruikt. Grijs bij BodyThrough (Number of visits (0=off)) |
+| `TouchLevel` | Edge | Alleen bij Touches: hoe diep de koers moet komen voor een bezoek telt: Edge (wick raakt de rand) of Midpoint (wick haalt het midden) (Touch level) |
 
 Verwijderd op 31-10-2026: `AllowMixedColours`; de kleur van de candles telt sindsdien nooit meer mee.
 
