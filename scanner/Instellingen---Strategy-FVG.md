@@ -15,6 +15,9 @@ Deze instellingen zijn tegelijk de zone-instellingen van de scanner (`Signal.Zon
 | Instelling | Standaard | Beschrijving |
 |---|---|---|
 | **Minimum percentage** | 0,25 | De minimale breedte van de gap als percentage van de prijs; smallere gaps worden geen zone |
+| **Minimum impulse volume (x median, 0=off)** | 0 | Het volume van de middelste candle van de gap, gedeeld door de mediaan van de 20 candles ervoor. Een gap onder deze waarde wordt geen zone. 0 = uit |
+
+> Een gap die zonder volume achter zich tot stand kwam is een zwakke gap: in de runs 1463, 898, 1471 en 483 verloren de gaps waarvan de middelste candle in het laagste vijfde deel van het volume zat (ongeveer 1,0 tot 1,2 keer de mediaan) geld (gemeten 24-11-2026).
 
 ### Zone strength filter
 

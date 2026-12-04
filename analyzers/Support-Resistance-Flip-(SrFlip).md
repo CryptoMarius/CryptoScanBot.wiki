@@ -1,5 +1,7 @@
 # Support/Resistance Flip (SrFlip)
 
+> **Experimenteel — alleen in een Debug-build beschikbaar.** Op 05-11-2026 naar het `#if DEBUG`-blok van `AnalyzerRegistration.cs` verplaatst, omdat de flip niets opleverde; in een productie-build bestaat de strategie niet. Ze heeft daarom geen aparte instellingenpagina: de instellingen staan hieronder.
+
 ## Wat is het?
 
 Een **steun** is een prijs waar de koers een paar keer omhoog keerde (een vloer), een **weerstand** een
@@ -12,8 +14,7 @@ De strategie **SrFlip** geeft een signaal op de candle waarmee zo'n flip complee
 - **Long**: een weerstand brak naar boven, de koers kwam terug en sloot er weer boven.
 - **Short**: een steun brak naar beneden, de koers kwam terug en sloot er weer onder.
 
-Er worden geen indicatoren gebruikt, alleen candles. SrFlip is een **productie**strategie met één
-variant, **srflip**. Het is geen zone-strategie: hij draait op de intervallen uit het Intervals-blok van
+Er worden geen indicatoren gebruikt, alleen candles. SrFlip heeft één variant, **srflip**. Het is geen zone-strategie: hij draait op de intervallen uit het Intervals-blok van
 het tabblad (leeg = de intervallen van long/short) en bekijkt elke afgesloten candle van die intervallen.
 Er zijn minstens 60 candles nodig voordat hij iets kan vinden.
 
@@ -59,7 +60,7 @@ het doel wordt gerekend vanaf de echte instap. Met de instelling uit is de retes
 
 ## Instellingen
 
-Het scherm staat op [[Strategy - SrFlip|Instellingen---Strategy-SrFlip]].
+De instellingen staan op het tabblad **SrFlip**, dat alleen in een Debug-build bestaat.
 
 | Instelling | Standaard | Betekenis |
 |---|---|---|
@@ -127,4 +128,4 @@ De instellingen staan in het instellingenbestand onder `Signal.AnalyzerSettings`
 
 ## Registratie
 
-Geregistreerd als **productie**strategie in `AnalyzerRegistration.cs`. Strategienaam in de UI: **srflip**.
+Geregistreerd in `AnalyzerRegistration.cs`, **alleen in een Debug-build** (binnen `#if DEBUG`, sinds 05-11-2026). Strategienaam in de UI: **srflip**.

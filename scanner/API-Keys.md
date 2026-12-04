@@ -31,6 +31,12 @@ Op het API Keys-tabblad configureer je de verbinding met Telegram en met Altrady
 
 Met de knop **Test** stuur je een testbericht naar de geconfigureerde chat. Zo kun je controleren of token en ChatId correct zijn ingesteld.
 
+### Alleen de ingestelde chat mag commando's geven
+
+De bot neemt commando's (`status`, `start`, `stop`, `slots`, `positions`, `assets`, `reset` en de rest) alleen aan uit de chat die bij **ChatId** staat. Een commando uit een andere chat wordt genegeerd met een regel in het logtabblad. Zonder die beperking kon iedereen die de naam van de bot kende de trader stoppen, de slots veranderen of de scanner resetten, en kreeg hij de posities en saldi te zien.
+
+Eén uitzondering: `chatid` mag iedere chat geven, want een nieuwe chat moet zijn eigen id kunnen opvragen voordat hij ingesteld is. Het commando `help` geeft de lijst met alle commando's die de bot kent.
+
 ### Verstuur naar Telegram
 
 Vink **Telegram gebruiken** aan om meldingen te activeren. Vervolgens kies je welke meldingen je wilt ontvangen:
@@ -58,6 +64,14 @@ Als je Altrady gebruikt als trading-applicatie, vul je hier de Altrady API-sleut
 | **API secret** | Je Altrady API-secret |
 
 De sleutels worden versleuteld opgeslagen. In de interface zie je alleen de eerste en laatste drie tekens; de rest is gemaskeerd.
+
+### De verbinding testen
+
+Met de knop **Test** stuurt de scanner een **testsignaal voor bitcoin** op de actieve exchange naar de Altrady-webhook, met de sleutel en het secret zoals ze op dat moment in de velden staan (opgeslagen of niet). Achter de knop staat het antwoord. Zo zie je in één keer of de sleutel, de signal bot en de exchange bij elkaar passen, zonder op een echt signaal te wachten.
+
+Lukt het, dan sluit de scanner de testpositie meteen weer. Mislukt dat sluiten, dan blijft de test geslaagd — de sleutels en de bot werkten immers — en meldt het logtabblad welke positie je zelf in Altrady moet annuleren.
+
+De test faalt met een leesbare melding als er geen sleutel of secret is ingevuld, er geen actieve exchange is, de exchange geen Altrady-code heeft, of het bitcoin-paar niet in de muntenlijst staat.
 
 De scanner gebruikt deze sleutels om posities te openen in Altrady wanneer de trader een signaal activeert. Zie [[Instellingen - Trading|Instellingen---Trading]] voor de trading-configuratie.
 

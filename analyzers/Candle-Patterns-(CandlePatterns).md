@@ -33,13 +33,23 @@ Beschikbare patronen:
 | **PiercingLine** | 2 | Opent voorbij de vorige close en sluit voorbij het midden van de vorige body, zonder die helemaal te omsluiten (long: piercing line, short: dark cloud cover) |
 | **MorningStar** | 3 | Decisive candle, kleine middelste candle, decisive candle terug die voorbij het midden van de eerste sluit (short: evening star) |
 | **Tweezer** | 2 | Twee candles van tegengestelde kleur met (nagenoeg) dezelfde low (long) of high (short) |
+| **ThreeMethods** | 4 tot 6 | Een voortzetting in plaats van een omkering (rising/falling three methods): een beslissende candle, twee tot vier kleine candles binnen zijn range, en een beslissende candle dezelfde kant op die voorbij de eerste sluit |
 
 - **Long**: het patroon wordt bullish gelezen.
 - **Short**: het patroon wordt bearish gelezen. Hammer en hanging man zijn dezelfde vorm; alleen de voorafgaande beweging maakt het verschil.
 
 ### Fase 4: Voorafgaande beweging
 
-Met `PrecedingCandles` > 0 moet de koers over die candles **tegen** de signaalrichting zijn bewogen: omlaag vóór een long, omhoog vóór een short. Gemeten van de close vóór die candles tot de close van de candle vóór de laatste, zodat de omkeercandle zelf niet meetelt. De beweging moet groter dan 0 zijn en minstens `PrecedingPercentage` bedragen. Bij de twee-candle-patronen telt de eerste candle van het patroon wel mee in die beweging.
+Met `PrecedingCandles` > 0 moet de koers over die candles **tegen** de signaalrichting zijn bewogen: omlaag vóór een long, omhoog vóór een short. Gemeten van de close vóór die candles tot de close van de candle vóór de laatste, zodat de omkeercandle zelf niet meetelt. De beweging moet groter dan 0 zijn en minstens `PrecedingPercentage` bedragen. Bij de twee-candle-patronen telt de eerste candle van het patroon wel mee in die beweging. Voor **ThreeMethods** geldt deze voorwaarde niet: dat patroon volgt een beweging die al loopt.
+
+### Fase 5: Grootte en trend (optioneel)
+
+- `MinSizeFactor` > 0: de body van de beslissende candle moet minstens dit veelvoud zijn van de gemiddelde body van de 20 candles ervoor. Bij three methods moeten de eerste én de laatste candle dat halen. Omdat dit tegen de eigen recente candles van de munt gemeten wordt, betekent het hetzelfde bij elke prijs en elke volatiliteit.
+- `TrendEmaLength` > 0: de close van het patroon moet aan de kant van de handel van een EMA van deze lengte liggen — erboven voor een long, eronder voor een short.
+
+### Fase 6: Eigen stop-loss (optioneel)
+
+Met `StopBeyondPattern` krijgt de trader een stop-loss voorbij het patroon mee in plaats van de algemene: onder de laagste low van de candles van het patroon voor een long, boven de hoogste high voor een short, en bij three methods voorbij de eerste candle. `RiskReward` zet de take-profit dan op dat veelvoud van de stop-afstand; 0 houdt de take-profit van de trading-instellingen.
 
 ## Signaalvoorwaarden
 
@@ -55,6 +65,10 @@ Met `PrecedingCandles` > 0 moet de koers over die candles **tegen** de signaalri
 | `Patterns` | `[Engulfing]` | Welke patronen worden herkend (OR). Leeg = geen signalen |
 | `PrecedingCandles` | 3 | Aantal candles waarover de tegenbeweging vóór het patroon wordt gemeten. 0 = uit |
 | `PrecedingPercentage` | 0 | Minimale tegenbeweging (%) over die candles. 0 = elke beweging de goede kant op telt |
+| `MinSizeFactor` | 0 | Body van de beslissende candle als veelvoud van de gemiddelde body van de 20 candles ervoor. 0 = uit |
+| `TrendEmaLength` | 0 | Alleen vuren aan de goede kant van een EMA van deze lengte. 0 = uit |
+| `StopBeyondPattern` | uit | Stop-loss voorbij het patroon meegeven in plaats van de algemene stop-loss |
+| `RiskReward` | 2 | Daarbij de take-profit op dit veelvoud van de stop-afstand. 0 = de take-profit van de trader |
 | `RequireZone` | *(leeg)* | Zone-type vereisen (`Dlz`, `Fvg`, `Smc`). Leeg = uit |
 | `ZoneTolerancePercentage` | 0 | Marge (%) rond de zone waarbinnen de candle nog telt |
 | `Shape.MaxBodyPercentage` | 30 | Kleine body: hammer, inverted hammer en de middelste candle van een morning star |
@@ -71,7 +85,7 @@ Geen. Puur gebaseerd op candle-geometrie.
 
 ## Strategietype
 
-Reversal / counter-trend.
+Reversal / counter-trend. ThreeMethods is de enige vorm in de lijst die een voortzetting is in plaats van een omkering.
 
 ## Bestandsstructuur
 

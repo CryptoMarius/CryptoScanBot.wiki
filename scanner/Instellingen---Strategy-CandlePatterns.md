@@ -25,6 +25,7 @@ Beschikbare patronen:
 | **PiercingLine** | De candle opent voorbij de vorige close en sluit meer dan halverwege de vorige body |
 | **MorningStar** | Driedelig patroon: grote candle, kleine body, grote candle terug de andere kant op |
 | **Tweezer** | Twee candles met (nagenoeg) dezelfde high of low |
+| **ThreeMethods** | Geen omkering maar een voortzetting (rising/falling three methods): een beslissende candle, twee tot vier kleine candles binnen zijn range, en een beslissende candle dezelfde kant op die voorbij de eerste sluit. Leest tot zes candles; de *preceding move* geldt hier niet |
 
 ### Preceding move
 
@@ -34,6 +35,22 @@ Beschikbare patronen:
 | **Preceding move %** | 0 | Het minimale percentage van die beweging. 0 = elke beweging de goede kant op telt |
 
 De preceding move zorgt ervoor dat het patroon alleen telt na een beweging tegen de signaalrichting in: een hammer na een daling, niet na een stijging.
+
+### Size and trend
+
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| **Min size vs average** | 0 | De body van de beslissende candle moet minstens dit veelvoud zijn van de gemiddelde body van de 20 candles ervoor. Bij three methods moeten de eerste en de laatste candle beide halen. 0 = uit |
+| **Trend EMA length** | 0 | Alleen vuren als de close boven een EMA van deze lengte ligt (long) of eronder (short). 0 = uit. Bedoeld voor de voortzettingspatronen zoals three methods, maar geldt voor elk aangevinkt patroon |
+
+De grootte wordt tegen de eigen candles van de munt gemeten, dus hij betekent hetzelfde bij elke prijs en elke volatiliteit; de waarden onder *Pattern shape* vergelijken een candle alleen met zijn eigen range.
+
+### Exit
+
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| **Stop-loss beyond the pattern** | Uit | De trader een stop-loss voorbij het patroon meegeven: onder de laagste low (long) of boven de hoogste high (short) van de candles van het patroon, bij three methods voorbij de eerste candle. Uit laat de stop-loss en take-profit van de trading-instellingen staan |
+| **Risk/reward** | 2 | De take-profit op dit veelvoud van de stop-afstand. 0 houdt de take-profit van de trading-instellingen. Alleen te wijzigen als *Stop-loss beyond the pattern* aan staat |
 
 ### Zone
 

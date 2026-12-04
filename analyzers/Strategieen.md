@@ -18,19 +18,24 @@ Drie zone-strategieën (DLZ, FVG, SMC) delen één stel sluitregels. Die staan b
 
 Vuurt signalen op klassieke candlestick-omkeerpatronen. Alle metingen zijn relatief aan de range van de candle zelf, waardoor ze schaalvrij werken op elke munt en elk prijsniveau. Strategienaam: `candlepattern`.
 
-**Beschikbare patronen:** Hammer, InvertedHammer, Engulfing, Harami, PiercingLine, MorningStar, Tweezer. Meerdere patronen werken als OR — één match is genoeg.
+**Beschikbare patronen:** Hammer, InvertedHammer, Engulfing, Harami, PiercingLine, MorningStar, Tweezer en ThreeMethods. Meerdere patronen werken als OR — één match is genoeg. ThreeMethods is geen omkering maar een voortzetting (rising/falling three methods): een beslissende candle, twee tot vier kleine candles binnen zijn range, en een beslissende candle dezelfde kant op die voorbij de eerste sluit; de tegenbeweging vóór het patroon geldt daar niet.
 
-**Werking:** vóór het patroon moet de koers netto tegen de signaalrichting bewogen hebben: van de close `PrecedingCandles` candles terug tot de close van de voorlaatste candle, meer dan 0 en minstens `PrecedingPercentage` (een omkering heeft iets nodig om om te keren). Optioneel moet het patroon in een zone liggen (DLZ, FVG of SMC). Details: [[CandlePatterns|Candle-Patterns-(CandlePatterns)]].
+**Werking:** vóór het patroon moet de koers netto tegen de signaalrichting bewogen hebben: van de close `PrecedingCandles` candles terug tot de close van de voorlaatste candle, meer dan 0 en minstens `PrecedingPercentage` (een omkering heeft iets nodig om om te keren). Optioneel moeten de beslissende candles een minimale grootte halen, aan de goede kant van een trend-EMA liggen en/of in een zone liggen (DLZ, FVG of SMC). Details: [[CandlePatterns|Candle-Patterns-(CandlePatterns)]].
 
 | Instelling | Standaard | Beschrijving |
 |---|---|---|
 | `Patterns` | `[Engulfing]` | Welke patronen worden herkend (OR) |
-| `PrecedingCandles` | 3 | Lengte van de tegenbeweging vóór het patroon |
-| `PrecedingPercentage` | 0 | Minimale netto beweging (%) over die candles |
-| `RequireZone` | *(leeg)* | Zone-type vereisen (DLZ, FVG, SMC). Leeg = uit |
 | `Shape.MaxBodyPercentage` | 30 | Maximale body als percentage van de candle-range (hammer, inverted hammer) |
 | `Shape.MinBodyPercentage` | 40 | Minimale body (engulfing, harami, morning star) |
 | `Shape.MinWickPercentage` | 60 | Minimale wick-lengte als percentage van de range (hammer) |
+| `PrecedingCandles` | 3 | Lengte van de tegenbeweging vóór het patroon |
+| `PrecedingPercentage` | 0 | Minimale netto beweging (%) over die candles |
+| `MinSizeFactor` | 0 | De body van de beslissende candle minstens dit veelvoud van de gemiddelde body van de 20 candles ervoor (0 = uit) |
+| `TrendEmaLength` | 0 | Alleen vuren als de close boven (long) of onder (short) een EMA van deze lengte ligt (0 = uit) |
+| `StopBeyondPattern` | uit | Een stop-loss voorbij het patroon meegeven in plaats van de algemene stop-loss |
+| `RiskReward` | 2 | Daarbij de take-profit op dit veelvoud van de stop-afstand (0 = de take-profit van de trader) |
+| `RequireZone` | *(leeg)* | Zone-typen vereisen (DLZ, FVG, SMC; meerdere is een OR). Leeg = uit |
+| `ZoneTolerancePercentage` | 0 | Ruimte rond de zone (%); 0 is strikt tussen onder- en bovenkant |
 
 **Indicatoren:** geen — puur candle-geometrie. **Type:** reversal / counter-trend.
 
@@ -40,7 +45,7 @@ Vuurt signalen op klassieke candlestick-omkeerpatronen. Alle metingen zijn relat
 
 Mean-reversion bandstrategie gebaseerd op Donchian-channels. Construeert buitenbanden uit de hoogste high en laagste low en vuurt wanneer de koers voorbij deze banden breekt.
 
-**Werking:** het Donchian-channel wordt berekend over `BandLength` bars. De buitenband = middle ± halfRange × (OuterMult / 2.5). Long vuurt als de Low onder de onderband breekt, short als de High boven de bovenband breekt. Daarvoor: BB%-filter, RSI- en optioneel Stochastic-filter en de gedeelde candle limits (te grote candle of volumepiek). Met `AllowStack` kunnen opeenvolgende signalen afgaan bij diepere breaks; met `BandBreakConfirmationCount` moet de break ook op hogere intervallen staan. Strategienaam: `dbr`.
+**Werking:** het Donchian-channel wordt berekend over `BandLength` bars. De buitenband = middle ± halfRange × (OuterMult / 2.5). Long vuurt als de Low onder de onderband breekt, short als de High boven de bovenband breekt. Daarvoor: BB%-filter, RSI- en optioneel Stochastic-filter en de gedeelde candle limits (te grote candle of volumepiek). Met `AllowStack` kunnen opeenvolgende signalen afgaan bij diepere breaks; met `BandBreakConfirmationCount` moet de break ook op hogere intervallen staan. Strategienaam: `dbr`. Details: [[DBR|Donchian-Breakout-Reversion-(DBR)]].
 
 | Instelling | Standaard | Beschrijving |
 |---|---|---|
@@ -96,26 +101,6 @@ Detecteert een breakout die is mislukt: de prijs duwt voorbij de hoogste high of
 
 ---
 
-## Support/Resistance Flip (SrFlip)
-
-Een steun- of weerstandsniveau (horizontaal of een scheve lijn) breekt, de koers komt terug en stuitert er aan de andere kant op af: het oude plafond is een vloer geworden (long), of de oude vloer een plafond (short). Vooraf gemeten leverde de flip op zichzelf niets op; de strategie is er om hem te zien en te meten. Zie [[SrFlip|Support-Resistance-Flip-(SrFlip)]].
-
-| Instelling | Standaard | Beschrijving |
-|---|---|---|
-| `UseHorizontal` | aan | Flip op horizontale niveaus |
-| `MinimumTouches` | 3 | Minimaal aantal aanrakingen van een niveau |
-| `UseSloped` | aan | Flip op scheve lijnen |
-| `WaitForConfirmation` | aan | Signaal pas op de bevestigingscandle (binnen `ConfirmationCandles` = 3) |
-| `VolumeFactor` | 1.5 | Volume-eis ten opzichte van het gemiddelde |
-| `StopBeyondLevel` | aan | Stop net voorbij het niveau |
-| `RiskRewardRatio` | 2 | Take-profit als veelvoud van de stop |
-
-Strategienaam: `srflip`. Geen zone-strategie: draait op de intervallen van het Intervals-blok. Instellingen: [[SrFlip|Instellingen---Strategy-SrFlip]].
-
-**Indicatoren:** geen — price action. **Type:** breakout en terugtest.
-
----
-
 ## Fair Value Gap (FVG)
 
 Detecteert prijsinteractie met fair value gaps — ongevulde prijsgaten geïdentificeerd via de ICT-methodologie. Zones worden vooraf berekend door het klassieke drie-candle-gappatroon.
@@ -126,6 +111,7 @@ Detecteert prijsinteractie met fair value gaps — ongevulde prijsgaten geïdent
 |---|---|---|
 | `IntervalList` | ["1h", "4h", "1d"] | Timeframes waarop zones berekend worden |
 | `MinimumPercentage` | 0.25 | Minimale FVG-zonebreedte (%) |
+| `MinimumImpulseVolumeRatio` | 0 | Minimaal volume van de middelste candle, als veelvoud van de mediaan van de 20 candles ervoor (0 = uit) |
 | `CloseRule` | BodyThrough | BodyThrough, BodyPastMidpoint of Touches |
 | `MaxTouches` | 2 | Bezoeken bij BodyPastMidpoint en Touches |
 | `TouchLevel` | Edge | Edge of Midpoint (alleen bij Touches) |
@@ -156,7 +142,7 @@ Long-only: één buy-limit op de bovenkant van de dichtstbijzijnde bullish FVG (
 
 Detecteert plotselinge, scherpe koersbewegingen — een procentuele piek binnen een kort venster van candles. De eenvoudigste strategie in de scanner: geen indicatoren, puur price action.
 
-**Werking:** bekijkt de laatste `CandlesLookbackCount` candles, vindt het laagste en hoogste punt. Long als het minimum vóór het maximum kwam (stijging), short als omgekeerd. De beweging moet minstens `CandlePercentage`% zijn.
+**Werking:** bekijkt de laatste `CandlesLookbackCount` candles, vindt het laagste en hoogste punt. Long als het minimum vóór het maximum kwam (stijging), short als omgekeerd. De beweging moet minstens `CandlePercentage`% zijn. Strategienaam: `jump`. Details: [[Jump|Candle-Jump-(Jump)]].
 
 | Instelling | Standaard | Beschrijving |
 |---|---|---|
@@ -327,6 +313,8 @@ Mean-reversion bandstrategie gebaseerd op volume-gewogen banden. Gebruikt een VW
 
 Deze strategieën zijn alleen geregistreerd in een Debug-build. Ze hebben geen aparte instellingenpagina: de instellingen staan op de eigen strategiepagina.
 
+> Tijdelijk draaien ze ook in de Release-build, zolang er nog metingen voor lopen (de bouwschakelaar `EXPERIMENTAL_STRATEGIES`). Ze zijn dan in de scanner te kiezen, maar ze zijn nog niet af: reken er niet op dat ze blijven staan of dat hun instellingen hetzelfde blijven.
+
 ## ATR Range Breakout (AtrRb)
 
 Mean-reversion bandstrategie met Keltner-achtige enveloppen rond een EMA-basis (EMA ± ATR × mult). Vuurt als de prijs voorbij de buitenband breekt op een nieuw lokaal uiterste, met BB%-filter, optioneel RSI/Stochastic, de gedeelde candle limits en bevestiging op hogere intervallen. Strategienaam: `atrrb`. Details: [[AtrRb|ATR-Range-Breakout-(AtrRb)]].
@@ -388,6 +376,24 @@ De directe variant vuurt bij het CHoCH-event zelf. De pullback-variant wacht op 
 | `RequireBosConfirmation` | false | Pullback-varianten: BOS-event vereisen |
 
 **Indicatoren:** ZigZag, BOS, SymbolTrend. **Type:** trend-reversal / structureel.
+
+---
+
+## Heikin Ashi Trend (HeikinAshi)
+
+Handelt de kleurwisseling van de Heikin Ashi-candle in de richting van de trend op een hoger interval. Een long op de eerste groene Heikin Ashi-candle na een rode terwijl de laatste gesloten Heikin Ashi-candle van het hogere interval (standaard 1w) groen is; een short omgekeerd. Eigen exit: de eerste candle van de andere kleur, of een candle met een wick aan de verkeerde kant. Strategienaam: `heikinashi`. Details: [[HeikinAshi|Heikin-Ashi-Trend-(HeikinAshi)]].
+
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| `HigherInterval` | 1w | De laatste gesloten Heikin Ashi-candle van dit interval moet de kleur van de handel hebben (leeg = uit) |
+| `ExitOnSignal` | aan | Sluiten op de eerste Heikin Ashi-candle van de andere kleur |
+| `ExitOnOppositeWick` | aan | Ook sluiten op een wick aan de verkeerde kant |
+| `WickMinimumPercentage` | 5 | Hoe lang die wick moet zijn (% van de range) |
+| `StopBeyondSignalCandle` | aan | Stop onder de echte low (short: boven de high) van de signaalcandle |
+
+**Indicatoren:** Heikin Ashi-candles. **Type:** trend-following.
+
+> **Offline gemeten op 1d (09-11-2026), nog niet in de emulator.**
 
 ---
 
@@ -481,6 +487,24 @@ Counter-trend exhaustion-strategie met een Nadaraya-Watson kernel-regressie enve
 
 ---
 
+## Support/Resistance Flip (SrFlip)
+
+Een steun- of weerstandsniveau (horizontaal of een scheve lijn) breekt, de koers komt terug en stuitert er aan de andere kant op af: het oude plafond is een vloer geworden (long), of de oude vloer een plafond (short). Op 05-11-2026 naar de Debug-build verplaatst, omdat de flip op zichzelf niets opleverde. Strategienaam: `srflip`. Geen zone-strategie: draait op de intervallen van het Intervals-blok. Zie [[SrFlip|Support-Resistance-Flip-(SrFlip)]].
+
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| `UseHorizontal` | aan | Flip op horizontale niveaus |
+| `MinimumTouches` | 3 | Minimaal aantal aanrakingen van een niveau |
+| `UseSloped` | aan | Flip op scheve lijnen |
+| `WaitForConfirmation` | aan | Signaal pas op de bevestigingscandle (binnen `ConfirmationCandles` = 3) |
+| `VolumeFactor` | 1.5 | Volume-eis ten opzichte van het gemiddelde |
+| `StopBeyondLevel` | aan | Stop net voorbij het niveau |
+| `RiskRewardRatio` | 2 | Take-profit als veelvoud van de stop |
+
+**Indicatoren:** geen — price action. **Type:** breakout en terugtest.
+
+---
+
 ## SuperTrend + DLZ Breakout (SuperTrendBreakout)
 
 Combineert SuperTrend (ATR-gebaseerd trend-following) met DLZ-nabijheid. Vuurt als de SuperTrend van richting wisselt terwijl de signaalcandle bij een open of net gesloten DLZ-zone ligt (binnen DLZ `NearZonePercentage`, standaard 0.25%). Opgave bij een flip terug. Strategienaam: `supertrendbreakout`. Details: [[SuperTrend|SuperTrend---DLZ-Breakout-(SuperTrendBreakout)]].
@@ -510,6 +534,25 @@ Vuurt op markt-trendwijzigingen via ZigZag-analyse. Wacht op een pullback pivot 
 
 ---
 
+## Trend Breakout (TrendBreak)
+
+Een close voorbij de hoogste high (of laagste low) van de vorige candles, aan de kant van een lange EMA, met een stop op een veelvoud van de ATR en één take-profit op een veelvoud van dat risico. Een step filter laat een nieuwe instap alleen door als die voorbij de vorige instap aan dezelfde kant ligt. Standaardinterval 4h. Strategienaam: `trendbreak`. Details: [[TrendBreak|Trend-Breakout-(TrendBreak)]].
+
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| `BreakoutCandles` | 20 | Candles voor de hoogste high / laagste low (de candle zelf telt niet mee) |
+| `TrendEmaLength` | 200 | Lengte van de trend-EMA |
+| `StepFilter` | aan | Nieuwe instap voorbij de vorige instap aan die kant |
+| `MinimumAdx` / `MinimumEmaDistanceAtr` / `VolumeMultiple` | 0 / 0 / 0 | Filters, 0 = uit |
+| `StopLossAtr` | 2.0 | Stop-afstand in ATR(14) |
+| `TakeProfitR` | 2.0 | Take-profit als veelvoud van de stop-afstand; geen DCA's |
+
+**Indicatoren:** EMA, ATR(14), ADX(14), Donchian-venster. **Type:** trend-following / breakout.
+
+> **Offline positief gemeten op 4h, nog niet in de emulator.**
+
+---
+
 ## VWAP Mean Reversion (VwapMr)
 
 Mean-reversion op een band rond de dag-VWAP (VWAP ± `Mult` × stdev van de close): in bij een raking van de band met een omkeercandle, uit wanneer een candle terug bij de VWAP sluit (eigen exit-signaal). Strategienaam: `vwapmr`. Details: [[VwapMr|VWAP-Mean-Reversion-(VwapMr)]].
@@ -525,6 +568,25 @@ Mean-reversion op een band rond de dag-VWAP (VWAP ± `Mult` × stdev van de clos
 | `ExitAtVwap` | true | Uit wanneer een candle terug bij de VWAP sluit |
 
 **Indicatoren:** VWAP (dag), standaarddeviatie. **Type:** mean-reversion / band.
+
+---
+
+## Cross-Sectional Momentum (XsMom)
+
+Geen signaal per munt maar een portefeuilleregel: één keer per week worden alle munten van een quote op rang gezet naar hun rendement, de sterkste gaan long, de zwakste short, en wat uit de selectie valt wordt bij het volgende weegmoment gesloten. Bewust **zonder stop-loss en zonder DCA's**, dus een zijde kan niet met andere strategieën gedeeld worden. Strategienaam: `xsmom`. Details: [[XsMom|Cross-Sectional-Momentum-(XsMom)]].
+
+| Instelling | Standaard | Beschrijving |
+|---|---|---|
+| `LookbackDays` | 14 | Dagen waarover het rendement wordt gemeten |
+| `TopByVolume` / `VolumeDays` | 100 / 30 | Munten met het hoogste gemiddelde dagvolume die meedoen, en de periode van dat gemiddelde |
+| `SkipTradFi` | aan | De TradFi-perpetuals buiten de rangorde laten |
+| `CoinsPerSide` | 20 | Munten long en munten short |
+| `KeepWithinFactor` | 1 | 1 = uit; hoger houdt een geselecteerde munt langer vast |
+| `RebalanceDay` / `RebalanceEveryWeeks` | Monday / 1 | Dag van het weegmoment (00:00 UTC) en hoe vaak |
+
+**Indicatoren:** geen — dagsloten en volume. **Type:** cross-sectionele momentum / portefeuilleregel.
+
+> **Offline positief gemeten (24-11-2026), nog niet in de emulator.**
 
 ---
 

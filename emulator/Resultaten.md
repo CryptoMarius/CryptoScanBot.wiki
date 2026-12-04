@@ -13,7 +13,7 @@ Standaard zichtbare kolommen:
 | Label | De naam van de run (algoritme + eventueel queue-label) |
 | Period | Replay-periode als "van -> tot (Nd)" |
 | Duration | Totale looptijd |
-| Result | "completed", "cancelled" of "failed: ..." |
+| Result | "completed", "cancelled" of "failed: ...". Een run die bij het opstarten nog geen eindtijd had (de emulator is tussentijds gestopt of gecrasht) wordt bij het opstarten afgesloten als `failed: emulator was restarted`: de cijfers en de positie-digest worden berekend uit wat de run al had staan en er wordt niets verwijderd. Draait er nog een andere emulator op dezelfde datamap, dan gebeurt dat niet en zegt het log dat |
 | Signals | Totaal aantal gegenereerde signalen |
 | Pos | Totaal aantal aangemaakte posities |
 | Open | Posities die nog open staan aan het einde |
@@ -78,10 +78,12 @@ Klik met rechts op een run voor de volgende opties:
 - **Show settings JSON** — toon de ruwe instellingen als JSON
 - **Show emulator config** — toon de emulator-configuratie als JSON
 - **Export scanner settings...** — sla de instellingen op als een apart JSON-bestand
-- **Recalculate stats** — herbereken de statistieken vanuit de huidige posities
+- **Run again** — zet de geselecteerde runs opnieuw klaar met hun **eigen** bewaarde instellingen, munten en periode. Er wordt een wachtrijbestand geschreven dat vóór elk ander wachtrijbestand gaat, ook tussen twee entries van een bestand dat al loopt. Staat de emulator stil, dan wordt de wachtrijmap meteen gestart. Zodra een herhaling klaar is, wordt de originele run verwijderd, zodat hetzelfde experiment niet twee keer in het rooster staat; een herhaling die gestopt is, mislukte of als duplicaat werd overgeslagen laat het origineel staan
 - **Copy selected rows (for Excel)** — kopieer geselecteerde rijen (tab-gescheiden)
 - **Copy all rows (for Excel)** — kopieer alle rijen
 - **Delete run(s)...** — verwijder de geselecteerde run(s) permanent (met bevestiging)
+
+Tijdens een lopende run staan de keuzes die daar niet bij kunnen (instellingen overnemen, runs verwijderen) grijs.
 
 ## Posities bekijken
 
@@ -97,12 +99,16 @@ Klik met rechts op een run voor de volgende opties:
 | Side | Long of Short |
 | Strategy | Algoritme naam |
 | Status | Waiting / Trading / Ready / Timeout / Cancelled |
-| Signal price | Prijs bij het signaal |
-| SL % | Stop loss afstand |
 | Parts | Aantal entry + gevulde DCA's |
-| Profit | Gerealiseerde winst |
+| Profit | Gerealiseerde winst. Bij een positie die aan het eind van de run nog openstond is dit de waarde op de laatste prijs |
+| Funding | Wat de positie aan funding betaalde (negatief) of ontving (positief); zie [[Runs uitvoeren\|Runs]] |
+| Invested | Het ingelegde bedrag |
 | Percentage | Winst als percentage |
-| Event | Gebeurtenis-beschrijving |
+| Price | Prijs bij het signaal |
+| SL % | De afstand tot de stop-loss. Gaf de strategie er geen mee, dan staat hier de stop-loss uit de instellingen van de run, zodat de kolom nooit leeg is terwijl er wel een stop was |
+| EventText | Gebeurtenis-beschrijving |
+
+Dezelfde drie gegevens — de signaalprijs, de afstand tot de stop-loss en de waarde van een positie die aan het eind nog openstond — staan ook in de digest van de run.
 
 ## Signalen bekijken
 

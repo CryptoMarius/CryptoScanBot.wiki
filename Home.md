@@ -33,7 +33,6 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
     - [[Jump|Instellingen---Strategy-Jump]] — Jump percentage, lookback, high/low modus
     - [[SBM|Instellingen---Strategy-SBM]] — Drie varianten (SBM1/2/3), MA-crossings en percentages
     - [[SMC|Instellingen---Strategy-SMC]] — Order block detector en signaal-instellingen
-    - [[SrFlip|Instellingen---Strategy-SrFlip]] — Niveaus en lijnen, bevestiging, volume, stop en take-profit
     - [[STOBB|Instellingen---Strategy-STOBB]] — BB% filter, RSI/SBM voorwaarden, aantal hogere timeframes (single + multi)
     - [[StoRsi|Instellingen---Strategy-StoRsi]] — BB% filter, RSI correctie, aantal hogere timeframes (single + multi)
     - [[MAC|Instellingen---Strategy-MAC]] — Markers, cloud, RSI-niveaus, filters, eigen exit, stop-loss en DCA
@@ -46,7 +45,6 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
   - [[API Keys & Telegram|API-Keys]] — Telegram-bot opzetten (@BotFather), Altrady API-sleutels
   - [[Entry Conditions|Entry-Conditions]] — Gedeelde instapvoorwaarden (MA200, RSI/Stochastic recovery, trend, multi-timeframe consensus)
   - [[Black- en whitelist|Black-en-Whitelist]] — Munten uitsluiten of beperken tot een selectie
-  - [[Chart styles|Instellingen---Chart-styles]] — Kleuren en lijnstijlen van de chart-overlays
   - [[Debug|Instellingen---Debug]] — Debug-logging opties
 - **Hoofdscherm**
   - [[Hoofdscherm]] — Overzicht van het hoofdscherm, menu en navigatie
@@ -63,6 +61,7 @@ Welkom op de CryptoScanBot wiki — documentatie voor de scanner, de trading bot
   - [[Gesloten posities|Hoofdscherm---Gesloten-posities]] — Afgesloten posities met resultaat
   - [[Log|Hoofdscherm---Log]] — Achtergrondprocessen, logging en fouten
   - [[Chart en candle dump|Hoofdscherm---Chart-en-candle-dump]] — Intern chart-venster en Excel-export van candles (subpagina van TradingView)
+  - [[Chart styles|Instellingen---Chart-styles]] — Kleuren en lijnstijlen van de chart, achter het tandwiel in het Indicators-menu
 - [[Kleurkiezer]] — Uitleg van het kleurkiezer-dialoog (ARGB, transparantie, hex-code)
 - [[Opstartparameters en exchanges|Opstartparameters]] — Parameters (-e, -f, -t, -p), snelkoppelingen en ondersteunde exchanges
 - [[Veelgestelde vragen|Veelgestelde-vragen]] — Werking, data locatie, troubleshooting
@@ -97,7 +96,6 @@ De gedeelde sluitregels voor zone-strategieën staan apart: [[Zones (sluitregels
   - [[Jump|Candle-Jump-(Jump)]] — Plotselinge prijssprongdetectie
   - [[SBM|SMA-Based-Method-(SBM)]] — SMA, BB, PSar en MACD signalen (3 varianten)
   - [[SMC|Smart-Money-Concepts-(SMC)]] — Order block supply/demand zone signalen
-  - [[SrFlip|Support-Resistance-Flip-(SrFlip)]] — Gebroken niveau of lijn, van de andere kant geretest en gehouden
   - [[STOBB|Stochastic-+-Bollinger-Bands-(STOBB)]] — Stochastic oscillator met BB (single + multi-timeframe)
   - [[StoRsi|Stochastic-+-RSI-(StoRsi)]] — Dual Stochastic + RSI momentum signalen (single + multi-timeframe)
   - [[MAC|Moving-Average-Cloud-(MAC)]] — Trend-cloud met vier entry-markers, eigen exit en stop-loss
@@ -109,13 +107,17 @@ De gedeelde sluitregels voor zone-strategieën staan apart: [[Zones (sluitregels
   - [[BbRsiEngulfing|BB-RSI-Engulfing-(BbRsiEngulfing)]] — Engulfing pattern bij BB-extremen met RSI-bevestiging
   - [[BbSqueeze|Bollinger-Bands-Squeeze---MACD-Breakout-(BbSqueeze)]] — BB squeeze gevolgd door MACD-confirmed breakout
   - [[Choch|Change-of-Character-(Choch)]] — ZigZag-based marktstructuurwijziging
+  - [[HeikinAshi|Heikin-Ashi-Trend-(HeikinAshi)]] — Kleurwisseling van de Heikin Ashi-candle met de weektrend mee, eigen exit
   - [[Ichimoku|Ichimoku-Kumo-Breakout-(IchimokuKumoBreakout)]] — Cloud breakout met Kijun-Sen-bevestiging
   - [[KumoSqueeze|Ichimoku-Kumo-Bollinger-Squeeze-(KumoSqueeze)]] — Ichimoku Cloud + BB squeeze breakout
   - [[MacdCross|MACD-Crossover-(MacdCross)]] — MACD-lijn kruist signaallijn, met eigen exit-signaal
   - [[MacdCrossBand|MACD-Crossover-Band-(MacdCrossBand)]] — MACD crossover gefilterd op recente band break
   - [[NWE|Nadaraya-Watson-Envelope-(NWE)]] — Counter-trend exhaustion signalen bij statistische extremen
+  - [[SrFlip|Support-Resistance-Flip-(SrFlip)]] — Gebroken niveau of lijn, van de andere kant geretest en gehouden
   - [[SuperTrend|SuperTrend---DLZ-Breakout-(SuperTrendBreakout)]] — SuperTrend direction flip bevestigd door DLZ zones
   - [[Trend|Trend-Following-(Trend)]] — Primaire/secundaire trendwijziging met pullback step-in
+  - [[TrendBreak|Trend-Breakout-(TrendBreak)]] — Close voorbij de hoogste high aan de kant van de EMA 200, stop in ATR en take-profit in R
   - [[VwapMr|VWAP-Mean-Reversion-(VwapMr)]] — Raking van een band rond de dag-VWAP, uit bij de VWAP
+  - [[XsMom|Cross-Sectional-Momentum-(XsMom)]] — Wekelijkse rangorde per quote: de sterkste long, de zwakste short
 - **Geen strategie**
   - [[DoubleTopBottom|Double-Top-Bottom-(DoubleTopBottom)]] — Geen plugin; alleen een experimentele chart-overlay

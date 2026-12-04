@@ -33,6 +33,9 @@ De trading bot neemt de gemaakte signalen van de scanner en opent op basis daarv
 | **Max move against the signal (%)** | Maximale beweging tegen de signaalrichting in voordat het signaal vervalt. 0 = uit |
 | **Close position after (days)** | Sluit een positie automatisch na dit aantal dagen. 0 = uit |
 | **Slot limits Long / Short** | Maximaal aantal gelijktijdig openstaande posities per zijde |
+| **Max positions per coin** | Hoeveel posities er tegelijk op één munt open mogen staan, long en short samen, een wachtende instap meegerekend. 1 (de standaard) is de ene positie per munt die de trader altijd had. Bij meer opent een nieuw signaal een eigen positie naast de posities die al open staan; alleen als de munt vol is vervangt het een wachtende (niet gevulde) instap, zoals eerder. Elke positie neemt een long- of short-slot. Alleen bij papertrading: Altrady houdt één positie per munt aan. Per emulator-run: `"TradingOverrides": {"MaxPositionsPerCoin": 2}` |
+
+Bij papertrading maakt een positie **waar de strategie zelf om een uitstap heeft gevraagd** de munt niet meer vol: zijn take-profit is al door de laatste prijs gelegd en hij sluit op de volgende minuut, dus een signaal op dezelfde candle mag de munt alweer gebruiken. Dat is nodig voor een strategie die op één moment van kant wisselt (zoals `xsmom` bij zijn weegmoment): de oude positie sloot een minuut later, waardoor het signaal van de andere kant werd overgeslagen en de volgende kans een week later kwam. Bij Altrady en bij een exchange in one-way-stand geldt dit niet: daar houdt een vertrekkende positie de munt vol, omdat een order van de andere kant de oude positie zou verkleinen.
 
 ## Asset management
 
@@ -77,8 +80,8 @@ Dat is nodig omdat elke prijs uit het paar "munt + referentiemunt" komt. Stond d
 | Instelling | Beschrijving |
 |---|---|
 | **Order Type** | Market order (direct uitvoeren) of Limit order (op een bepaalde prijs) |
-| **Remove time** | Na hoeveel candles een niet gevulde entry-order wordt geannuleerd |
-| **Limit below signal price** | Alleen bij een limit order: hoeveel procent beter dan de signaalprijs de order wordt geplaatst (onder de prijs voor een long, erboven voor een short), zodat de instap op een terugval wacht. 0 = op de signaalprijs. Komt de terugval niet binnen de remove time, dan vervalt de instap. Altrady krijgt deze prijs mee als `signal_price` |
+| **Entry valid for** | Hoeveel candles van het signaalinterval een instap geldig blijft. Dit geldt voor twee dingen: een signaal dat op zijn instapvoorwaarden of op een vrij slot wacht wordt na zoveel candles (gerekend vanaf de open van de signaalcandle) weggegooid, ook bij een market order; en een limit-instap die niet vult wordt zoveel candles na het plaatsen geannuleerd — Altrady krijgt dezelfde vervaltijd mee. Bij een limit-instap tellen die twee achter elkaar, dus het hele venster kan tot twee keer deze waarde duren. Standaard 5. Deze instelling heette tot 26-11-2026 *Remove time* |
+| **Limit below signal price** | Alleen bij een limit order: hoeveel procent beter dan de signaalprijs de order wordt geplaatst (onder de prijs voor een long, erboven voor een short), zodat de instap op een terugval wacht. 0 = op de signaalprijs. Komt de terugval niet binnen de vervaltijd, dan vervalt de instap. Altrady krijgt deze prijs mee als `signal_price` |
 
 ## Take profit (TpList)
 
@@ -169,6 +172,10 @@ De profit lock werkt dus **onder** de take profit, de trailing take profit **erb
 
 **Wat Altrady wel en niet kan.** De Altrady-webhook kan een lopende positie niet aanpassen: geen stop verzetten, geen take profit verschuiven en geen DCA annuleren. Alleen wat bij het openen wordt meegestuurd, voert Altrady zelf uit, en per positie is dat één `protection_type`. De methodes met "Nee" werken daarom via de scanner: die sluit de Altrady-positie met een close-signaal zodra zijn eigen administratie de positie afsluit (stop, doel, trailing stop of looptijd). Dat gebeurt tegen marktprijs en alleen zolang de scanner draait.
 
+**Een strategie zonder eigen stop-loss krijgt ook geen algemene stop.** Een strategie die bewust zonder stop-loss handelt (zoals `fvgladder`) stuurt sinds 02-11-2026 het `stop_loss`-blok niet meer mee naar Altrady. Daarvoor kreeg Altrady de algemene stop-loss uit de trader-instellingen en sloot het posities op een stop die de papertrading niet kende, zodat de twee administraties uit elkaar liepen.
+
+**Het vervallen van een instap.** Staat *Entry valid for* boven 0, dan krijgt Altrady die tijd mee als `entry_expiration.time` (het aantal candles maal de duur van het interval). Daarnaast gaat de eerste take-profitprijs mee als prijsvoorwaarde: haalt de koers die prijs zonder dat de instap gevuld is, dan haalt Altrady de order weg — meelopen zonder ons is zinloos. Die prijsvoorwaarde heeft eind oktober 2026 een tijd uitgestaan: Altrady las de richting ervan omgekeerd en annuleerde een wachtende instap binnen enkele seconden. Altrady heeft dat hersteld, en sinds 20-11-2026 gaat de prijs weer mee.
+
 **Break-even bij Altrady.** Altrady gebruikt de kale gemiddelde instapprijs; de scanner gebruikt de instapprijs plus commissie, de prijs waar de take profits ook vanaf gerekend worden. Het verschil is ongeveer de commissie (rond 0,1%).
 
 **Een take profit die door de stop sluit telt niet.** De stop zit op dezelfde order als elk take profit niveau. Alleen een vulling op de doelprijs telt als "TP gevuld" voor de twee Altrady-methodes; een positie die gestopt wordt, schuift zijn stop dus niet op.
@@ -185,6 +192,36 @@ DCA-bijkopen worden geplaatst onder (long) of boven (short) de vorige entry. Ied
 | Percentage | 1.5 / 4.5 | Afstand (%) vanaf de break-even prijs |
 
 > Let op: als je bij iedere DCA 2x de inleg doet gaan de bedragen vlot omhoog.
+
+### Een niveau toevoegen
+
+Met **Add DCA** begint het eerste niveau op **3% afstand en factor 100** (een order van de volle instapgrootte). Elk volgend niveau **verdubbelt afstand én grootte** van het niveau ervoor: 3% / 100, dan 6% / 200, dan 12% / 400. Elke stap naar beneden kost dus twee keer wat de stap ervoor kostte.
+
+Bij de take profit begint **Add level** op **0,75%**, en elk volgend niveau verdubbelt de afstand van het niveau ervoor (0,75%, 1,5%, 3%). De hoeveelheid wordt daarna gelijk over alle niveaus verdeeld.
+
+## Kosten: maker en taker
+
+De tarieven staan per exchange en per markttype in de scanner zelf; ze zijn niet instelbaar en volgen het laagste tarief-niveau van die exchange (zonder kortingen of VIP-niveau). Welk tarief een order betaalt, hangt af van hoe hij vulde:
+
+| Order | Tarief |
+|---|---|
+| Een limit order die in het orderboek stond te wachten | **maker** |
+| Een market order en een stop | **taker** |
+| Een limit order die meteen vulde | **taker** |
+
+Dat is dezelfde regel die Altrady gebruikt. Een paar voorbeelden van de tarieven per kant: Binance Perpetual 0,02% maker / 0,05% taker, Binance Spot 0,1% / 0,1%, Bybit Perpetual 0,02% / 0,055%, HyperLiquid Perpetual 0,015% / 0,045%, Okx Perpetual 0,02% / 0,05%, Bitvavo Spot 0,15% / 0,25%, Kraken Spot 0,4% / 0,8%.
+
+**De break-even prijs** (en daarmee de take profit, die er vanaf gerekend wordt) rekent voor de uitstap met het **gemiddelde tarief dat de instap en de DCA's werkelijk betaald hebben**. Een positie die met limit-orders instapte, rekent de uitstap dus ook op het maker-tarief; een positie die met een market order instapte op het taker-tarief.
+
+## Funding (perpetuals)
+
+Op een perpetual wordt bij elke afrekening van de exchange funding geboekt op elke open positie: hoeveelheid × mark price × tarief, betaald door de long en ontvangen door de short bij een positief tarief (en omgekeerd bij een negatief tarief). Zie [[Markttypes|Exchanges---Markttypes]] voor wat funding is.
+
+- De funding telt mee in de **winst van de positie** en in het **papieren saldo** van de quote-munt.
+- De **break-even prijs schuift er niet mee op**: de take profit blijft op dezelfde prijs liggen.
+- De positielijsten en de export hebben een kolom **Funding**.
+- De afrekeningen worden met de candles opgehaald; dat werkt op dit moment alleen op **Binance Perpetual**. Op een andere exchange is er geen funding en meldt het log dat.
+- In de **emulator** staat funding standaard **uit**; je zet het per wachtrij-regel aan met `"Funding": true`. Zie [[Runs uitvoeren|Runs]].
 
 ## Entry conditions
 

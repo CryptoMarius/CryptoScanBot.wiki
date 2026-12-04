@@ -21,7 +21,6 @@ Hieronder staan de strategie-specifieke instellingen per strategie:
 - [[Jump|Instellingen---Strategy-Jump]] — Jump percentage, lookback, high/low modus
 - [[SBM|Instellingen---Strategy-SBM]] — Drie varianten (SBM1/2/3) plus MA-crossings en percentages
 - [[SMC|Instellingen---Strategy-SMC]] — Order block detector en signaal-instellingen
-- [[SrFlip|Instellingen---Strategy-SrFlip]] — Niveaus en lijnen, bevestiging, volume, stop en take-profit
 - [[STOBB|Instellingen---Strategy-STOBB]] — BB% filter, RSI/SBM voorwaarden, aantal hogere timeframes (single + multi)
 - [[StoRsi|Instellingen---Strategy-StoRsi]] — BB% filter, RSI correctie, aantal hogere timeframes (single + multi)
 - [[MAC|Instellingen---Strategy-MAC]] — Markers, cloud, RSI-niveaus, filters, eigen exit, stop-loss en DCA

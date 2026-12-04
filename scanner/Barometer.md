@@ -220,8 +220,10 @@ De markt als geheel gaat nergens heen, maar er gebeurt van alles onder de motork
 
 ## De grafiek
 
-Met de derde keuzelijst kies je wat er getekend wordt. De namen in de lijst zijn kort; deze tabel
-zegt wat erachter zit:
+Met de derde keuzelijst kies je wat er getekend wordt. Die keuzelijst staat **over de grafiek heen**,
+linksboven; het tijdstip van de laatste meting staat rechtsboven, en de schaal met de waarden van de
+rasterlijnen staat rechts naast de grafiek. Zo houdt de grafiek zelf de volle breedte. De namen in de
+lijst zijn kort; deze tabel zegt wat erachter zit:
 
 | In de keuzelijst | Wat het is | Schaal | Tijdvak |
 |---|---|---|---|

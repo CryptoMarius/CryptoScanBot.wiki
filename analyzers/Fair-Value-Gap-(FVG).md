@@ -16,8 +16,9 @@ FVG-zones worden door `ZoneFvg` gezocht op elke afgesloten candle van een zone-i
 - **Bullish FVG** (demand, Long): candle[2].High < candle[0].Low, en de middelste candle sluit boven candle[2].High. De zone loopt van candle[2].High (Bottom) tot candle[0].Low (Top).
 - **Bearish FVG** (supply, Short): candle[2].Low > candle[0].High, en de middelste candle sluit onder candle[2].Low. De zone loopt van candle[0].High (Bottom) tot candle[2].Low (Top).
 
-De kleur van de drie candles maakt niet uit (rood, rood, groen mag ook), alleen de gap telt. Extra eis:
+De kleur van de drie candles maakt niet uit (rood, rood, groen mag ook), alleen de gap telt. Extra eisen:
 - **Breedte**: de gap, (Top − Bottom) / Bottom × 100, moet groter zijn dan `MinimumPercentage`.
+- **Volume van de middelste candle** (`MinimumImpulseVolumeRatio`, standaard 0 = uit): het volume van de middelste candle gedeeld door de mediaan van de 20 candles ervoor moet minstens deze waarde zijn. Een gap die zonder volume achter zich tot stand kwam wordt dan geen zone.
 
 Een zone geldt vanaf de candle ná de derde candle. Elke zone heeft Top/Bottom-grenzen, een Side (Long/Short), een TouchCount (aantal bezoeken tot nu toe), en wordt bijgehouden in de open/gesloten-zonelijsten. Direct na het zoeken past `ZoneFvg` de zojuist afgesloten candle toe op alle open zones (de sluitregels uit [[Zones]]).
 
@@ -56,6 +57,7 @@ Het scherm staat op [[Strategy - FVG|Instellingen---Strategy-FVG]].
 |-----------|---------|-------------|
 | `IntervalList` | ["1h", "4h", "1d"] | Intervallen waarop de FVG-zones worden berekend en bewaakt (gedeeld Intervals-blok). Korter dan 1h kan niet (`MinimumInterval` = 1h) |
 | `MinimumPercentage` | 0.25 | Minimale FVG-zonebreedte in procenten (Minimum percentage) |
+| `MinimumImpulseVolumeRatio` | 0 | Minimaal volume van de middelste candle, als veelvoud van de mediaan van de 20 candles ervoor; 0 = uit (Minimum impulse volume (x median, 0=off)). Gemeten 24-11-2026: de gaps met het laagste vijfde deel van dit volume verloren geld |
 | `CloseRule` | BodyThrough | Wat een zone sluit naast de doorbraak die altijd geldt. **BodyThrough**: niets anders, alleen een body door de verre kant. **BodyPastMidpoint**: ook na het opgegeven aantal bezoeken waarin een body voorbij het midden sloot. **Touches**: ook na het opgegeven aantal bezoeken op het touch-niveau. Zie [[Zones]] (Zone closes on) |
 | `MaxTouches` | 2 | Aantal bezoeken bij BodyPastMidpoint en Touches; daarna sluit de zone. 0 = nooit opgebruikt. Grijs bij BodyThrough (Number of visits (0=off)) |
 | `TouchLevel` | Edge | Alleen bij Touches: hoe diep de koers moet komen voor een bezoek telt: Edge (wick raakt de rand) of Midpoint (wick haalt het midden) (Touch level) |

@@ -23,14 +23,15 @@ De Photino-versie deelt de volledige backend met de Avalonia-versie:
 | Pagina | Beschrijving |
 |--------|-------------|
 | Signals | Signalenlijst met contextmenu's, kolomsortering en -filtering |
-| Chart | Candlestick-chart met overlays (BB, EMA, SMA, Ichimoku), indicatoren (MACD, RSI, Stochastic, Volume, Lux), ZigZag, FIB retracement, pivotpunten, signaal- en positiemarkers |
 | Live Data | Live marktdata-grid |
 | Dashboard | Positiestatistieken (open/gesloten/totaal), staaf- en lijngrafieken per dag |
 | Open posities | Overzicht van lopende posities |
 | Gesloten posities | Overzicht van afgesloten posities |
 | Log | Logging en foutmeldingen |
 
-De instellingendialoog bevat dezelfde tabbladen als de Avalonia-versie: Algemeen, Analyzer, Indicatoren, Basismunten, Strategieën, Trader, API Keys, Black/Whitelist, Chart Style en Debug.
+De **chart** is geen tabblad meer: sinds 08-11-2026 opent hij in een eigen venster, zoals in Avalonia, en volgt hij de munt die je in het signalen- of symbolenoverzicht kiest. Zie [[Chart en candle dump|Hoofdscherm---Chart-en-candle-dump]].
+
+De instellingendialoog bevat dezelfde tabbladen als de Avalonia-versie: Algemeen, Analyzer, Indicatoren, Basismunten, Strategieën, Trader, API Keys, Black/Whitelist en Debug. De tabs van de strategieën heten er hetzelfde als in Avalonia. Het tabblad Chart styles is in beide applicaties verdwenen; de kleuren en lijnen staan achter het tandwiel naast elk onderdeel van het Indicators-menu van de chart.
 
 ## Opstarten
 
@@ -48,10 +49,10 @@ CryptoScanBot.Photino.exe -e "Okx Perpetual" -f "E:\CryptoScanBot\Data\Okx\Perpe
 
 ## Verschillen met de Avalonia-versie
 
-- **TradingView-venster**: opent een apart venster met de volledige TradingView-website (inloggen mogelijk)
 - **Thema**: volgt automatisch het systeemthema (licht/donker) via de browser media query
-- **Chart Style Editor**: volledige kleur- en lijnstijl-aanpassing per indicator en overlay
 - **Geen .NET runtime vereist**: wordt gepubliceerd als self-contained applicatie
+
+TradingView opent in beide applicaties in een eigen venster met de volledige TradingView-website (inloggen mogelijk); in Avalonia was dat tot 08-11-2026 een tabblad.
 
 ## Status
 

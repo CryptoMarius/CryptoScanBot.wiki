@@ -43,9 +43,17 @@ De emulator berekent een vingerafdruk van elke entry (instellingen + periode + s
 
 Met `"Force": true` sla je de duplicaatcontrole over. Na afloop zet de emulator die vlag automatisch terug naar `false`, zodat een volgende herstart hem niet opnieuw forceert.
 
+### Elke entry begint op de standaardwaarden van de code
+
+Sinds 09-11-2026 worden de signaal- en trading-instellingen, de instellingen van de strategie-plugins en het instapbedrag van de quote-munten **eerst op de standaardwaarden uit de code gezet**, en legt de entry daarna zijn eigen sleutels daarover. Na de entry worden de instellingen van de sessie teruggezet. Wat een entry niet noemt is dus de standaardwaarde, voor elke run hetzelfde, wat er op dat moment ook in het instellingenbestand staat.
+
+Daarvoor begon een entry op de instellingen van de sessie, en dat is ook het bestand waarin de kleine handmatige proeven gedaan worden. Een proefinstelling die aan bleef staan ging zonder een woord mee in elke wachtrij-run: de short-kant van de runs 174-184 van de HyperLiquid 2k-reeks liep met een markt-RSI-kruising van 75 waar niemand om had gevraagd.
+
+Niet aangeraakt, want het zijn geen strategie-instellingen: de algemene instellingen (exchange, mappen), de trend-instellingen, de producten en de white- en blacklist, de overige velden van de quote-munten (die horen bij de munten), en de standaard papieren saldi van de exchange — die staan per exchange in de database en zet een entry toch via `TradingOverrides`.
+
 ### Wat een entry kan overschrijven
 
-Elk veld is optioneel. Wat je niet opgeeft, blijft op de waarde uit de scanner-instellingen.
+Elk veld is optioneel.
 
 **Algemeen:**
 
@@ -56,8 +64,20 @@ Elk veld is optioneel. Wat je niet opgeeft, blijft op de waarde uit de scanner-i
 | `BaseInterval` | Overschrijf het basisinterval ("1m", "5m", "15m") |
 | `FromDate` / `ToDate` | Overschrijf de replayperiode per entry |
 | `CalculateBarometer` | Barometerbrekening aan/uit |
+| `Funding` | Boekt de funding van de perpetuals op de open posities van deze run. Weggelaten volgt de run-configuratie, en daar staat het **uit**: een reeks blijft zo vergelijkbaar met de runs die gemeten zijn voordat de funding werd opgehaald. Een strategie die posities dagen aanhoudt (zoals `xsmom`) zet het aan met `"Funding": true` |
 | `ExcludeSymbols` | Lijst van symbolen die je wilt uitsluiten |
 | `Force` | Duplicaatcontrole overslaan (zie hierboven) |
+
+**Een run herhalen of van een run beginnen:**
+
+| Veld | Beschrijving |
+|---|---|
+| `SourceRun` | De run die deze entry herhaalt, als `"Session1/1951"` (een sessiemap naast deze) of `"1951"` (een run van deze sessie). De emulator vergelijkt vóór de start de instellingen die deze entry oplevert met de bewaarde instellingen van die run, en **weigert de entry** als ze verschillen in iets dat niet in `AcceptedSourceDifferences` staat. Een herhaling zonder dit veld wordt niet gecontroleerd |
+| `AcceptedSourceDifferences` | De paden die wél mogen afwijken van `SourceRun`: de wijziging waar een variant over gaat, of een instelling van de bronrun die niet overgenomen kan worden. Een pad dekt alles eronder, bijvoorbeeld `"Trading.DcaList"`, `"EntryConditions.CheckPriceAboveMa200"` of `"Signal.Long.Interval"` |
+| `SettingsFromRun` | De run wiens bewaarde instellingen het **beginpunt** van deze entry zijn, in dezelfde notatie. Zonder dit veld begint een entry op de standaardwaarden van de code; met dit veld komen de signaal- en trading-instellingen, de plugin-instellingen, de papieren saldi en de instapbedragen uit de momentopname van die run, en worden de sleutels van de entry er als gewoonlijk over gelegd. Een instelling die de run nog niet kende (toegevoegd in een latere build) houdt zijn standaardwaarde |
+| `ReplacesRun` | De run van deze sessie die deze entry herhaalt. Zodra de herhaling als nieuwe run klaar is, wordt die originele run **verwijderd**, zodat het resultatenrooster hetzelfde experiment niet twee keer toont. Er wordt niets verwijderd als de herhaling gestopt is, mislukte of als duplicaat werd overgeslagen |
+
+Die laatste twee velden schrijft de keuze **Run again** van het tabblad Resultaten zelf; zie [[Resultaten]]. Een handgeschreven entry met alleen `SettingsFromRun` laat zijn bronrun staan.
 
 > `StartCapital`, `UseAssetManagement` en `SerialTradeHalf` worden als los veld **geweigerd** — de run start dan niet en de melding legt uit waar ze nu horen. Het kapitaal gaat sinds 26-10-2026 via `TradingOverrides` (zie hieronder).
 

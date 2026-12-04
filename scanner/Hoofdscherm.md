@@ -31,7 +31,11 @@ Linksboven is "Menu" zichtbaar met daarin:
 - **Verversen** — opnieuw exchange informatie ophalen
 - **Reset** — aantallen op 0 zetten en logvenster leegmaken
 - **Excel export** — exchange informatie exporteren
-- **About** — versie informatie
+- **About** — versie-informatie: het icoon met het logo van de exchange, de volledige naam van de maker, het versienummer en om welke applicatie het gaat (Avalonia, Photino of Web)
+
+Het venster-icoon zelf draagt ook het logo van de exchange, zodat scanners op verschillende exchanges in de taakbalk uit elkaar te houden zijn; de emulator heeft een eigen paars icoon.
+
+Het opruimen van candles en oude bestanden staat niet meer in het menu: de scanner doet dat ieder uur zelf.
 
 ## Tabbladen
 

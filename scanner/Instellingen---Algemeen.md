@@ -36,8 +36,7 @@ Wissel je van exchange en later weer terug, dan staan die precies zo als je ze h
 
 Een exchange die nog geen enkele basismunt heeft, krijgt automatisch zijn eigen standaardmunt aan, met het minimale volume dat bij die exchange hoort. De trader-instellingen en alle overige instellingen blijven voor de hele installatie gelden.
 
-### Activate exchange
-Je kunt signalen op de ene exchange maken en vervolgens de munt openen op een andere exchange. De exchanges verschillen in munten dus soms bestaan ze niet op de geactiveerde exchange. Daar zou een white- of blacklist uitkomst kunnen bieden.
+> **Activate exchange is op 20-11-2026 verdwenen.** Die instelling kon een munt op een *andere* exchange openen dan waar het signaal vandaan kwam, wat geregeld een munt opleverde die daar niet bestond. Het handelsprogramma, TradingView en de beurslinks openen nu altijd op de exchange van de munt zelf. Een oude waarde in het instellingenbestand wordt genegeerd.
 
 ### Refresh symbols every x minutes
 Het interval waarop de scanner de munten ververst. 1x per uur is over het algemeen genoeg. De scanner heeft de status van een munt nodig om te bepalen of deze actief is (delisted) en of we meldingen willen hebben.
@@ -51,7 +50,17 @@ HyperLiquid telt requests per IP-adres. Elke scanner op dezelfde machine die met
 Hiermee wordt bepaald welke externe applicatie je opstart als je een melding of positie dubbelklikt. De keuze is momenteel tussen Altrady, Tradingview of direct op de exchange. De gebruikte links zitten in de scanner zelf, per exchange en per product, en zijn niet instelbaar. Een `*Weblinks.json` uit een oudere versie wordt bij het opstarten verwijderd.
 
 ### Double click action
-Hiermee geef je aan welke actie je wilt bij een dubbelklik op een melding, positie of munt. Er is een chart formulier dat de trendlijnen, de dominante (liquiditeit) zones en optionele FIB laat zien.
+Hiermee geef je aan welke actie je wilt bij een dubbelklik op een melding, positie of munt:
+
+| Keuze | Wat er gebeurt |
+|---|---|
+| **Activate trading app** | Opent de munt in de applicatie die hierboven bij *Trading app* staat |
+| **Show chart form** | Opent het eigen chart-venster van de scanner, met de trendlijnen, de dominante (liquiditeit) zones en optioneel FIB. Zie [[Chart en candle dump\|Hoofdscherm---Chart-en-candle-dump]] |
+| **TradingView internal** | Opent de munt in het eigen TradingView-venster van de scanner |
+| **TradingView external** | Opent de munt in TradingView in je gewone browser |
+| **Open exchange** | Opent de pagina van de munt op de exchange zelf |
+
+Alle keuzes openen de munt op de exchange waar het signaal of de positie vandaan komt.
 
 ### Play heartbeat sound every x minutes
 Om de zoveel minuten wordt een geluid afgespeeld om aan te geven dat de tool draait. Handig als attentie of om bluetooth devices actief te houden. Standaard staat deze op 0 minuten (uit).

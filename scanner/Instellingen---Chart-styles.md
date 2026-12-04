@@ -1,31 +1,26 @@
-# Instellingen - Chart styles
+# Chart styles (kleuren en lijnen van de chart)
 
-![Chart styles instellingen](scanner/images/image-chartstyles.png)
+> **Het tabblad Chart styles in de instellingen is op 08-11-2026 verdwenen.** De kleuren, lijnbreedtes en lijnstijlen staan nu achter een **tandwiel** naast elk onderdeel van het **Indicators**-menu van de chart, in beide charts (Avalonia en Photino). Zo stel je de stijl in op de plek waar je de indicator aan- en uitzet, in plaats van in een los tabblad.
 
-Op het Chart styles-tabblad stel je de kleuren, lijnbreedtes en lijnstijlen in van de overlays die de scanner tekent op het interne chart-formulier. Dezelfde instellingen zijn ook bereikbaar via het tandwieltje naast elke overlay in het chart zelf.
+## Het dialoog achter het tandwiel
 
-Met de knop **Reset all to default** zet je alle waarden terug naar de standaardinstellingen.
+Klik in de chart op **Indicators** en daarna op het tandwiel naast een onderdeel. Je krijgt een venster met één regel per lijn of vlak van dat onderdeel:
 
-## Beschikbare overlays
-
-### Bollinger Bands
-Kleur, lijnbreedte en stijl (Solid/Dashed) voor de upper band, middle band en lower band.
-
-### Moving averages
-Kleur, lijnbreedte en stijl voor de SMA 200, SMA 50 en SMA 20. Elke lijn heeft een eigen kleur zodat ze goed te onderscheiden zijn.
-
-### Keltner Channel
-Kleur, lijnbreedte en stijl voor de upper band, middle band en lower band van het Keltner Channel.
-
-### Parabolic SAR
-Kleur en lijnbreedte van de PSar-stippen.
-
-## Velden per lijn
-
-| Veld | Betekenis |
+| Kolom | Betekenis |
 |---|---|
-| **Kleurblokje** | Klik om de [[kleurkiezer|Kleurkiezer]] te openen |
-| **Hex-code** | De kleur als hexadecimale waarde (bijvoorbeeld #FF2196F3) |
-| **Lijnbreedte** | De dikte van de lijn in pixels |
-| **Stijl** | Solid (doorgetrokken) of Dashed (streepjeslijn) |
-| **Default** | Zet deze ene lijn terug naar de standaardinstelling |
+| **Vinkje** | Alleen bij een lijn die los weg te laten is: tekent hem wel of niet. Bij de overige lijnen blijft de kolom leeg zodat de regels blijven uitlijnen |
+| **Naam** | De lijn of het vlak, bijvoorbeeld *Upper band* of *Pivot high* |
+| **Kleur** | De kleurkiezer; zie [[Kleurkiezer]] |
+| **Lijnbreedte** | 1 tot 4 pixels. Grijs bij een vlak of een stippenreeks, want daar wordt alleen de kleur gebruikt |
+| **Lijnstijl** | Solid, Dotted of Dashed. Ook grijs bij een vlak of stippen |
+| **Default** | Zet deze ene regel terug naar de ingebouwde waarde |
+
+Onderaan staan **Reset to default** (alle regels van dit onderdeel terug) en **Close**. Elke wijziging wordt meteen weggeschreven en meteen getekend; **Close** sluit alleen het venster.
+
+## Welke onderdelen een stijl hebben
+
+De chart zelf levert deze groepen: Candles, Bollinger Bands, Moving averages (SMA 20/50/200), Keltner Channel, Parabolic SAR, NWE (repaintend en niet-repaintend), Barometer, Trend (ZigZag met zijn draaipunten en de FIB ZigZag), Pivot points, Support/resistance, FIB retracement, DTB, de zones (DLZ, FVG, SMC), de subpanelen (RSI, Stochastic, Lux, MACD, Volume) en de lijnen van Positions en Signals.
+
+Daarnaast levert **elke strategie-plugin met een eigen chart-overlay zijn eigen regels** (`IChartOverlay.StyleDefinitions`). Zo staan de banden van bijvoorbeeld dbr, vbs of atrrb precies zolang op dit scherm als de plugin in de build zit. Voorheen stonden ze er met de hand bij, waardoor de kleuren van een experimentele strategie achterbleven in de instellingen van een release-build die die strategie niet heeft.
+
+De zones en de posities tekenen hun transparantie zelf (een gesloten of zwakke zone wordt vager, een zone wordt vager bij elk bezoek bij de regel Touches); de kleur die je hier kiest wordt daar bovenop toegepast.
